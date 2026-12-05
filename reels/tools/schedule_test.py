@@ -18,7 +18,7 @@ out = subprocess.run(["node", "_up.mjs", json.dumps(files)], cwd=dash, env=env, 
 os.remove(f"{dash}/_up.mjs")
 urls = json.loads(out.strip().splitlines()[-1])
 t0 = datetime.date.fromisoformat(day)
-trial_at = f"{t0}T04:30:00.000Z"; win_at = f"{t0 + datetime.timedelta(days=1)}T14:00:00.000Z"
+trial_at = f"{t0}T13:30:00.000Z"; win_at = f"{t0 + datetime.timedelta(days=1)}T13:30:00.000Z"  # 7 PM IST (Darshil, 5 Dec)
 now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S.000Z")
 q = lambda s: "'" + s.replace("'", "''") + "'"
 sql = [f"INSERT INTO tests (title,slug,keyword,caption,decide_after_hours,winner_at,auto_publish,status,created_at,updated_at) VALUES ({q(title)},{q(slug)},{q(kw)},{q(cap)},24,{q(win_at)},0,'running',{q(now)},{q(now)});"]

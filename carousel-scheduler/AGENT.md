@@ -57,7 +57,7 @@ Pick the closest existing pack. The keyword in the caption must be the same word
 | AI | AI data engineering pack |
 
 ## 6. Schedule
-Default slot: **18:00 IST**, one carousel a day. Keep clear of the reel slots (10:00 IST trial reels, 19:30 IST winner reels).
+Default slot: **18:00 IST**, one carousel a day. Keep clear of the reel slot (19:00 IST: daily trial reels + sharing yesterday's winner).
 If 18:00 IST today is less than 30 minutes away, use 18:00 IST tomorrow.
 
 ```bash

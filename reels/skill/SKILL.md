@@ -77,7 +77,7 @@ Checks before delivering:
 - Frames at the key cues match what the voice says.
 
 ## 7. Deliver
-Copy `out/*.mp4` to `reels/<date>/<slug>/` in the DataVidhya folder. Schedule as a **hook test with 3 trials** (dashboard Schedule → Hook test, or a `tests` row + 3 `posts` rows with role 'trial', trial 'MANUAL'): trials at 10:00 IST; the next day the bot marks the winner and Darshil taps "Share to everyone" on that trial. Daily rhythm: today's 3 trials + yesterday's winner shared to followers.
+Copy `out/*.mp4` to `reels/<date>/<slug>/` in the DataVidhya folder. Schedule as a **hook test with 3 trials** (dashboard Schedule → Hook test, or a `tests` row + 3 `posts` rows with role 'trial', trial 'MANUAL'): trials at 19:00 IST (7 PM, Darshil 5 Dec); the next day at the same time the bot marks the winner and Darshil taps "Share to everyone" on that trial. Daily rhythm: today's 3 trials + yesterday's winner shared to followers.
 
 ## Files
 ```
