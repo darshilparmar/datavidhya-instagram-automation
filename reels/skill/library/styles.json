@@ -160,7 +160,9 @@
     "binary search on a sorted file",
     "external sort in Spark"
    ],
-   "used_in": []
+   "used_in": [
+    "2026-12-05/left-join-where"
+   ]
   },
   {
    "id": "L07-illustrated-fable",
@@ -315,7 +317,8 @@
     "kendoo.co DfU8Rf0T07V"
    ],
    "used_in": [
-    "2026-12-04/partition-two-queries"
+    "2026-12-04/partition-two-queries",
+    "2026-12-05/left-join-where"
    ]
   },
   {

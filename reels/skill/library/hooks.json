@@ -152,7 +152,8 @@
     "Interview question: how does a 10 GB CSV become 1 GB?"
    ],
    "used_in": [
-    "partition-two-queries:D"
+    "partition-two-queries:D",
+    "2026-12-05/left-join-where"
    ],
    "results": []
   },
@@ -188,7 +189,8 @@
     "Look at these two queries. Most people pick the wrong one."
    ],
    "used_in": [
-    "partition-two-queries:E"
+    "partition-two-queries:E",
+    "2026-12-05/left-join-where"
    ],
    "results": []
   },
@@ -283,7 +285,8 @@
     "Junior vs senior data engineer: same bug, different first move."
    ],
    "used_in": [
-    "parquet-shrinks:A"
+    "parquet-shrinks:A",
+    "2026-12-05/left-join-where"
    ],
    "results": [
     {

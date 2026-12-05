@@ -1,0 +1,24 @@
+{
+ "from": "setup",
+ "to": "cta",
+ "max_words": 3,
+ "highlight": [
+  "five",
+  "five.",
+  "two.",
+  "two",
+  "null",
+  "null.",
+  "Null",
+  "WHERE",
+  "ON",
+  "ON,",
+  "INNER",
+  "JOIN.",
+  "dropped.",
+  "back.",
+  "rows.",
+  "Two",
+  "Five"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "cut": "setup",
+ "variants": [
+  {
+   "id": "A",
+   "hook": "orig",
+   "tag": "LEFT JOIN",
+   "html": "Same LEFT JOIN.<br>One line moved: <em>5 rows \u2192 2</em>"
+  },
+  {
+   "id": "B",
+   "hook": "vo/hook_B.wav",
+   "tag": "INTERVIEW QUESTION",
+   "html": "Why did my <em>LEFT JOIN</em><br>lose rows?",
+   "hook_cues": {
+    "hmove": 1.2,
+    "hfall": 2.36
+   }
+  },
+  {
+   "id": "C",
+   "hook": "vo/hook_C.wav",
+   "tag": "MOST PEOPLE GET THIS WRONG",
+   "html": "This <em>WHERE</em> turns your<br>LEFT JOIN into an INNER JOIN",
+   "hook_cues": {
+    "hmove": 1.3,
+    "hfall": 3.3
+   }
+  }
+ ]
+}

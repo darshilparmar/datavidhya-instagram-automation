@@ -1,0 +1,14 @@
+{
+ "slug": "left-join-where",
+ "title": "LEFT JOIN + WHERE: 5 customers became 2",
+ "look": "L06-algo-stage",
+ "format": "F01-spot-difference",
+ "keyword": "SQL",
+ "why_now": "Hook test #1 lesson: a visible same-thing contrast (H14-versus) won 4x. This is the classic SQL bug with a built-in contrast (5 rows vs 2). SQL is the most-asked interview round.",
+ "fact_check": "A LEFT JOIN keeps unmatched left rows with NULLs on the right. A WHERE filter on a right-table column runs after the join; NULL = 'delivered' evaluates to UNKNOWN (not TRUE), so those rows are removed, leaving the same result as an INNER JOIN with that filter. Moving the condition into ON applies it while matching, so unmatched customers stay with NULLs. Example data: 5 customers; Asha + Ravi have delivered orders, Meera has a cancelled order, Kabir + Neha have none → WHERE version 2 rows, ON version 5 rows.",
+ "hooks": [
+  {"id": "A", "pattern": "H14-versus", "on_screen": "Same LEFT JOIN. One line moved: 5 rows → 2", "vo": "Same LEFT JOIN. I moved one condition, and five customers became two. Here's why."},
+  {"id": "B", "pattern": "H07-interview-question", "on_screen": "INTERVIEW QUESTION: Why did my LEFT JOIN lose rows?", "vo": "Interview question. Why did my LEFT JOIN lose rows? Think before I tell you."},
+  {"id": "C", "pattern": "H09-most-people-wrong", "on_screen": "MOST PEOPLE GET THIS WRONG: this WHERE turns your LEFT JOIN into an INNER JOIN", "vo": "Most people get this wrong. One WHERE clause quietly turns your LEFT JOIN into an INNER JOIN."}
+ ]
+}

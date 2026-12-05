@@ -1,0 +1,8 @@
+Same LEFT JOIN. 5 customers became 2. 😳
+
+WHERE runs after the join → NULL = 'delivered' isn't true → customers with no delivered order disappear. Your LEFT JOIN is now an INNER JOIN.
+Fix: filter on the right table? Put it in ON, not WHERE.
+
+Comment “SQL” and I’ll DM you my SQL interview pack 👇
+
+#sql #dataengineering #sqlinterview #dataengineer #leftjoin

@@ -59,6 +59,20 @@
    "format": "F10-why-x-if-y",
    "keyword": "ICEBERG",
    "status": "hook test, trials 2026-12-10 10:00 IST → winner next day 19:30"
+  },
+  {
+   "date": "2026-12-05",
+   "reel": "2026-12-05/left-join-where",
+   "look": "L06-algo-stage",
+   "format": "F01-spot-difference",
+   "keyword": "SQL",
+   "test": "hook",
+   "hooks": [
+    "H14-versus",
+    "H07-interview-question",
+    "H09-most-people-wrong"
+   ],
+   "trials": "2026-12-11"
   }
  ]
 }

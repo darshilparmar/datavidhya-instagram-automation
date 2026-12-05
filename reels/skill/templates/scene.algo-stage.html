@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/* L06 algorithm stage + live code panel (first build of this look).
+   Stage: 3D blocks on a platform (customers left, orders right) that join, get filtered and fall.
+   Code panel below with the current line highlighted. Tracker: QUERY + ROWS OUT chips at the top. */
+:root{--bg:#070b16;--panel:#0d1424;--line:#1c2742;--w:#eef2ff;--mut:#7d8bb0;--g:#22c55e;--r:#f43f5e;--a:#f59e0b;--b:#4f8cff;--brand:#0050ff;--teal:#2dd4bf}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:radial-gradient(1400px 1100px at 50% 30%,#0e1730,#060a14 70%);overflow:hidden;color:var(--w);font-family:Inter}
+.abs{position:absolute}
+#head{left:50px;right:50px;top:96px;height:230px}
+#tag{display:inline-block;padding:10px 20px;border-radius:12px;background:rgba(244,63,94,.14);border:2px solid rgba(244,63,94,.6);color:#fda4af;font:800 28px JB;letter-spacing:1px}
+#hl{margin-top:18px;font:900 66px Inter;line-height:1.08;letter-spacing:-2px}
+#hl em{font-style:normal;color:var(--a)}
+#title{left:50px;right:50px;top:100px;font:900 54px Inter;letter-spacing:-1.5px}
+#title span{color:var(--b)}
+#chips{left:50px;top:182px;display:flex;gap:14px}
+.chip{padding:12px 20px;border-radius:14px;background:var(--panel);border:2px solid var(--line);font:700 28px JB;color:var(--mut);white-space:nowrap}
+.chip b{color:var(--w);font-weight:800}
+#stage{left:40px;top:330px;width:1000px;height:770px;border-radius:30px;background:linear-gradient(180deg,#0f1830,#0a1122);border:2px solid var(--line);overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.5)}
+#plat{left:30px;right:30px;bottom:96px;height:22px;border-radius:12px;background:linear-gradient(180deg,#1d2a4d,#111a33);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.lab{position:absolute;top:34px;font:800 24px JB;letter-spacing:2px;color:var(--mut)}
+.blk{position:absolute;height:84px;border-radius:16px;display:flex;align-items:center;gap:14px;padding:0 22px;font:800 32px Inter;
+  box-shadow:0 10px 0 rgba(0,0,0,.35),0 18px 30px rgba(0,0,0,.35);will-change:transform}
+.cust{width:300px;background:linear-gradient(180deg,#2f5bd8,#2347b0);color:#fff}
+.cust i{font:700 22px JB;color:#c7d6ff;font-style:normal}
+.ord{width:300px;background:linear-gradient(180deg,#263453,#1c2742);color:#dbe4ff;font:700 26px JB}
+.ord .st{margin-left:auto;padding:4px 12px;border-radius:9px;font:800 22px JB}
+.ord .st.ok{background:rgba(34,197,94,.18);color:#86efac}
+.ord .st.no{background:rgba(148,163,184,.18);color:#cbd5e1}
+.nul{width:300px;background:rgba(245,158,11,.08);border:3px dashed var(--a);color:var(--a);font:800 30px JB;box-shadow:none;justify-content:center}
+#scan{left:20px;right:20px;height:6px;border-radius:3px;background:var(--a);box-shadow:0 0 30px 6px rgba(245,158,11,.55)}
+#step{left:0;right:0;bottom:22px;text-align:center;font:700 30px JB;color:var(--w)}
+#step b{color:var(--a)}
+#eq{left:500px;top:300px;margin-left:-370px;width:740px;text-align:center;padding:18px 20px;border-radius:18px;background:#1a1206;border:3px solid var(--a);font:800 36px JB;box-shadow:0 20px 60px rgba(0,0,0,.6);color:var(--a);white-space:nowrap}
+#badge{left:0;right:0;top:250px;text-align:center}
+#badge div{display:inline-block;padding:22px 40px;border-radius:24px;font:900 70px Inter;letter-spacing:-2px}
+#rule{left:60px;right:60px;top:150px;padding:46px 44px;border-radius:30px;background:#0b1a12;border:4px solid var(--g);box-shadow:0 30px 90px rgba(34,197,94,.25)}
+#rule .k{font:800 28px JB;color:#86efac;letter-spacing:2px}
+#rule .t{margin-top:16px;font:900 64px Inter;line-height:1.1;letter-spacing:-1.5px}
+#rule .t em{font-style:normal;color:var(--g)}
+#rule .t s{color:var(--r);text-decoration-thickness:6px}
+#code{left:40px;top:1130px;width:1000px;padding:26px 0 26px;border-radius:26px;background:#0a0f1d;border:2px solid var(--line)}
+#code .bar{display:flex;gap:10px;padding:0 26px 16px;border-bottom:2px solid var(--line);margin-bottom:12px;font:700 22px JB;color:var(--mut)}
+#code .bar i{width:14px;height:14px;border-radius:50%;background:#26324f;display:inline-block;margin-top:5px}
+#code .bar span{margin-left:auto}
+.ln{position:relative;display:flex;font:600 34px JB;line-height:58px;padding:0 26px;white-space:pre}
+.ln .n{width:44px;color:#3d4a6e}
+.ln .hlb{position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(244,63,94,.16);border-left:6px solid var(--r);opacity:0}
+.kw{color:#7aa2ff}.str{color:#fbbf24}.id{color:#e6ebff}.cm{color:#5b678a}
+#cap{left:60px;right:60px;top:1530px;height:90px;display:flex;align-items:center;justify-content:center;text-align:center}
+#cap span.w{font:800 52px Inter;letter-spacing:-.8px;color:rgba(255,255,255,.5);margin:0 9px}
+#cap span.w.on{color:#fff}#cap span.w.hl{color:var(--teal)}
+#cta{left:0;right:0;top:640px;text-align:center}
+#cta .c{font:700 46px Inter;color:#9ca3af}
+#cta .k{display:inline-block;margin-top:24px;padding:30px 90px;border-radius:44px;background:var(--brand);font:800 140px Inter;letter-spacing:-3px;color:#fff;box-shadow:0 30px 90px rgba(0,80,255,.45)}
+#cta .s{margin-top:30px;font:600 38px Inter;color:#9ca3af}
+#brand{left:0;right:0;bottom:90px;display:flex;justify-content:center;align-items:center;gap:12px;font:700 28px Inter;color:#b9bec8}
+#brand i{width:26px;height:26px;border-radius:7px;background:var(--brand);transform:rotate(45deg)}
+</style></head>
+<body>
+<div id="head" class="abs"><div id="tag">LEFT JOIN</div><div id="hl">Same LEFT JOIN.<br>One line moved: <em>5 rows → 2</em></div></div>
+<div id="title" class="abs">LEFT JOIN <span>+ a filter</span></div>
+<div id="chips" class="abs"><div class="chip">QUERY <b id="qn">WHERE</b></div><div class="chip">ROWS OUT <b id="rows">—</b></div></div>
+
+<div id="stage" class="abs">
+  <div class="lab" style="left:40px">customers</div><div class="lab" id="olab" style="left:680px">orders</div>
+  <div id="plat" class="abs"></div>
+  <div id="blocks"></div>
+  <div id="scan" class="abs"></div>
+  <div id="eq" class="abs">NULL = 'delivered' → <span style="color:#fda4af">not true</span></div>
+  <div id="badge" class="abs"><div id="bdg"></div></div>
+  <div id="rule" class="abs"><div class="k">THE RULE</div><div class="t">Filtering the <em>right</em> table?<br>Put it in <em>ON</em>,<br>not <s>WHERE</s>.</div></div>
+  <div id="step" class="abs"></div>
+</div>
+
+<div id="code" class="abs"><div class="bar"><i></i><i></i><i></i>&nbsp; query.sql<span id="qstate">LEFT JOIN</span></div><div id="lines"></div></div>
+<div id="cap" class="abs"></div>
+<div id="cta" class="abs"><div class="c">Comment</div><div class="k">SQL</div><div class="s">for my SQL interview pack</div></div>
+<div id="brand" class="abs"><i></i>Datavidhya</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const p=(t,a,d=.35)=>eo((t-a)/d);
+function show(el,v,dy=0,sc=0){el.style.opacity=v;el.style.visibility=v<=.001?'hidden':'visible';let tr='';if(dy)tr+=`translateY(${(1-v)*dy}px) `;if(sc)tr+=`scale(${lerp(sc,1,v)})`;el.style.transform=tr}
+
+// ---- data
+const C=[['Asha',1],['Ravi',2],['Meera',3],['Kabir',4],['Neha',5]];
+const O=[{c:0,id:'#101',st:'delivered'},{c:1,id:'#102',st:'delivered'},{c:2,id:'#103',st:'cancelled'}];
+const ROW_Y=i=>110+i*108, CX=40, OX0=680, OX1=355;
+const B=$('blocks'), cust=[], ords=[], nul=[];
+C.forEach(([n,id],i)=>{const d=document.createElement('div');d.className='blk cust';d.innerHTML=`<i>${id}</i>${n}`;B.appendChild(d);cust.push(d)});
+O.forEach(o=>{const d=document.createElement('div');d.className='blk ord';d.innerHTML=`${o.id}<span class="st ${o.st==='delivered'?'ok':'no'}">${o.st}</span>`;B.appendChild(d);ords.push(d)});
+C.forEach((_,i)=>{const d=document.createElement('div');d.className='blk nul';d.textContent='NULL';B.appendChild(d);nul.push(d)});
+
+// ---- code panel
+const L=[
+ ['<span class="kw">SELECT</span> <span class="id">c.name, o.order_id</span>'],
+ ['<span class="kw">FROM</span> <span class="id">customers c</span>'],
+ ['<span class="kw">LEFT JOIN</span> <span class="id">orders o</span>'],
+ ['  <span class="kw">ON</span> <span class="id">o.customer_id = c.id</span>'],
+ ['W']];
+const LN=$('lines');
+L.forEach((l,i)=>{const d=document.createElement('div');d.className='ln';d.innerHTML=`<div class="hlb"></div><span class="n">${i+1}</span><span class="tx">${l[0]}</span>`;LN.appendChild(d)});
+const ln=[...LN.children];
+const WHERE_TX='<span class="kw">WHERE</span> <span class="id">o.status = </span><span class="str">\'delivered\'</span>';
+const AND_TX='    <span class="kw" style="color:#4ade80">AND</span> <span class="id">o.status = </span><span class="str">\'delivered\'</span>';
+
+let CFG={cues:{},caps:[]};
+window.setup=c=>{CFG=c; if(c.hook){ if(c.hook.tag) $('tag').innerHTML=c.hook.tag; if(c.hook.html) $('hl').innerHTML=c.hook.html; }};
+function captions(t){
+  const el=$('cap'); let cur=null;
+  for(const c of CFG.caps){ if(t>=c[0]-0.02 && t<c[1]) {cur=c;break} }
+  if(!cur){el.style.opacity=0;return}
+  if(el.dataset.k!=cur[0]){el.innerHTML=cur[2].map(w=>`<span class="w">${w[0]}</span>`).join('');el.dataset.k=cur[0]}
+  const sp=el.children; cur[2].forEach((w,i)=>{sp[i].className='w'+(t>=w[1]?(w[2]?' hl':' on'):'')});
+  el.style.opacity=eo((t-cur[0])/.12);
+}
+function place(el,x,y,o=1,extra=''){el.style.left=x+'px';el.style.top=y+'px';el.style.opacity=o;el.style.visibility=o<=.001?'hidden':'visible';el.style.transform=extra}
+function tint(el,col){el.style.outline=col?`4px solid ${col}`:'none';el.style.outlineOffset='3px'}
+
+// A row "falls" when it's filtered out: red flash, tilt, drop, fade
+function fall(t,t0){ const k=clamp((t-t0)/.7); return {o:1-eio(k), dy:eio(k)*260, rot:eio(k)*14, red:t>=t0-.25}; }
+
+window.render=function(t){
+  const c=CFG.cues, H=c.setup||4;
+  const cu=k=>c[k]!=null?c[k]:1e9;
+  // ---------- header: hook text, then title + tracker chips
+  const ho=p(t,H-.25,.35);
+  show($('head'),1-ho,0); show($('title'),ho,-20);
+  // ---------- phases
+  // hook preview (t<H): rows already joined with ON (5), the condition jumps to WHERE at ~1.0 s and 3 rows fall → 2
+  // body: reset → customers & orders appear → join (WHERE query) → scan + falls → 2 rows → move to ON → rejoin 5 rows → rule → CTA
+  const inHook=t<H;
+  const reset=p(t,H,.4);            // 0→1 as body starts
+  const tJoin=cu('join'), tWh=cu('wh'), tDrop=cu('drop'), tMeera=cu('meera'), tTwo=cu('two'), tMove=cu('move'), tDuring=cu('during'), tFive=cu('five'), tRule=cu('rule'), tCta=cu('cta');
+  let qWhere = true;  // which query the code panel shows
+  const HM=c.hmove??1.0, HF=c.hfall??1.15;
+  if(inHook) qWhere = t>=HM; else qWhere = t<tMove+.3;
+  // ---------- code panel lines
+  ln[4].querySelector('.tx').innerHTML = qWhere?WHERE_TX:AND_TX;
+  ln[4].querySelector('.n').textContent = '5';
+  // the condition line pops when it moves (WHERE ↔ ON)
+  const pop = inHook? clamp(back((t-HM)/.35),0,1.15) : (t>=tMove? clamp(back((t-tMove-.3)/.35),0,1.15):1);
+  ln[4].style.transform = `scale(${lerp(.92,1,Math.min(pop,1))})`; ln[4].style.transformOrigin='left center';
+  let hl=-1;
+  if(inHook){ hl = t>=HM?4:3 }
+  else if(t>=cu('write')-.1 && t<cu('where')) hl=2;
+  else if(t>=cu('where')-.1 && t<tJoin) hl=4;
+  else if(t>=tJoin && t<tWh) hl=2;
+  else if(t>=tWh && t<tMove) hl=4;
+  else if(t>=tMove && t<tFive) hl=3;
+  ln.forEach((l,i)=>{const b=l.querySelector('.hlb'); const on=i===hl || (i===4&&hl===3&&!qWhere); b.style.opacity=on?1:0;
+    const good=(!qWhere && (i===3||i===4)); b.style.background=good?'rgba(34,197,94,.14)':'rgba(244,63,94,.16)'; b.style.borderLeftColor=good?'#22c55e':'#f43f5e'});
+  $('qstate').textContent = qWhere?'filter in WHERE':'filter in ON';
+  show($('code'), 1-p(t,tCta,.3));
+  // ---------- chips
+  $('qn').textContent = qWhere?'WHERE':'ON'; $('qn').style.color = qWhere?'#fda4af':'#86efac';
+  // ---------- blocks
+  let rowsOut='—', step='';
+  for(let i=0;i<5;i++){
+    let cx=CX, y=ROW_Y(i), co=1, nx=OX1, no=0, oy=y, ex='', nex='', red=false, green=false;
+    // order block for this customer?
+    const oi=O.findIndex(o=>o.c===i);
+    if(inHook){
+      // joined state with ON: Asha/Ravi have orders, Meera/Kabir/Neha NULL. At 1.0 s WHERE: Meera's row (cancelled… shown as order) and Kabir/Neha fall.
+      // In the WHERE query Meera's cancelled order is joined, so show it attached during the hook too.
+      const f = (i>=2)? fall(t,HF+(i-2)*.12) : null;
+      co = f? f.o:1;
+      // ON version (before the move): Meera's cancelled order doesn't match → NULL. WHERE version: it joins, then the row is filtered out.
+      const meeraNull = (oi===2 && t<HM);
+      if(oi>=0){ place(ords[oi],OX1,y,meeraNull?0:co,f?`translateY(${f.dy}px) rotate(${f.rot}deg)`:''); }
+      no = (oi<0 || meeraNull)? co:0;
+      if(f){ ex=`translateY(${f.dy}px) rotate(${f.rot}deg)`; red=f.red; nex=ex; }
+      place(cust[i],cx,y,co*(1-reset),ex); place(nul[i],OX1,y,no*(1-reset),nex);
+      if(oi>=0) ords[oi].style.opacity=(meeraNull?0:co)*(1-reset);
+      tint(cust[i], red?'#f43f5e':null);
+      rowsOut = t<HF? '5' : (t<HF+.5? '5 → 2' : '2');
+      step = t<HM? 'rows out: <b>5</b>' : (t<HF?'condition moved to <b>WHERE</b>':'rows out: <b style="color:#fda4af">2</b>');
+      continue;
+    }
+    // body
+    const appear = p(t, (i<3?cu('names'):cu('none')) + i*.1, .35);
+    co = appear;
+    let custTr=`translateX(${(1-appear)*-60}px)`;
+    // order blocks: appear on the right, then slide left to attach at join
+    if(oi>=0){
+      const oa=p(t,cu('names')+.15+oi*.12,.35);
+      let ox=lerp(OX0,OX1,eio((t-tJoin-oi*.12)/.6));
+      let oo=oa, otr='';
+      // WHERE phase falls
+      if(t<tMove){
+        if(oi===2){ const f=fall(t,tMeera+.15); oo*=f.o; otr=`translateY(${f.dy}px) rotate(${f.rot}deg)`; if(t>=tMeera-.1 && t<tMeera+.9) tint(ords[oi],'#f43f5e'); else tint(ords[oi],null);} else tint(ords[oi], (t>=tWh+.3+oi*.25 && t<tMove)?'#22c55e':null);
+      } else {
+        // ON query: rejoin. Asha/Ravi orders come back attached; Meera's cancelled order comes back on the right and stays unmatched
+        const rj=p(t,tDuring+oi*.12,.45);
+        if(oi===2){ ox=OX0; oo=rj*.45; otr=''; tint(ords[oi],null); }
+        else { ox=OX1; oo=Math.max(oo* (t<tMove+.4?1:1), rj); tint(ords[oi],'#22c55e'); }
+        if(t<tDuring){ oo = oi===2?0:oo; }
+      }
+      place(ords[oi],ox,y,oo,otr);
+    }
+    // NULL blocks for Kabir/Neha appear at the join (WHERE query) and for Meera too in the ON query
+    let nO=0, nTr='';
+    if(t<tMove){
+      if(oi<0){ nO=p(t,cu('nulls')-.1+(i-3)*.12,.3)*(t>=tJoin?1:0); }
+    } else {
+      if(oi<0 || oi===2){ nO=p(t,tDuring+.2+(i-2)*.12,.4); }
+    }
+    // WHERE falls for Kabir/Neha (drop) and Meera (meera)
+    if(t<tMove){
+      if(i>=3){ const f=fall(t,tDrop+.1+(i-3)*.15); co*=f.o; nO*=f.o; custTr+=` translateY(${f.dy}px) rotate(${f.rot}deg)`; nTr=`translateY(${f.dy}px) rotate(${f.rot}deg)`; red=f.red && t>=tWh; }
+      if(i===2){ const f=fall(t,tMeera+.15); co*=f.o; custTr+=` translateY(${f.dy}px) rotate(${f.rot}deg)`; red=f.red; }
+      if(i<2 && t>=tWh+.3+i*.25) green=true;
+    } else {
+      // ON query: everyone comes back
+      const back_=p(t,tMove+.15+i*.08,.45); co=back_; custTr=`translateY(${(1-back_)*-40}px)`;
+      if(t>=tFive-.2) green=true;
+    }
+    place(cust[i],cx,y,co,custTr); tint(cust[i], red?'#f43f5e':(green?'#22c55e':null));
+    place(nul[i],OX1,y,nO,nTr);
+    nul[i].style.borderColor = (t>=tMove)?'#f59e0b':'#f59e0b';
+  }
+  // ---------- scan line (WHERE pass)
+  if(!inHook && t>=tWh && t<tTwo){ const k=clamp((t-tWh)/(Math.max(1.2,tMeera+.3-tWh))); $('scan').style.top=(ROW_Y(0)-14+k*560)+'px'; $('scan').style.opacity=Math.min(1,(t-tWh)/.2)*(1-p(t,tTwo-.3,.3)); }
+  else $('scan').style.opacity=0;
+  show($('eq'), (!inHook && t>=cu('nulleq')-.1 && t<tDrop+.6)? back((t-cu('nulleq')+.1)/.4) : 0, 0, .7);
+  // ---------- badges
+  let bdg='', bcol='';
+  if(!inHook && t>=tTwo && t<tMove){ bdg='2 rows = INNER JOIN'; bcol='r'; }
+  const be=$('bdg'); be.textContent=bdg;
+  be.style.background = bcol==='r'?'rgba(244,63,94,.16)':'rgba(34,197,94,.14)'; be.style.border = `4px solid ${bcol==='r'?'#f43f5e':'#22c55e'}`; be.style.color = bcol==='r'?'#fda4af':'#86efac';
+  const bt = bcol==='r'? tTwo : tFive;
+  show($('badge'), bdg? clamp(back((t-bt)/.4),0,1.1):0, 0, .6);
+  $('badge').style.top = '400px';
+  // ---------- rows-out tracker + step label
+  if(!inHook){
+    if(t<tJoin) { rowsOut='—'; step = t>=cu('ask')? 'show <b>every</b> customer + their delivered orders' : (t>=cu('names')? 'customers · orders':''); }
+    else if(t<tWh){ rowsOut='5'; step='step 1 · <b>LEFT JOIN</b> runs'; }
+    else if(t<tTwo){ rowsOut = t<tDrop+.3?'5': (t<tMeera+.4?'3':'2'); step='step 2 · <b>WHERE</b> runs on the result'; }
+    else if(t<tMove){ rowsOut='2'; step='LEFT JOIN behaved like <b style="color:#fda4af">INNER JOIN</b>'; }
+    else if(t<tFive){ rowsOut = t<tDuring+.6?'…':'5'; step='filter inside <b style="color:#86efac">ON</b>: applied while matching'; }
+    else { rowsOut='5'; step='<b style="color:#86efac;font:900 40px Inter">5 rows ✓ every customer is back</b>'; }
+  }
+  $('rows').textContent=rowsOut; $('rows').style.color = rowsOut==='2'||rowsOut==='5 → 2'?'#fda4af':(rowsOut==='5'&&!qWhere?'#86efac':'#eef2ff');
+  $('step').innerHTML=step; $('step').style.opacity = 1-p(t,tRule,.3);
+  $('olab').style.opacity = (!inHook && t<tJoin+.4)? p(t,cu('names'),.3)*(1-p(t,tJoin,.4)) : 0;
+  // ---------- rule card + CTA
+  const rk=p(t,tRule,.4)*(1-p(t,tCta,.3)); show($('rule'),rk,30);
+  if(rk>0){ B.style.opacity=1-rk*.85; } else B.style.opacity=1;
+  show($('stage'),1-p(t,tCta,.3)); show($('chips'),(inHook?0:ho)*(1-p(t,tCta,.3)));
+  $('title').style.opacity = ho*(1-p(t,tCta,.3));
+  if(t>=H-.05 && t<tCta) captions(t); else $('cap').style.opacity=0;
+  const ct=p(t,tCta,.4); show($('cta'),ct,30); $('cta').querySelector('.k').style.transform=`scale(${lerp(.7,1,back((t-tCta-.1)/.5))})`; $('cta').querySelector('.s').style.opacity=p(t,cu('pack'),.4);
+};
+</script></body></html>
