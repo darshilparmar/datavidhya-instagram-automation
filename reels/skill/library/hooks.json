@@ -61,7 +61,19 @@
    "used_in": [
     "parquet-shrinks:B"
    ],
-   "results": []
+   "results": [
+    {
+     "reel": "2026-12-04/parquet-shrinks",
+     "hook": "B",
+     "views": 2685,
+     "likes": 45,
+     "comments": 17,
+     "avg_watch_s": 8.6,
+     "won": false,
+     "date": "2026-12-05",
+     "test": "hook, 3 trials ~15 h"
+    }
+   ]
   },
   {
    "id": "H04-named-person-moment",
@@ -273,7 +285,19 @@
    "used_in": [
     "parquet-shrinks:A"
    ],
-   "results": []
+   "results": [
+    {
+     "reel": "2026-12-04/parquet-shrinks",
+     "hook": "A",
+     "views": 10870,
+     "likes": 219,
+     "comments": 138,
+     "avg_watch_s": 11.6,
+     "won": true,
+     "date": "2026-12-05",
+     "test": "hook, 3 trials ~15 h"
+    }
+   ]
   },
   {
    "id": "H15-listicle",
@@ -289,7 +313,19 @@
     "5 SQL habits that save you from 3 AM pipeline failures."
    ],
    "used_in": [],
-   "results": []
+   "results": [
+    {
+     "reel": "2026-12-04/parquet-shrinks",
+     "hook": "C",
+     "views": 1308,
+     "likes": 12,
+     "comments": 2,
+     "avg_watch_s": 5.5,
+     "won": false,
+     "date": "2026-12-05",
+     "test": "hook, 3 trials ~15 h"
+    }
+   ]
   },
   {
    "id": "H16-comment-gate",

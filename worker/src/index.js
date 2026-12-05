@@ -586,9 +586,12 @@ async function maybeDecide(env, t, forcedPostId, force = false) {
     .sort((a, b) => b.score - a.score || (b.shares || 0) - (a.shares || 0));
   const win = forcedPostId ? ranked.find((r) => r.post_id === Number(forcedPostId)) : ranked[0];
   if (!win) return { error: "that post is not a live trial of this test" };
-  const reason = forcedPostId ? `picked by hand: hook ${win.hook}` :
+  // Trial reels can't be shared to followers through the API (Meta exposes graduation only in the Instagram app),
+  // so by default the winner is just marked here and Darshil taps "Share to everyone" on it. auto_publish=1 re-posts (old behaviour).
+  const share = t.auto_publish ? "" : ` — share trial ${win.hook} to everyone in the Instagram app`;
+  const reason = (forcedPostId ? `picked by hand: hook ${win.hook}` :
     win.basis === "views" ? `hook ${win.hook}: best score (${win.views} views, ${win.likes ?? 0} likes, ${win.comments ?? 0} comments)`
-    : `hook ${win.hook}: most engagement (${win.likes ?? 0} likes, ${win.comments ?? 0} comments) — no insights access, watch time unavailable`;
+    : `hook ${win.hook}: most engagement (${win.likes ?? 0} likes, ${win.comments ?? 0} comments) — no insights access, watch time unavailable`) + share;
   let publishId = null;
   if (t.auto_publish) {
     const src = fresh.find((p) => p.id === win.post_id);
@@ -632,7 +635,7 @@ async function testsApi(req, url, env) {
     const caption = b.caption ? String(b.caption).slice(0, 2200) : null;
     const t = await env.DB.prepare(`INSERT INTO tests (title, slug, keyword, caption, decide_after_hours, winner_at, auto_publish, status, created_at, updated_at)
         VALUES (?,?,?,?,?,?,?,'running',?,?) RETURNING id`)
-      .bind(String(b.title || "Hook test").slice(0, 120), b.slug || null, kw, caption, hours, winnerAt, b.auto_publish === false ? 0 : 1, now(), now()).first();
+      .bind(String(b.title || "Hook test").slice(0, 120), b.slug || null, kw, caption, hours, winnerAt, b.auto_publish === true ? 1 : 0, now(), now()).first();
     const strategy = ["MANUAL", "SS_PERFORMANCE"].includes(String(b.trial_strategy || "").toUpperCase()) ? String(b.trial_strategy).toUpperCase() : "MANUAL";
     let i = 0;
     for (const tr of trials) {

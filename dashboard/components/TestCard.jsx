@@ -20,8 +20,8 @@ export default function TestCard({ t }) {
         <div>
           <h2>{t.title} {t.keyword && <span className="pill blue" style={{ marginLeft: 8 }}>{t.keyword}</span>} <span className={"pill " + tone} style={{ marginLeft: 4 }}>{label}</span></h2>
           <div className="sub">
-            {t.status === "running" && (t.decide_at ? <>Decides {ist(t.decide_at)} · winner {t.auto_publish ? "posts automatically" : "waits for your pick"}{t.winner_at ? ` at ${ist(t.winner_at)}` : ""}</> : "Waiting for the trials to go live")}
-            {t.status === "decided" && <>{t.reason}{t.winner_post && <> · normal reel {t.winner_post.status === "published" && t.winner_post.permalink ? <a href={t.winner_post.permalink} target="_blank" rel="noreferrer">live ↗</a> : `${t.winner_post.status} for ${ist(t.winner_post.publish_at)}`}</>}</>}
+            {t.status === "running" && (t.decide_at ? <>Decides {ist(t.decide_at)} · {t.auto_publish ? <>winner re-posts automatically{t.winner_at ? ` at ${ist(t.winner_at)}` : ""}</> : <>then you share the winning trial to everyone in the app</>}</> : "Waiting for the trials to go live")}
+            {t.status === "decided" && <>{t.reason}{!t.winner_post && (() => { const w = t.trials.find((x) => x.id === t.winner_post_id); return w?.permalink ? <> · <a href={w.permalink} target="_blank" rel="noreferrer"><b>open hook {w.hook} → tap “Share to everyone” ↗</b></a></> : null; })()}{t.winner_post && <> · normal reel {t.winner_post.status === "published" && t.winner_post.permalink ? <a href={t.winner_post.permalink} target="_blank" rel="noreferrer">live ↗</a> : `${t.winner_post.status} for ${ist(t.winner_post.publish_at)}`}</>}</>}
             {t.status === "failed" && (t.reason || "No trial went live")}
           </div>
         </div>
@@ -42,11 +42,11 @@ export default function TestCard({ t }) {
               <td className="num">{n(x.views)}</td><td className="num">{sec(x.avg_watch_ms)}</td><td className="num">{x.total_watch_ms == null ? "—" : n(Math.round(x.total_watch_ms / 1000)) + " s"}</td>
               <td className="num">{n(x.shares)}</td><td className="num">{n(x.saves)}</td><td className="num">{n(x.comments)}</td>
               <td><div className="track" style={{ height: 10 }}><div className="bar" style={{ width: `${100 * (x.score || 0) / best}%`, background: won ? "var(--green)" : "var(--blue-bar)" }} /></div></td>
-              <td>{t.status === "running" && x.status === "published" && <button className="btn" disabled={pending} onClick={() => confirm(`Post hook ${x.hook} as the normal reel?`) && act("pick", { post_id: x.id })}>Pick</button>}</td>
+              <td>{t.status === "running" && x.status === "published" && <button className="btn" disabled={pending} onClick={() => confirm(t.auto_publish ? `Post hook ${x.hook} as the normal reel?` : `Pick hook ${x.hook} as the winner? (You then share it to everyone in the app.)`) && act("pick", { post_id: x.id })}>Pick</button>}</td>
             </tr>);
         })}</tbody>
       </table>
-      <div className="hint" style={{ marginTop: 10 }}>Score = total watch time (views × average seconds watched). Numbers refresh hourly.</div>
+      <div className="hint" style={{ marginTop: 10 }}>Score = views + 10 × likes + 20 × comments. Numbers refresh every 30 minutes. Instagram's API can't share a trial reel to followers, so share the winner from the app.</div>
     </div>
   );
 }

@@ -32,3 +32,5 @@ Updated: 2026-12-04. The weekly research run and every production session add le
 
 - 2026-12-04 · Hook: biryani v1 opened with "Priya ordered biryani" and a phone. Darshil: the first 1–3 s must say what the video is about. v2 opens with INTERVIEW QUESTION + the question + order → ? → dashboard (4.2 s) on frame 0; topic rule added above.
 - 2026-12-04 · Captions on screen: small karaoke captions (2–3 words, current word lit, keywords teal) built from the voice's word timings, not big headline captions.
+
+- 2026-12-05 · Hook test #1 (Parquet, trials ~15 h): A H14-versus "Same data. CSV: huge. Parquet: tiny." won by far: 10.9K views, 219 likes, 138 comments, 11.6 s avg watch, vs B counterintuitive-why 2.7K / 8.6 s and C listicle 1.3K / 5.5 s. The hook that SHOWS the result as a concrete contrast (two things, one visible difference) beat the clever claim and the question. Lead with the visible before/after; keep listicle openers for later tests.

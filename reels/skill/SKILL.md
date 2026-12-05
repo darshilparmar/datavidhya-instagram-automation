@@ -28,7 +28,7 @@ Every daily test changes exactly ONE variable so the winner tells us something:
 Rough rotation: two hook tests, then one voice test; use the best hook pattern so far in voice tests. Record the test kind and the winner in `reels/style_log.json`, and the per-voice numbers in `voices.json` results.
 
 ## Hook tests (the daily loop) — ALWAYS 3 trial versions
-**Every reel goes out as exactly 3 trial reels** (Darshil, 5 Dec 2026): same body, 3 different hooks from 3 different hook patterns, `MANUAL` graduation. Never schedule a reel as a single normal reel. 24 h after the last one is live, the bot picks the one with the most total watch time and re-posts it as a normal reel at the evening slot (the API cannot graduate trial reels). Create tests from the dashboard (Schedule → Hook test) or `POST /api/tests` on the worker. One reel per day: today's trials + yesterday's winner.
+**Every reel goes out as exactly 3 trial reels** (Darshil, 5 Dec 2026): same body, 3 different hooks from 3 different hook patterns, `MANUAL` graduation. Never schedule a reel as a single normal reel. 24 h after the last one is live, the bot picks the winner (views + 10 × likes + 20 × comments) and marks it on the dashboard. **Never re-post the winner as a new reel** (Darshil, 5 Dec): the winning trial is shared to everyone in the Instagram app ("Share to everyone"), because Meta's API can't graduate trial reels. Tests are created with auto_publish = 0. Create tests from the dashboard (Schedule → Hook test) or `POST /api/tests` on the worker. One reel per day: today's trials + yesterday's winner.
 
 ## 0. Choose a look, a format and hooks (always vary)
 The libraries live in `library/`: **`styles.json`** (12 looks such as code cards, chalkboard, UI-mock story, isometric world, 3D cutaway, algo stage, fable, split metaphor, big-number trick, neon charts, tiles + avatar, retro terminal, plus 13 story formats) and **`hooks.json`** (17 opening patterns). Each entry has evidence (the outlier reels it came from) and `used_in`. They are refreshed weekly by a scheduled task, so re-read them every time.
@@ -77,7 +77,7 @@ Checks before delivering:
 - Frames at the key cues match what the voice says.
 
 ## 7. Deliver
-Copy `out/*.mp4` to `reels/<date>/<slug>/` in the DataVidhya folder. Schedule as a **hook test with 3 trials** (dashboard Schedule → Hook test, or a `tests` row + 3 `posts` rows with role 'trial', trial 'MANUAL'): trials at 10:00 IST, winner auto-posted next day 19:30 IST. Daily rhythm: today's 3 trials + yesterday's winner = one normal reel a day.
+Copy `out/*.mp4` to `reels/<date>/<slug>/` in the DataVidhya folder. Schedule as a **hook test with 3 trials** (dashboard Schedule → Hook test, or a `tests` row + 3 `posts` rows with role 'trial', trial 'MANUAL'): trials at 10:00 IST; the next day the bot marks the winner and Darshil taps "Share to everyone" on that trial. Daily rhythm: today's 3 trials + yesterday's winner shared to followers.
 
 ## Files
 ```

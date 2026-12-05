@@ -21,7 +21,7 @@ t0 = datetime.date.fromisoformat(day)
 trial_at = f"{t0}T04:30:00.000Z"; win_at = f"{t0 + datetime.timedelta(days=1)}T14:00:00.000Z"
 now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S.000Z")
 q = lambda s: "'" + s.replace("'", "''") + "'"
-sql = [f"INSERT INTO tests (title,slug,keyword,caption,decide_after_hours,winner_at,auto_publish,status,created_at,updated_at) VALUES ({q(title)},{q(slug)},{q(kw)},{q(cap)},24,{q(win_at)},1,'running',{q(now)},{q(now)});"]
+sql = [f"INSERT INTO tests (title,slug,keyword,caption,decide_after_hours,winner_at,auto_publish,status,created_at,updated_at) VALUES ({q(title)},{q(slug)},{q(kw)},{q(cap)},24,{q(win_at)},0,'running',{q(now)},{q(now)});"]
 for v, lab in zip("ABC", labels):
     sql.append(f"INSERT INTO posts (video_url,caption,keyword,publish_at,trial,share_to_feed,thumb_offset,title,status,attempts,test_id,hook,role,created_at,updated_at) VALUES ({q(urls[v])},{q(cap)},{q(kw)},{q(trial_at)},'MANUAL',0,{thumb},{q(title+' — trial '+v+' ('+lab+')')},'scheduled',0,(SELECT max(id) FROM tests WHERE slug={q(slug)}),{q(v)},'trial',{q(now)},{q(now)});")
 open(f"/tmp/sched_{slug}.sql", "w").write("\n".join(sql))
