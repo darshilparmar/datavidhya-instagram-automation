@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/* Look L03 UI-mock story: a named person + a real-looking app UI, the camera follows one event through the system.
+   Fonts (Inter, JB) injected by engine/render.py */
+:root{--bg:#07080b;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f4f5f7;--muted:#9aa0ab;--teal:#2dd4bf;--amber:#fbbf24;
+ --bronze:#c08457;--silver:#cbd5e1;--gold:#facc15;--green:#4ade80;--brand:#0050ff;--kafka:#a78bfa;--spark:#fb923c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;color:var(--text);font-family:Inter}
+.abs{position:absolute}
+#world{position:absolute;inset:0;transform-origin:540px 960px}
+#grid{position:absolute;left:-600px;top:-600px;width:2280px;height:3120px;background:
+  linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/60px 60px,
+  linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/60px 60px;
+  mask-image:radial-gradient(900px 1100px at 50% 45%,#000 30%,transparent 80%)}
+#glow{position:absolute;inset:0;background:radial-gradient(800px 700px at 50% 40%,rgba(45,212,191,.08),transparent 70%)}
+/* phone */
+#phone{left:310px;top:560px;width:460px;height:900px;border-radius:64px;background:linear-gradient(180deg,#14161c,#0d0f14);border:2px solid var(--line);
+  box-shadow:0 40px 120px rgba(0,0,0,.6), inset 0 0 0 10px #090a0d;padding:46px 34px}
+#notch{position:absolute;left:170px;top:22px;width:120px;height:30px;border-radius:20px;background:#000}
+#tag{left:388px;top:500px;padding:10px 18px;border-radius:12px;background:var(--glass);border:1px solid var(--line);font:600 26px Inter;display:flex;gap:10px;align-items:center}
+#tag i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#f472b6,#fb923c);display:inline-block}
+.app-h{font:700 30px Inter;margin-top:26px}
+.app-s{font:500 22px Inter;color:var(--muted);margin-top:6px}
+.dish{margin-top:30px;border-radius:26px;background:var(--glass);border:1px solid var(--line);padding:22px;display:flex;gap:18px;align-items:center}
+.plate{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fde68a,#f59e0b 45%,#b45309 75%,#78350f);box-shadow:0 0 0 8px #e5e7eb20}
+.dish b{font:700 28px Inter;display:block}.dish span{font:500 22px Inter;color:var(--muted)}
+.row{display:flex;justify-content:space-between;font:500 24px Inter;color:var(--muted);margin-top:22px}
+.row b{color:var(--text)}
+#pay{position:absolute;left:34px;right:34px;bottom:56px;height:96px;border-radius:26px;background:var(--teal);color:#062b26;font:800 34px Inter;display:flex;align-items:center;justify-content:center}
+#status{position:absolute;left:34px;right:34px;bottom:56px;height:96px;border-radius:26px;background:#1f2937;border:1px solid var(--line);font:700 28px Inter;display:flex;align-items:center;justify-content:center;gap:12px}
+#ripple{position:absolute;width:40px;height:40px;border-radius:50%;border:4px solid #fff;left:540px;top:1350px;margin:-20px 0 0 -20px}
+/* event card */
+#evt{left:0;top:0;width:420px;padding:22px 26px;border-radius:22px;background:#0f172a;border:2px solid var(--teal);font:400 24px JB;line-height:1.55;box-shadow:0 20px 60px rgba(45,212,191,.25)}
+#evt .k{color:#7dd3fc}#evt .s{color:#fcd34d}#evt .n{color:#a7f3d0}
+#evt .city{display:block}
+/* kafka log */
+#kafka{left:80px;top:610px;width:920px;height:250px;border-radius:30px;background:var(--glass);border:2px solid var(--line);padding:24px 28px}
+.lab{font:700 26px Inter;display:flex;gap:12px;align-items:center}
+.lab i{display:inline-block;width:16px;height:16px;border-radius:5px}
+.lab small{font:500 22px JB;color:var(--muted);margin-left:auto}
+#log{position:absolute;left:28px;right:28px;top:84px;height:136px;overflow:hidden}
+.off{position:absolute;top:0;width:150px;height:130px;border-radius:16px;background:rgba(167,139,250,.12);border:2px solid rgba(167,139,250,.35);font:500 22px JB;color:var(--muted);padding:14px}
+.off b{display:block;color:var(--text);font:700 24px JB;margin-top:8px}
+/* spark */
+#spark{left:80px;top:940px;width:920px;height:190px;border-radius:30px;background:var(--glass);border:2px solid var(--line);padding:24px 28px}
+#gear{position:absolute;right:40px;top:40px;width:110px;height:110px}
+/* lakehouse */
+#lake{left:80px;top:1210px;width:920px;height:420px;border-radius:30px;background:var(--glass);border:2px solid var(--line);padding:24px 28px}
+.layer{position:absolute;left:28px;right:28px;height:92px;border-radius:18px;border:2px solid;display:flex;align-items:center;padding:0 22px;gap:16px;font:700 28px Inter}
+.layer span{font:500 22px JB;color:var(--muted)}
+/* dashboard */
+#dash{left:120px;top:560px;width:840px;height:640px;border-radius:34px;background:#0c0f15;border:2px solid var(--line);padding:30px 34px;box-shadow:0 30px 100px rgba(0,0,0,.5)}
+#dash .h{display:flex;justify-content:space-between;align-items:center;font:700 30px Inter}
+#dash .h small{font:600 22px Inter;color:var(--green)}
+#bars{position:absolute;left:34px;right:34px;bottom:70px;height:400px;display:flex;align-items:flex-end;gap:14px}
+.bar{flex:1;border-radius:10px 10px 4px 4px;background:#334155}
+#axis{position:absolute;left:34px;right:34px;bottom:30px;display:flex;justify-content:space-between;font:500 20px JB;color:var(--muted)}
+#spike{left:640px;top:520px;padding:12px 20px;border-radius:14px;background:#052e16;border:2px solid var(--green);font:700 26px Inter;color:var(--green)}
+#mini{left:740px;top:1260px;width:240px;padding:16px 18px;border-radius:22px;background:#14161c;border:2px solid var(--line);font:600 22px Inter}
+#mini .st{margin-top:10px;font:700 24px Inter;color:var(--amber)}
+/* captions */
+#cap{left:60px;right:60px;top:150px;height:300px}
+.capline{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:800 66px Inter;letter-spacing:-1.2px;line-height:1.12}
+.capline>span{display:block}
+.capline.hook{font-size:74px}
+b.t{color:var(--teal)} b.a{color:var(--amber)} b.k{color:var(--kafka)} b.s{color:var(--spark)} b.g{color:var(--gold)} b.gr{color:var(--green)}
+#pill{left:0;right:0;bottom:180px;text-align:center}
+#pill span{display:inline-block;padding:12px 24px;border-radius:16px;background:rgba(0,0,0,.65);border:1px solid var(--line);font:700 34px Inter}
+#cta{left:0;right:0;top:820px;text-align:center}
+#cta .c{font:700 44px Inter;color:var(--muted)}
+#cta .k{display:inline-block;margin-top:22px;padding:28px 60px;border-radius:40px;background:var(--brand);font:800 104px Inter;letter-spacing:-3px;box-shadow:0 30px 80px rgba(0,80,255,.35)}
+#cta .s{margin-top:28px;font:600 34px Inter;color:var(--muted)}
+#brand{left:0;right:0;bottom:70px;display:flex;justify-content:center;align-items:center;gap:12px;font:700 30px Inter;color:#cfcfd4}
+#brand i{width:30px;height:30px;border-radius:8px;background:var(--brand);display:inline-block;transform:rotate(45deg)}
+</style></head>
+<body>
+<div id="world">
+  <div id="grid"></div><div id="glow"></div>
+  <div id="tag" class="abs"><i></i>Priya</div>
+  <div id="phone" class="abs"><div id="notch"></div>
+    <div class="app-h">Your order</div><div class="app-s">Paradise Kitchen · Mumbai</div>
+    <div class="dish"><div class="plate"></div><div><b>Chicken Biryani</b><span>Full · extra raita</span></div></div>
+    <div class="row"><span>Item total</span><b>₹309</b></div><div class="row"><span>Delivery</span><b>₹40</b></div>
+    <div class="row" style="color:var(--text);font-weight:700"><span>To pay</span><b>₹349</b></div>
+    <div id="pay">Pay ₹349</div>
+    <div id="status">🍳 Preparing your order</div>
+  </div>
+  <div id="ripple" class="abs"></div>
+  <div id="kafka" class="abs"><div class="lab"><i style="background:var(--kafka)"></i>Kafka<small>topic: orders</small></div><div id="log"></div></div>
+  <div id="spark" class="abs"><div class="lab"><i style="background:var(--spark)"></i>Spark Structured Streaming<small>clean · enrich</small></div>
+    <div style="font:500 24px JB;color:var(--muted);margin-top:24px" id="sparkline">clean · + city</div>
+    <svg id="gear" viewBox="-50 -50 100 100"><g id="gearg"><circle r="24" fill="none" stroke="#fb923c" stroke-width="8"/><g fill="#fb923c">
+      <rect x="-6" y="-44" width="12" height="16" rx="3"/><rect x="-6" y="28" width="12" height="16" rx="3"/><rect x="-44" y="-6" width="16" height="12" rx="3"/><rect x="28" y="-6" width="16" height="12" rx="3"/>
+      <rect x="-6" y="-44" width="12" height="16" rx="3" transform="rotate(45)"/><rect x="-6" y="-44" width="12" height="16" rx="3" transform="rotate(135)"/><rect x="-6" y="-44" width="12" height="16" rx="3" transform="rotate(225)"/><rect x="-6" y="-44" width="12" height="16" rx="3" transform="rotate(315)"/></g></g></svg>
+  </div>
+  <div id="lake" class="abs"><div class="lab"><i style="background:var(--gold)"></i>Lakehouse<small>bronze → silver → gold</small></div>
+    <div class="layer" id="L0" style="top:84px;border-color:#c0845788;background:rgba(192,132,87,.10)"><span style="color:var(--bronze);font:700 28px Inter">Bronze</span><span id="L0t">raw event, as it came</span></div>
+    <div class="layer" id="L1" style="top:192px;border-color:#cbd5e188;background:rgba(203,213,225,.08)"><span style="color:var(--silver);font:700 28px Inter">Silver</span><span id="L1t">cleaned + joined (city)</span></div>
+    <div class="layer" id="L2" style="top:300px;border-color:#facc1588;background:rgba(250,204,21,.08)"><span style="color:var(--gold);font:700 28px Inter">Gold</span><span id="L2t">biryani orders / city / minute</span></div>
+  </div>
+  <div id="evt" class="abs">{ <span class="k">"order_id"</span>: <span class="n">88231</span>,<br>&nbsp;&nbsp;<span class="k">"restaurant"</span>: <span class="s">"Paradise"</span>,<br>&nbsp;&nbsp;<span class="k">"amount"</span>: <span class="n">349</span>,<br>&nbsp;&nbsp;<span class="k">"ts"</span>: <span class="s">"21:04:07"</span><span class="city">,&nbsp;&nbsp;<span class="k">"city"</span>: <span class="s">"Mumbai"</span></span> }</div>
+  <div id="dash" class="abs"><div class="h">Biryani orders · per minute<small id="live">● live</small></div>
+    <div style="font:500 24px Inter;color:var(--muted);margin-top:8px">Mumbai · reads gold</div>
+    <div id="bars"></div><div id="axis"><span>20:52</span><span>20:58</span><span>21:04</span></div></div>
+  <div id="spike" class="abs">▲ spike</div>
+  <div id="mini" class="abs">Priya’s order<div class="st">🍳 Preparing</div></div>
+</div>
+<div id="cap" class="abs"><div id="c0" class="capline"></div><div id="c1" class="capline"></div></div>
+<div id="cta" class="abs"><div class="c">Comment</div><div class="k">PIPELINE</div><div class="s">and I’ll DM you my data engineering starter pack</div></div>
+<div id="brand" class="abs"><i></i>Datavidhya</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,d=.35)=>eo((t-a)/d);
+const lerp=(a,b,x)=>a+(b-a)*x;
+// kafka offsets (older events already in the log)
+const OFFS=[88226,88227,88228,88229,88230,88231];
+const offs=OFFS.map((o,i)=>{const d=document.createElement('div');d.className='off';d.style.left=(i*164)+'px';d.innerHTML=`offset<b>${o}</b>`;$('log').appendChild(d);return d});
+offs[5].style.borderColor='var(--teal)';
+// dashboard bars: steady, then the spike minute
+const BAR=[38,42,40,45,41,44,43,47,46,49,52,96];
+const bars=BAR.map(h=>{const d=document.createElement('div');d.className='bar';$('bars').appendChild(d);return d});
+let CFG={mode:'body',cues:{}};
+window.setup=c=>{CFG=c};
+function caption(t,list){
+  let cur=-1; for(let i=0;i<list.length;i++) if(t>=list[i][0]) cur=i;
+  const a=$('c0'),b=$('c1');
+  if(cur<0){a.style.opacity=0;b.style.opacity=0;return}
+  const [ts,html]=list[cur]; const x=eo((t-ts)/.22);
+  if(b.dataset.h!==html){b.innerHTML='<span>'+html+'</span>';b.dataset.h=html}
+  b.style.opacity=x; b.style.transform=`translateY(${(1-x)*24}px)`;
+  if(cur>0){const ph=list[cur-1][1]; if(a.dataset.h!==ph){a.innerHTML='<span>'+ph+'</span>';a.dataset.h=ph}
+    a.style.opacity=1-x; a.style.transform=`translateY(${-x*24}px)`} else a.style.opacity=0;
+}
+function setOp(id,v){$(id).style.opacity=v}
+window.render=function(T){
+  const c=CFG.cues;
+  // defaults
+  ['kafka','spark','lake','dash','spike','mini','cta','evt'].forEach(id=>setOp(id,0));
+  setOp('phone',1);setOp('tag',1);$('ripple').style.opacity=0;$('status').style.opacity=0;$('pay').style.opacity=1;
+  $('world').style.transform='none';
+  if(CFG.mode==='hook'){
+    const h=CFG.hook,t=T,end=h.cues._duration+.12;
+    // phone floats in, the Pay button breathes, a tiny "dashboard knew" preview flashes on the hit
+    const inX=eo(t/.5); $('phone').style.transform=`translateY(${(1-inX)*80}px) rotate(${(1-inX)*-3}deg)`; $('phone').style.opacity=inX;
+    $('tag').style.opacity=p(t,.25,.3);
+    $('pay').style.transform=`scale(${1+.03*Math.sin(t*5)})`;
+    const hit=Math.max(0,1-Math.abs(t-h.cues.hit)/.6);
+    $('mini').style.opacity=0;
+    $('spike').style.opacity=hit*0; // reserved
+    const a=$('c1'); if(a.dataset.h!==h.html){a.innerHTML='<span>'+h.html+'</span>';a.dataset.h=h.html} a.className='capline hook';
+    const ix=eo(t/.22), ox=eo((t-(end-.22))/.22), punch=1+.05*Math.max(0,1-Math.abs(t-h.cues.hit)/.2);
+    a.style.opacity=ix*(1-ox); a.style.transform=`translateY(${(1-ix)*26-ox*26}px) scale(${punch})`; $('c0').style.opacity=0;
+    return;
+  }
+  const t=T;
+  $('c1').className='capline';
+  caption(t,[
+    [0,'Priya taps <b class=t>Pay</b>'],
+    [c.event,'That tap becomes an <b class=t>event</b>'],
+    [c.kafka,'Into <b class=k>Kafka</b>, topic <b class=k>orders</b>'],
+    [c.holds,'Kafka keeps every event, <b class=k>in order</b>'],
+    [c.spark,'<b class=s>Spark</b> streaming picks it up'],
+    [c.clean,'Cleans it. Adds the <b class=s>city</b>.'],
+    [c.lake,'Lands in the <b class=g>lakehouse</b>'],
+    [c.bronze,'<b style="color:var(--bronze)">Bronze</b> → <b style="color:var(--silver)">Silver</b> → <b class=g>Gold</b>'],
+    [c.dashboard,'The dashboard reads <b class=g>gold</b>'],
+    [c.spike,'The ops team sees the <b class=gr>spike</b>…'],
+    [c.cooked,'…before the biryani is even cooked'],
+    [c.cta,'That’s a <b class=t>data pipeline</b>'],
+  ]);
+  // ---- scene 1: phone, tap, event pops out (0 → kafka)
+  const tap=c.tap; // the word "Pay"
+  const rip=clamp((t-tap)/.6); $('ripple').style.opacity=(t>=tap?1-rip:0); $('ripple').style.transform=`scale(${1+rip*4})`;
+  $('pay').style.transform=`scale(${1-.06*Math.max(0,1-Math.abs(t-tap-.08)/.15)})`;
+  const toLog=eio((t-c.kafka)/.9);          // phone leaves, kafka arrives
+  const ph=1-toLog;
+  $('phone').style.opacity=ph; $('tag').style.opacity=ph;
+  $('phone').style.transform=`translateY(${-toLog*200}px) scale(${1-.25*toLog})`; $('tag').style.transform=`translateY(${-toLog*200}px)`;
+  // event card: pops from the Pay button, then rides the pipeline
+  // stops: pay button -> above phone -> kafka slot (offset 88231) -> spark -> bronze -> silver -> gold
+  const S=[[330,1180],[330,560],[764,694],[560,972],[830,1303],[830,1411],[830,1519]];
+  const SC=[.2,1,.36,.55,.32,.32,.32];
+  const legs=[[c.event,.5,0,1],[c.kafka+.4,.8,1,2],[c.spark,.7,2,3],[c.bronze-.3,.6,3,4],[c.silver,.5,4,5],[c.gold,.5,5,6]];
+  let pos=S[0],sc=SC[0];
+  for(const [a,d,f,to] of legs){ if(t>=a){const k=f===0?back((t-a)/d):eio((t-a)/d); pos=[lerp(S[f][0],S[to][0],Math.min(k,1)),lerp(S[f][1],S[to][1],Math.min(k,1))]; sc=lerp(SC[f],SC[to],k);} }
+  const [ex,ey]=pos;
+  let op=t>=c.event?1:0;
+  op*=1-p(t,c.kafka+1.1,.25)*(1-p(t,c.spark,.3));   // hides inside the Kafka tile, re-emerges when Spark reads it
+  if(t>=c.dashboard) op*=1-p(t,c.dashboard,.3);
+  $('evt').style.opacity=op; $('evt').style.transform=`translate(${ex}px,${ey}px) scale(${sc})`; $('evt').style.transformOrigin='0 0';
+  // city field appears when spark enriches
+  const cityIn=p(t,c.city+.3,.35); $('evt').querySelector('.city').style.opacity=cityIn; $('evt').querySelector('.city').style.display=t>=c.city?'inline':'none';
+  $('evt').style.borderColor= t>=c.city? 'var(--spark)':'var(--teal)';
+  // kafka
+  const kin=p(t,c.kafka,.5), kout=p(t,c.dashboard,.35);
+  setOp('kafka',kin*(1-kout)); $('kafka').style.transform=`translateY(${(1-kin)*40}px)`;
+  const slide=eio((t-c.kafka-.1)/.8); offs.forEach((d,i)=>{d.style.transform=`translateX(${-slide*164}px)`; d.style.opacity=i===5?p(t,c.kafka+1.05,.25):1});
+  // spark
+  const sin=p(t,c.spark-.2,.45); setOp('spark',sin*(1-kout)); $('spark').style.transform=`translateY(${(1-sin)*40}px)`;
+  $('gearg').setAttribute('transform',`rotate(${Math.max(0,t-c.spark)*140})`);
+  // lake
+  const lin=p(t,c.lake-.2,.45); setOp('lake',lin*(1-kout)); $('lake').style.transform=`translateY(${(1-lin)*40}px)`;
+  [['L0',c.bronze],['L1',c.silver],['L2',c.gold]].forEach(([id,a])=>{const g=Math.max(0,1-Math.abs(t-a-.3)/.6);$(id).style.boxShadow=`0 0 ${40*g}px rgba(250,204,21,${.35*g})`;$(id).style.transform=`scale(${1+.03*g})`});
+  // ---- dashboard
+  const din=p(t,c.dashboard,.5), dout=p(t,c.cta,.35);
+  setOp('dash',din*(1-dout)); $('dash').style.transform=`translateY(${(1-din)*60}px) scale(${lerp(.94,1,din)})`;
+  bars.forEach((b,i)=>{const last=i===bars.length-1; const g=last?eo((t-c.spike)/.6):p(t,c.dashboard+.1+i*.04,.4);
+    b.style.height=(BAR[i]*4*g)+'px'; b.style.background=last?'var(--green)':'#334155'; b.style.boxShadow=last?`0 0 ${30*g}px rgba(74,222,128,.5)`:'none'});
+  const sp=back((t-c.spike-.3)/.45); setOp('spike',(t>=c.spike+.3?1:0)*(1-dout)); $('spike').style.transform=`scale(${sp})`;
+  const mi=p(t,c.cooked,.4); setOp('mini',mi*(1-dout)); $('mini').style.transform=`translateY(${(1-mi)*30}px)`;
+  // ---- CTA
+  const ct=p(t,c.pipeline,.4); setOp('cta',ct); $('cta').style.transform=`translateY(${(1-ct)*30}px)`;
+  $('cta').querySelector('.k').style.transform=`scale(${lerp(.7,1,back((t-c.pipeline-.1)/.5))})`;
+  $('cta').querySelector('.s').style.opacity=p(t,c.pack,.4);
+};
+</script></body></html>

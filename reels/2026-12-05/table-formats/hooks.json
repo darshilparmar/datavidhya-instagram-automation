@@ -1,0 +1,21 @@
+{
+ "cut": "watch",
+ "variants": [
+  {
+   "id": "A",
+   "hook": "orig"
+  },
+  {
+   "id": "B",
+   "hook": "vo/hook_B.wav",
+   "tag": "OPEN TABLE FORMATS",
+   "html": "A folder of Parquet files<br>is <em>not a table.</em>"
+  },
+  {
+   "id": "C",
+   "hook": "vo/hook_C.wav",
+   "tag": "ICEBERG · DELTA · HUDI",
+   "html": "<em>One idea.</em><br>Three names."
+  }
+ ]
+}

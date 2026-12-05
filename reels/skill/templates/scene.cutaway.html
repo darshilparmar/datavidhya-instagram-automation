@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/* L05 3D cutaway: a Delta table as a stack of glass version slabs, with its _delta_log and storage beside it. */
+:root{--bg:#06080d;--line:rgba(255,255,255,.12);--text:#f3f4f6;--muted:#8b93a1;--teal:#2dd4bf;--orange:#fb923c;--red:#f87171;--green:#4ade80;--amber:#fbbf24;--cyan:#22d3ee;--violet:#a78bfa;--brand:#0050ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;color:var(--text);font-family:Inter}
+.abs{position:absolute}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 62%,rgba(34,211,238,.10),transparent 70%),radial-gradient(600px 500px at 80% 20%,rgba(167,139,250,.06),transparent 70%)}
+/* hook */
+#hk{left:70px;right:70px;top:330px}
+#hk .tag{display:inline-block;padding:10px 18px;border-radius:12px;background:rgba(34,211,238,.12);border:2px solid rgba(34,211,238,.45);color:var(--cyan);font:800 26px Inter;letter-spacing:2px}
+#hk h1{margin-top:22px;font:800 84px Inter;letter-spacing:-2.2px;line-height:1.05}
+#hk h1 em{font-style:normal;color:var(--green)}
+/* HUD */
+#hud{left:60px;right:60px;top:205px;height:96px;display:flex;gap:16px}
+.chip{flex:1;border-radius:20px;background:#0c121b;border:2px solid var(--line);padding:12px 20px;display:flex;flex-direction:column;justify-content:center}
+.chip small{font:700 20px Inter;letter-spacing:1.5px;color:var(--muted)}
+.chip b{font:800 42px JB;letter-spacing:-1px}
+/* 3D stack */
+#scene3d{left:0;top:690px;width:1080px;height:640px;perspective:2200px;perspective-origin:540px 120px}
+#stack{position:absolute;left:540px;top:400px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg)}
+.slab{position:absolute;left:-280px;top:-190px;width:560px;height:380px;border-radius:26px;border:3px solid rgba(34,211,238,.6);background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(34,211,238,.05));box-shadow:0 0 40px rgba(34,211,238,.18) inset;transform-style:preserve-3d;padding:26px 30px}
+.slab .v{font:900 86px JB;letter-spacing:-3px;color:#e0f2fe}
+.slab .r{margin-top:2px;font:700 30px Inter;color:#bae6fd}
+.slab .files{position:absolute;left:30px;bottom:26px;display:flex;gap:12px}
+.fchip{width:82px;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:800 24px JB;color:#06202a;background:#67e8f9}
+.slab.bad{border-color:rgba(248,113,113,.8);background:linear-gradient(135deg,rgba(248,113,113,.22),rgba(248,113,113,.06))}
+.slab.bad .v{color:#fecaca}.slab.bad .r{color:#fca5a5}
+.slab.good{border-color:rgba(74,222,128,.85);background:linear-gradient(135deg,rgba(74,222,128,.22),rgba(74,222,128,.06))}
+.slab.good .v{color:#dcfce7}.slab.good .r{color:#bbf7d0}
+.slab.dead{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.03)}
+#ptr{position:absolute;left:800px;top:0;padding:12px 18px;border-radius:14px;background:#0c121b;border:2px solid var(--green);font:800 28px Inter;color:var(--green);transform:translateY(-50%);white-space:nowrap}
+#ptr:before{content:"";position:absolute;left:-26px;top:50%;margin-top:-12px;border:12px solid transparent;border-right:14px solid var(--green)}
+/* panels */
+.pan{top:330px;height:350px;padding:22px 24px;border-radius:24px;background:#0c121b;border:2px solid var(--line)}
+.pan h3{font:800 24px JB;letter-spacing:1px;margin-bottom:12px}
+#log{left:60px;width:470px}
+#log h3{color:var(--violet)}
+.le{display:block;padding:8px 10px;border-radius:12px;margin-bottom:8px;font:600 18.5px JB;background:rgba(167,139,250,.08);border:2px solid transparent;white-space:nowrap}
+.le b{color:#ddd6fe}.le .add{color:var(--green)}.le .rm{color:var(--red)}
+#sto{left:550px;width:470px}
+#sto h3{color:var(--cyan)}
+#files{display:flex;flex-wrap:nowrap;gap:14px;margin-top:6px}
+.file{position:relative;width:84px;height:104px;border-radius:14px;background:#0f2a33;border:2px solid rgba(34,211,238,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 28px JB;color:#a5f3fc}
+.file small{font:600 16px Inter;color:var(--muted);margin-top:4px}
+.file.rm{border-style:dashed;border-color:rgba(248,113,113,.7);color:#fca5a5}
+.file.lit{border-color:var(--green);background:#0f2a1a;color:#bbf7d0;box-shadow:0 0 24px rgba(74,222,128,.5)}
+#stonote{position:absolute;left:24px;right:24px;bottom:18px;font:700 22px Inter;color:var(--amber)}
+#days{position:absolute;right:24px;top:20px;font:800 24px JB;color:var(--amber)}
+/* code */
+#code{left:60px;right:60px;top:1250px;padding:20px 26px;border-radius:20px;background:#0b1020;border:2px solid rgba(96,165,250,.5);font:600 31px JB;color:#e2e8f0;white-space:nowrap}
+#code .k{color:#93c5fd}#code .n{color:var(--amber)}
+#recap{left:60px;right:60px;top:860px;text-align:center;font:800 54px Inter;line-height:1.2;letter-spacing:-1px}
+#recap b{color:var(--cyan)}#recap i{font-style:normal;color:var(--amber)}
+/* captions */
+#cap{left:60px;right:60px;top:1440px;height:90px;display:flex;align-items:center;justify-content:center;text-align:center}
+#cap span.w{font:800 54px Inter;letter-spacing:-.8px;color:rgba(255,255,255,.55);margin:0 9px}
+#cap span.w.on{color:#fff}#cap span.w.hl{color:var(--cyan)}
+#cta{left:0;right:0;top:700px;text-align:center}
+#cta .c{font:700 46px Inter;color:var(--muted)}
+#cta .k{display:inline-block;margin-top:24px;padding:30px 60px;border-radius:44px;background:var(--brand);font:800 100px Inter;letter-spacing:-3px;box-shadow:0 30px 90px rgba(0,80,255,.4)}
+#cta .s{margin-top:30px;font:600 36px Inter;color:var(--muted)}
+#brand{left:0;right:0;bottom:90px;display:flex;justify-content:center;align-items:center;gap:12px;font:700 28px Inter;color:#b9bec8}
+#brand i{width:26px;height:26px;border-radius:7px;background:var(--brand);transform:rotate(45deg)}
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="hud" class="abs">
+  <div class="chip"><small>TABLE</small><b>orders</b></div>
+  <div class="chip" id="cV"><small>VERSION</small><b id="hV">v2</b></div>
+  <div class="chip" id="cR" style="flex:1.2"><small>ROWS</small><b id="hR">1,240</b></div>
+</div>
+<div id="hk" class="abs"><span class="tag">DELTA LAKE · TIME TRAVEL</span><h1>Overwrote the table by mistake?<br><em>Go back in time.</em></h1></div>
+<div id="log" class="abs pan"><h3>orders/_delta_log/</h3><div id="les"></div></div>
+<div id="sto" class="abs pan"><h3>orders/ · Parquet files</h3><div id="files"></div><div id="days"></div><div id="stonote"></div></div>
+<div id="scene3d" class="abs"><div id="stack"></div><div id="ptr">reading v1</div></div>
+<div id="code" class="abs"></div>
+<div id="eq" class="abs" style="left:60px;right:60px;top:930px;text-align:center;font:800 52px Inter;line-height:1.25">Delta table =<br><span style="color:var(--cyan)">Parquet files</span> + <span style="color:var(--violet)">_delta_log/</span></div>
+<div id="recap" class="abs">Time travel =<br><b>a log of versions</b><br>+ <i>files that stay until VACUUM</i></div>
+<div id="cap" class="abs"></div>
+<div id="cta" class="abs"><div class="c">Comment</div><div class="k">DATABRICKS</div><div class="s">for my Databricks pack</div></div>
+<div id="brand" class="abs"><i></i>Datavidhya</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const p=(t,a,d=.35)=>eo((t-a)/d);
+function show(el,v,dy=0){el.style.opacity=v;el.style.visibility=v<=.001?'hidden':'visible';if(dy)el.style.transform=`translateY(${(1-v)*dy}px)`}
+// slabs v0..v3
+const SL=[['v0','800 rows',['f1','f2']],['v1','1,240 rows',['f1','f2','f3']],['v2','3 rows',['f4']],['v3','1,240 rows',['f1','f2','f3']]];
+const slabs=SL.map((s,i)=>{const d=document.createElement('div');d.className='slab';d.innerHTML=`<div class="v">${s[0]}</div><div class="r">${s[1]}</div><div class="files">${s[2].map(f=>`<div class="fchip">${f}</div>`).join('')}</div>`;$('stack').appendChild(d);return d});
+// log entries
+const LE=[['000.json','<span class="add">+ add</span> f1 f2'],['001.json','<span class="add">+ add</span> f3'],['002.json','<span class="rm">− remove</span> f1 f2 f3 <span class="add">+ add</span> f4'],['003.json','<span class="add">+ add</span> f1 f2 f3 <span class="rm">− rm</span> f4']];
+const les=LE.map(l=>{const d=document.createElement('span');d.className='le';d.innerHTML=`<b>${l[0]}</b>  ${l[1]}`;$('les').appendChild(d);return d});
+const files=['f1','f2','f3','f4'].map(f=>{const d=document.createElement('div');d.className='file';d.innerHTML=`${f}<small>.parquet</small>`;$('files').appendChild(d);return d});
+let CFG={cues:{},caps:[]}; window.setup=c=>{CFG=c; if(c.hook){ if(c.hook.tag) document.querySelector('#hk .tag').innerHTML=c.hook.tag; if(c.hook.html) document.querySelector('#hk h1').innerHTML=c.hook.html; }};
+function captions(t){
+  const el=$('cap'); let cur=null;
+  for(const c of CFG.caps){ if(t>=c[0]-0.02 && t<c[1]) {cur=c;break} }
+  if(!cur){el.style.opacity=0;return}
+  if(el.dataset.k!=cur[0]){el.innerHTML=cur[2].map(w=>`<span class="w">${w[0]}</span>`).join('');el.dataset.k=cur[0]}
+  const sp=el.children; cur[2].forEach((w,i)=>{sp[i].className='w'+(t>=w[1]?(w[2]?' hl':' on'):'')});
+  el.style.opacity=eo((t-cur[0])/.12);
+}
+const GAP=110;
+function setSlab(i,vis,z,cls,glow){const s=slabs[i]; s.style.opacity=vis; s.className='slab'+(cls?' '+cls:''); s.style.transform=`translateZ(${z}px)`; s.style.boxShadow=glow?`0 0 70px rgba(74,222,128,${.5*glow}), 0 0 40px rgba(34,211,238,.18) inset`:'0 0 40px rgba(34,211,238,.18) inset'}
+const fmt=n=>n.toLocaleString('en-IN');
+window.render=function(t){
+  const c=CFG.cues, H=c.how;
+  const hkOut=p(t,H-.2,.4); show($('hk'),1-hkOut); $('hk').style.transform=`translateY(${-hkOut*40}px)`;
+  let V='v2', R=1240, vCol='var(--text)', rCol='var(--text)', ptrY=null, ptrTxt='reading v1';
+  // -------- HOOK: v0 v1 v2 stacked, v2 overwrite → rows 3 → rewind to v1
+  if(t<H){
+    const ov=t>=.5, rw=t>=2.5;
+    setSlab(0,1,0,'',0); setSlab(1,1,GAP,rw?'good':'',rw?Math.max(0,1-Math.abs(t-3.0)/1.2):0); setSlab(2,1,2*GAP,ov?'bad':'',0); setSlab(3,0,3*GAP);
+    const sh=ov&&t<.9?Math.sin(t*90)*6:0; slabs[2].style.transform=`translateZ(${2*GAP}px) translateX(${sh}px)`;
+    if(ov){R=3;rCol='var(--red)'} if(rw){R=Math.round(lerp(3,1240,eo((t-2.5)/.5)));rCol='var(--green)';V='v1';vCol='var(--green)'}
+    ptrY = rw ? lerp(-40,30,eo((t-2.5)/.4)) : null; ptrTxt='back to v1';
+    show($('log'),0); show($('sto'),0); show($('code'),0); show($('eq'),0);
+  } else {
+    // -------- BODY
+    const vis=[t>=c.v0?p(t,c.v0,.4):0, t>=c.v1?p(t,c.v1,.4):0, t>=c.v2?p(t,c.v2,.4):0, t>=c.v3?p(t,c.v3,.4):0];
+    const reading=t>=c.reads&&t<c.restore, restored=t>=c.v3, vac=t>=c.seven+1.0;
+    setSlab(0,vis[0],lerp(60,0,vis[0]),reading||restored?'':'',0);
+    setSlab(1,vis[1],GAP+lerp(60,0,vis[1]),reading?'good':'',reading?Math.max(.3,1-Math.abs(t-c.reads-.6)/1.5):0);
+    setSlab(2,vis[2],2*GAP+lerp(60,0,vis[2]),vac?'dead':'bad',0);
+    setSlab(3,vis[3],3*GAP+lerp(60,0,vis[3]),'good',restored?Math.max(0,1-Math.abs(t-c.v3-.5)/1.2):0);
+    // HUD
+    if(t<c.v0){V='—';R=0} else if(t<c.v1){V='v0';R=800} else if(t<c.v2){V='v1';R=1240} else {V='v2';R=3;rCol='var(--red)'}
+    if(reading){V='v1';R=1240;vCol='var(--green)';rCol='var(--green)'; ptrY=30; ptrTxt='reading v1'}
+    if(restored){V='v3';R=1240;vCol='var(--green)';rCol='var(--green)'}
+    // panels
+    show($('log'),p(t,c.log-.3,.4)*(1-p(t,c.recap,.3)),20); show($('sto'),p(t,c.parquet-.2,.4)*(1-p(t,c.recap,.3)),20);
+    les.forEach((e,i)=>{const a=[c.v0,c.v1,c.v2,c.v3][i]; e.style.opacity=t>=a?p(t,a,.3)*(reading&&i===2?.25:1):0; e.style.display=t>=a-0.01?'block':'none';
+      e.style.borderColor=(reading&&i<2)?'var(--green)':(t>=c.marks&&t<c.ask&&i===2?'var(--red)':'transparent')});
+    // files: f1 f2 at v0, f3 at v1, f4 at v2
+    const fa=[c.v0,c.v0,c.v1,c.v2];
+    files.forEach((f,i)=>{let o=t>=fa[i]?p(t,fa[i],.3):0; let cls='file';
+      if(t>=c.marks && i<3 && !(t>=c.v3)) cls+=' rm';
+      if(reading && i<3) cls='file lit';
+      if(restored && i<3) cls='file lit';
+      if(i===3 && vac){ const k=eio((t-c.seven-1.0)/.6); o*=1-k; f.style.transform=`scale(${1-.4*k}) rotate(${k*30}deg)`} else f.style.transform='none';
+      f.className=cls; f.style.opacity=o});
+    $('stonote').textContent= t>=c.seven+1.0?'f4: not in v3, older than 7 days → deleted':(t>=c.vacuum?'VACUUM deletes files no current version uses…':(t>=c.storage&&t<c.ask?'removed in the log, still in storage':''));
+    $('days').textContent= t>=c.seven&&t<c.recap?('day '+Math.min(7,Math.floor(lerp(0,7.99,clamp((t-c.seven)/1.0))))):'';
+    // code card
+    let code='';
+    if(t>=c.sql&&t<c.restore) code='<span class="k">SELECT</span> * <span class="k">FROM</span> orders <span class="k">VERSION AS OF</span> <span class="n">1</span>';
+    else if(t>=c.restore&&t<c.vacuum) code='<span class="k">RESTORE TABLE</span> orders <span class="k">TO VERSION AS OF</span> <span class="n">1</span>';
+    else if(t>=c.vacuum&&t<c.recap) code='<span class="k">VACUUM</span> orders  <span style="color:#64748b">-- default: 7 days</span>';
+    $('code').innerHTML=code; show($('code'),code?1:0);
+    show($('eq'),p(t,c.parquet,.4)*(1-p(t,c.v0-.3,.3)),20);
+    if(t>=c.cant && t<c.recap){ ptrY=-10+2*GAP*0; ptrTxt="v2: can't go back"; }
+  }
+  // HUD
+  $('hV').textContent=V; $('hR').textContent=typeof R==='number'?fmt(R):R; $('hV').style.color=vCol; $('hR').style.color=rCol;
+  $('cR').style.borderColor=rCol==='var(--red)'?'var(--red)':(rCol==='var(--green)'?'rgba(74,222,128,.6)':'var(--line)');
+  // pointer (2D label next to the stack)
+  const P=$('ptr'); if(ptrY==null){P.style.opacity=0}else{P.style.opacity=1; P.style.top=(380+ptrY- (ptrTxt.startsWith('v2')?150:0))+'px'; P.textContent=ptrTxt; P.style.borderColor=ptrTxt.startsWith('v2')?'var(--red)':'var(--green)'; P.style.color=ptrTxt.startsWith('v2')?'var(--red)':'var(--green)'}
+  // 3D stack slow turn + exits
+  const sOut=p(t,c.recap,.4); $('scene3d').style.opacity=1-sOut;
+  $('stack').style.transform=`rotateX(58deg) rotateZ(${-38+Math.sin(t*.4)*4}deg)`;
+  show($('recap'),p(t,c.recap+.1,.4)*(1-p(t,c.cta,.3)),20);
+  show($('hud'),1-p(t,c.recap,.3));
+  if(t>=H-.05 && t<c.cta) captions(t); else $('cap').style.opacity=0;
+  const ct=p(t,c.cta,.4); show($('cta'),ct,30); $('cta').querySelector('.k').style.transform=`scale(${lerp(.7,1,back((t-c.cta-.1)/.5))})`; $('cta').querySelector('.s').style.opacity=p(t,c.pack,.4);
+};
+</script></body></html>

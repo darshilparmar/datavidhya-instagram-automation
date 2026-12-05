@@ -1,0 +1,21 @@
+{
+ "tap": 0.777,
+ "event": 2.583,
+ "kafka": 7.055,
+ "holds": 9.468,
+ "spark": 13.437,
+ "clean": 15.309,
+ "city": 15.971,
+ "lake": 17.44,
+ "bronze": 19.306,
+ "silver": 21.171,
+ "gold": 22.984,
+ "dashboard": 26.069,
+ "spike": 28.732,
+ "cooked": 29.492,
+ "cta": 31.834,
+ "pipeline": 33.321,
+ "pack": 34.601,
+ "end": 36.649,
+ "_duration": 36.569
+}

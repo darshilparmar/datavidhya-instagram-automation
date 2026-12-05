@@ -1,0 +1,164 @@
+{
+ "updated": "2026-12-04",
+ "how_to_use": "Voice is a test variable like hooks (Darshil, 4 Dec 2026). Pick candidates that suit the reel's vibe (look + format). A voice test keeps the hook and the video the same and changes only the voice; Darshil's own voice is always the control. Record results per voice so the best voice per vibe rises. All voices: model eleven_v4; Indian-accent voices first (most of the audience is in India); keep the [strong Indian accent] tag only on Darshil's voice unless a test says otherwise.",
+ "default": {
+  "voice_id": "xidwWBinKZKEpDi3OBrL",
+  "name": "Darshil Tutorial Voice",
+  "note": "Brand voice and control in every voice test.",
+  "used_in": [
+   "biryani-pipeline (V1, control)"
+  ]
+ },
+ "candidates": [
+  {
+   "voice_id": "iae6jJUCSBOtTkBXKD65",
+   "name": "Ruhaan – Social Media Explainer Style",
+   "accent": "en-indian",
+   "vibe": "clear, confident explainer, not dramatic",
+   "looks": [
+    "L01-code-cards",
+    "L09-big-number",
+    "L10-neon-charts",
+    "L12-retro-terminal"
+   ],
+   "results": []
+  },
+  {
+   "voice_id": "dveobG1rlBV3LOoiDZTD",
+   "name": "Raunak M – Clear & Engaging Reel Voice",
+   "accent": "en-indian",
+   "vibe": "energetic tech explainer for reels",
+   "looks": [
+    "L01-code-cards",
+    "L06-algo-stage",
+    "L11-tiles-avatar"
+   ],
+   "results": []
+  },
+  {
+   "voice_id": "Dey7SsJGQxe5rLi7TlDb",
+   "name": "Shrey – Deep Hook-Style Reel Voice",
+   "accent": "en-indian",
+   "vibe": "bold, high-impact hooks",
+   "looks": [
+    "L09-big-number",
+    "L08-split-metaphor",
+    "L04-isometric-world"
+   ],
+   "results": [],
+   "used_in": [
+    "biryani-pipeline (V3)"
+   ]
+  },
+  {
+   "voice_id": "jP6rT0U10vfyLbGW2Wm8",
+   "name": "Anuj – Friendly Science Tutor",
+   "accent": "en-indian",
+   "vibe": "warm teacher, student-first",
+   "looks": [
+    "L02-chalkboard",
+    "L06-algo-stage"
+   ],
+   "results": []
+  },
+  {
+   "voice_id": "a6XidOEnTywSiWFoBUhm",
+   "name": "Anjura – Professor-Style E-Learning",
+   "accent": "en-indian",
+   "gender": "female",
+   "vibe": "calm professor, step by step",
+   "looks": [
+    "L02-chalkboard",
+    "L10-neon-charts"
+   ],
+   "results": []
+  },
+  {
+   "voice_id": "U9wNM2BNANqtBCawWLgA",
+   "name": "Himanshu – Young Indian Male",
+   "accent": "en-indian",
+   "vibe": "calm, natural, very human storyteller",
+   "looks": [
+    "L03-ui-story",
+    "L07-illustrated-fable",
+    "L04-isometric-world"
+   ],
+   "results": []
+  },
+  {
+   "voice_id": "xMagNCpMgZ83QOEsHNre",
+   "name": "Aaditya Kapur – Calm Conversational",
+   "accent": "en-indian",
+   "vibe": "deep, friendly, conversational",
+   "looks": [
+    "L03-ui-story",
+    "L11-tiles-avatar"
+   ],
+   "results": []
+  },
+  {
+   "voice_id": "00p7Mr8UUZabtl7W4XeM",
+   "name": "Riya Rao – Energetic Social Media",
+   "accent": "en-indian",
+   "gender": "female",
+   "vibe": "energetic, likable, made for Reels",
+   "looks": [
+    "L03-ui-story",
+    "L12-retro-terminal",
+    "L08-split-metaphor"
+   ],
+   "results": [],
+   "used_in": [
+    "biryani-pipeline (V2)"
+   ]
+  },
+  {
+   "voice_id": "tTZ0TVc9Q1bbWngiduLK",
+   "name": "Rudra – Suspense Storyteller",
+   "accent": "en-indian",
+   "vibe": "measured suspense (3 AM incident stories, security bugs)",
+   "looks": [
+    "L07-illustrated-fable",
+    "L04-isometric-world"
+   ],
+   "formats": [
+    "F13-security-story",
+    "F07-fable"
+   ],
+   "results": []
+  },
+  {
+   "voice_id": "LrnwgcdTLxc99sutUxGU",
+   "name": "Shiv – Mature Deep Voice",
+   "accent": "en-indian",
+   "vibe": "authority, documentary weight",
+   "looks": [
+    "L05-3d-cutaway",
+    "L04-isometric-world"
+   ],
+   "results": []
+  }
+ ],
+ "music_beds": {
+  "status": "to-try",
+  "note": "A quiet music bed matched to the vibe is a separate test (audio test: same video and voice, bed vs no bed). Darshil disliked the earlier synthetic ambient bed as noise, so only test real/generated music, very low (about -24 dB under the voice), and judge with earshot before posting.",
+  "results": []
+ },
+ "tests": [
+  {
+   "test_id": 2,
+   "slug": "biryani-pipeline",
+   "look": "L03-ui-story",
+   "hook": "H04 (same for all)",
+   "variants": {
+    "V1": "Darshil (control)",
+    "V2": "Riya Rao",
+    "V3": "Shrey"
+   },
+   "trials": "2026-12-06T04:30Z",
+   "winner_at": "2026-12-07T14:00Z",
+   "note": "Riya's take runs ~6 s longer (48 s vs 42 s) at the same text; length differs with the voice, so read watch time and retention, not only views.",
+   "result": null
+  }
+ ]
+}

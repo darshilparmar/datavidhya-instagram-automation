@@ -1,0 +1,10 @@
+Priya moved from Pune to Mumbai. Which table still knows where she lived? 🏠
+
+Type 1: overwrite the row → old orders now join to Mumbai, so last year's report is wrong
+Type 2: close the old row (end date, current = false) and insert a new one → old orders stay with Pune, new orders go to Mumbai
+
+Type 1 for typo fixes. Type 2 when history matters: city, plan, price.
+
+Comment “SCD” and I’ll DM you my SCD guide 👇
+
+#dataengineering #datamodeling #scd #sql #dataengineer

@@ -1,0 +1,21 @@
+{
+ "cut": "how",
+ "variants": [
+  {
+   "id": "A",
+   "hook": "orig"
+  },
+  {
+   "id": "B",
+   "hook": "vo/hook_B.wav",
+   "tag": "INTERVIEW QUESTION · DELTA LAKE",
+   "html": "Someone overwrote a production table.<br><em>Get the old data back.</em>"
+  },
+  {
+   "id": "C",
+   "hook": "vo/hook_C.wav",
+   "tag": "DELTA LAKE · TIME TRAVEL",
+   "html": "Every write is a version.<br><em>Go back to any of them.</em>"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-04",
+  "how_to_use": "What we use to make reels, and what we could try. The weekly research run adds candidates (status 'to-try') with a one-line reason and a source link; Darshil's inbox/tools notes go here too. Move a tool to 'in-use' only after a reel has been built and checked with it; 'rejected' keeps the reason so we don't retry it.",
+  "tools": [
+    {"name": "Playwright + Chrome frame renderer (engine/render.py)", "area": "animation", "status": "in-use", "why": "Deterministic render(t) HTML scenes → exact frames, synced to voice word timings."},
+    {"name": "ElevenLabs eleven_v4, voice 'Darshil Tutorial Voice'", "area": "voice", "status": "in-use", "why": "His cloned voice; [strong Indian accent] tag keeps the accent; word timings drive the animation cues."},
+    {"name": "earshot (github.com/Leonxlnx/earshot)", "area": "sound", "status": "in-use", "why": "Listens for us: realness, match, rank, timeline sync, measure. real-sound skill's master.py for -14 LUFS.", "source": "https://github.com/Leonxlnx/earshot"},
+    {"name": "Openverse (Freesound CC0)", "area": "sound", "status": "in-use", "why": "Real recorded SFX, CC0 only. Anonymous API rate-limits hard: one query per sound.", "source": "https://openverse.org"},
+    {"name": "three.js (deterministic per-frame render)", "area": "animation", "status": "to-try", "why": "Needed for looks L04 isometric world, L05 3D cutaway, L11 tiles + avatar."},
+    {"name": "SVG stroke draw-on + handwriting font (Caveat / Patrick Hand, OFL)", "area": "animation", "status": "to-try", "why": "Look L02 chalkboard."},
+    {"name": "Remotion", "area": "animation", "status": "to-try", "why": "React video framework with frame-accurate timeline; could replace the custom renderer if scenes get complex. Check licence terms for company use first."},
+    {"name": "Motion Canvas", "area": "animation", "status": "to-try", "why": "Code-driven explainer animation (TypeScript), strong for diagrams and code highlighting."},
+    {"name": "Rive / Lottie", "area": "animation", "status": "to-try", "why": "Reusable animated characters/mascots (looks L07, L08, L12) without hand-animating SVG every time."}
+  ]
+}

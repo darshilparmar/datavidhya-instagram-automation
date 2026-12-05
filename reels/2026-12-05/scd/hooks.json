@@ -1,0 +1,21 @@
+{
+ "cut": "setup",
+ "variants": [
+  {
+   "id": "A",
+   "hook": "orig"
+  },
+  {
+   "id": "B",
+   "hook": "vo/hook_B.wav",
+   "tag": "&gt; QUIZ_",
+   "html": "Overwrite, or keep history?<br><em>One choice breaks dashboards.</em>"
+  },
+  {
+   "id": "C",
+   "hook": "vo/hook_C.wav",
+   "tag": "&gt; INTERVIEW_QUESTION_",
+   "html": "SCD <em>Type 1</em> vs <em>Type 2</em>.<br>What's the difference?"
+  }
+ ]
+}

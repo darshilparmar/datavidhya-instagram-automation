@@ -1,0 +1,8 @@
+{
+ "vo":       {"body": {"tap":0.8,"event":2.8,"kafka":8.0,"holds":10.44,"spark":14.48,"clean":16.44,"city":17.32,"lake":18.88,"bronze":20.96,"silver":22.84,"gold":24.8,"dashboard":28.28,"spike":30.88,"cooked":31.64,"cta":34.16,"pipeline":35.8,"pack":36.96,"end":39.04},
+              "hook_A": {"priya":0.216,"k":2.08,"hit":4.48,"how":5.28,"end":6.16}},
+ "vo_riya":  {"body": {"tap":0.8,"event":3.2,"kafka":8.8,"holds":11.76,"spark":16.4,"clean":18.64,"city":19.52,"lake":21.6,"bronze":23.76,"silver":26.0,"gold":28.4,"dashboard":32.24,"spike":35.44,"cooked":36.32,"cta":39.56,"pipeline":41.52,"pack":43.04,"end":45.6},
+              "hook_A": {"priya":0.0,"k":2.32,"hit":5.04,"how":6.0,"end":6.88}},
+ "vo_shrey": {"body": {"tap":0.8,"event":2.96,"kafka":8.8,"holds":11.52,"spark":15.92,"clean":18.0,"city":18.88,"lake":20.64,"bronze":22.72,"silver":24.8,"gold":27.12,"dashboard":30.8,"spike":33.68,"cooked":34.6,"cta":37.2,"pipeline":38.96,"pack":40.24,"end":42.32},
+              "hook_A": {"priya":0.0,"k":2.48,"hit":4.8,"how":5.76,"end":6.56}}
+}

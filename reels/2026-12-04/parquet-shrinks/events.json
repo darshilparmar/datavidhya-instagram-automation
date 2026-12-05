@@ -1,0 +1,11 @@
+{
+ "hook": [[0.05, "whoosh"], ["hit", "click"]],
+ "body": [
+  ["rowbyrow", "ticks:6:2.9"],
+  ["flips", "whoosh"], ["column", "thud"],
+  ["mum0", "click"], ["del1", "click"], ["pune2", "click"],
+  ["write0", "click"], ["write1", "click"], ["six", "click"], ["pairs", "ping"],
+  ["readsonly", "thud"], ["skipped", "click"],
+  ["cta", "chime"]
+ ]
+}

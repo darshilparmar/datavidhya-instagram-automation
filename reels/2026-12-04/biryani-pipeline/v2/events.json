@@ -1,0 +1,9 @@
+{"body":[
+ [0.45,"click"],["hhit","ping"],["follow","whoosh"],
+ ["tap","click"],["event","pop"],["f1","tick"],["f2","tick"],["f3","tick"],["f4","tick"],
+ ["s1","whoosh"],["lands","thud"],["thousands","ticks:5:0.8"],["until","click"],
+ ["s2","whoosh"],["batch","click"],["dropped","thud"],["city","pop"],
+ ["s3","whoosh"],["bronze","click"],["silver","click"],["gold","click"],
+ ["s4","whoosh"],["jump","ping"],["riders","ticks:6:0.6"],
+ ["recap","whoosh"],["answer","ping"],["cta","chime"]
+]}

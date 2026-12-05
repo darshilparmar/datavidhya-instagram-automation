@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/* L11 glossy 3D tiles: a folder of glossy Parquet tiles, a dashboard tile that reads it, and the metadata layer that fixes it. Tracker: "dashboard shows" chip. */
+:root{--bg:#0b0a14;--line:rgba(255,255,255,.12);--text:#f5f3ff;--muted:#9a95b5;--pq:#60a5fa;--meta:#c084fc;--green:#4ade80;--red:#fb7185;--amber:#fbbf24;--brand:#0050ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;color:var(--text);font-family:Inter}
+.abs{position:absolute}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 30% 60%,rgba(96,165,250,.12),transparent 70%),radial-gradient(800px 600px at 80% 35%,rgba(192,132,252,.12),transparent 70%)}
+.gl{border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(0,0,0,.15));border:2px solid rgba(255,255,255,.16);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.25)}
+#hk{left:70px;right:70px;top:210px}
+#hk .tag{display:inline-block;padding:10px 18px;border-radius:12px;background:rgba(192,132,252,.14);border:2px solid rgba(192,132,252,.5);color:var(--meta);font:800 26px Inter;letter-spacing:2px}
+#hk h1{margin-top:20px;font:800 80px Inter;letter-spacing:-2.2px;line-height:1.05}
+#hk h1 em{font-style:normal;color:var(--meta)}
+#hud{left:60px;right:60px;top:205px;height:100px;display:flex;gap:16px}
+.chip{flex:1;border-radius:22px;padding:12px 22px;display:flex;flex-direction:column;justify-content:center}
+.chip small{font:700 20px Inter;letter-spacing:1.5px;color:var(--muted)}
+.chip b{font:800 44px JB;letter-spacing:-1px}
+/* folder */
+#folder{left:60px;top:720px;width:600px;height:640px;padding:26px}
+#folder .h{font:800 28px JB;color:var(--pq);margin-bottom:16px}
+#tiles{display:grid;grid-template-columns:repeat(5,94px);gap:16px}
+.tile{width:94px;height:110px;border-radius:18px;background:linear-gradient(160deg,#93c5fd,#2563eb);box-shadow:0 10px 20px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.5);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font:800 18px JB;color:#e0ecff}
+.tile.ghost{background:transparent;border:3px dashed rgba(147,197,253,.55);box-shadow:none;color:#93c5fd}
+.tile.skip{opacity:.18}
+.tile.hit{outline:4px solid var(--green)}
+#fnote{position:absolute;left:26px;right:26px;bottom:20px;font:700 24px Inter;color:var(--amber)}
+/* dashboard tile */
+#dash{left:690px;top:720px;width:330px;height:300px;padding:24px}
+#dash small{font:700 22px Inter;color:var(--muted)}
+#dash .v{margin-top:14px;font:800 66px Inter;letter-spacing:-2px}
+#dash .s{margin-top:8px;font:800 28px Inter}
+#eye{left:690px;top:1050px;width:330px;padding:18px 22px;font:700 24px Inter;color:var(--muted)}
+/* metadata layer */
+#meta{left:60px;top:350px;width:960px;height:320px;padding:24px 28px;border-color:rgba(192,132,252,.55)}
+#meta .h{font:800 30px Inter;color:var(--meta)}
+#vers{display:flex;gap:16px;margin-top:18px}
+.ver{flex:1;padding:16px 18px;border-radius:20px;background:rgba(192,132,252,.10);border:2px solid rgba(192,132,252,.35);font:600 22px JB;color:#e9d5ff}
+.ver b{display:block;font:800 30px JB;color:#fff;margin-bottom:6px}
+.ver.cur{border-color:var(--green);background:rgba(74,222,128,.12)}
+#feat{display:flex;gap:14px;margin-top:18px}
+.fe{padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid var(--line);font:800 24px Inter}
+/* formats */
+#fmts{left:60px;right:60px;top:420px;display:flex;flex-direction:column;gap:26px}
+.fm{padding:30px 34px}
+.fm h3{font:800 50px Inter;letter-spacing:-1px}
+.fm p{margin-top:10px;font:600 30px JB;color:#ddd6fe}
+#same{left:60px;right:60px;top:1190px;text-align:center;font:800 46px Inter;color:var(--amber)}
+#eq{left:60px;right:60px;top:640px;text-align:center;font:800 62px Inter;line-height:1.25;letter-spacing:-1px}
+#eq b{color:var(--pq)}#eq i{font-style:normal;color:var(--meta)}
+#cap{left:60px;right:60px;top:1440px;height:90px;display:flex;align-items:center;justify-content:center;text-align:center}
+#cap span.w{font:800 54px Inter;letter-spacing:-.8px;color:rgba(255,255,255,.55);margin:0 9px}
+#cap span.w.on{color:#fff}#cap span.w.hl{color:var(--meta)}
+#cta{left:0;right:0;top:700px;text-align:center}
+#cta .c{font:700 46px Inter;color:var(--muted)}
+#cta .k{display:inline-block;margin-top:24px;padding:30px 70px;border-radius:44px;background:var(--brand);font:800 116px Inter;letter-spacing:-3px;box-shadow:0 30px 90px rgba(0,80,255,.4)}
+#cta .s{margin-top:30px;font:600 36px Inter;color:var(--muted)}
+#brand{left:0;right:0;bottom:90px;display:flex;justify-content:center;align-items:center;gap:12px;font:700 28px Inter;color:#b9bec8}
+#brand i{width:26px;height:26px;border-radius:7px;background:var(--brand);transform:rotate(45deg)}
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="hk" class="abs"><span class="tag">OPEN TABLE FORMATS</span><h1>Why <em>Iceberg</em> or <em>Delta</em>,<br>if we already have Parquet?</h1></div>
+<div id="hud" class="abs"><div class="chip gl"><small>FILES IN orders/</small><b id="hF">40</b></div><div class="chip gl" id="cD" style="flex:1.4"><small>DASHBOARD SHOWS</small><b id="hD">₹12.4L ✓</b></div></div>
+<div id="meta" class="abs gl"><div class="h">METADATA LAYER · which files are the table</div><div id="vers"></div><div id="feat"><span class="fe" id="fe1">🗑 deletes</span><span class="fe" id="fe2">🧬 schema changes</span><span class="fe" id="fe3">⏪ time travel</span><span class="fe" id="fe4">📊 file stats → skip</span></div></div>
+<div id="folder" class="abs gl"><div class="h">orders/ · *.parquet</div><div id="tiles"></div><div id="fnote"></div></div>
+<div id="dash" class="abs gl"><small>Revenue dashboard</small><div class="v" id="dv">₹12.4L</div><div class="s" id="ds">✓ correct</div></div>
+<div id="eye" class="abs gl"></div>
+<div id="fmts" class="abs">
+  <div class="fm gl" id="m1" style="border-color:rgba(96,165,250,.6)"><h3 style="color:#93c5fd">Delta Lake</h3><p>transaction log · _delta_log/*.json</p></div>
+  <div class="fm gl" id="m2" style="border-color:rgba(192,132,252,.6)"><h3 style="color:#d8b4fe">Apache Iceberg</h3><p>metadata.json → manifest list → manifests</p></div>
+  <div class="fm gl" id="m3" style="border-color:rgba(251,191,36,.6)"><h3 style="color:#fcd34d">Apache Hudi</h3><p>timeline · .hoodie/</p></div>
+</div>
+<div id="same" class="abs">Same idea. Three designs.</div>
+<div id="eq" class="abs"><b>Parquet</b> stores the data.<br>The <i>table format</i><br>makes it a table.</div>
+<div id="cap" class="abs"></div>
+<div id="cta" class="abs"><div class="c">Comment</div><div class="k">ICEBERG</div><div class="s">for my Iceberg pack</div></div>
+<div id="brand" class="abs"><i></i>Datavidhya</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const back=x=>{x=clamp(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const p=(t,a,d=.35)=>eo((t-a)/d);
+function show(el,v,dy=0){el.style.opacity=v;el.style.visibility=v<=.001?'hidden':'visible';if(dy)el.style.transform=`translateY(${(1-v)*dy}px)`}
+// 10 old tiles (row 1-2) + 10 new tiles (rows 3-4)
+const tiles=[];for(let i=0;i<20;i++){const d=document.createElement('div');d.className='tile';d.textContent=(i<10?'old':'new')+String(i%10+1).padStart(2,'0');$('tiles').appendChild(d);tiles.push(d)}
+const VERS=[['v42','40 files · ₹12.4L'],['v43','+10 files · ₹13.1L']];
+const vers=VERS.map(v=>{const d=document.createElement('div');d.className='ver';d.innerHTML=`<b>${v[0]}</b>${v[1]}`;$('vers').appendChild(d);return d});
+let CFG={cues:{},caps:[]}; window.setup=c=>{CFG=c; if(c.hook){ if(c.hook.tag) document.querySelector('#hk .tag').innerHTML=c.hook.tag; if(c.hook.html) document.querySelector('#hk h1').innerHTML=c.hook.html; }};
+function captions(t){
+  const el=$('cap'); let cur=null;
+  for(const c of CFG.caps){ if(t>=c[0]-0.02 && t<c[1]) {cur=c;break} }
+  if(!cur){el.style.opacity=0;return}
+  if(el.dataset.k!=cur[0]){el.innerHTML=cur[2].map(w=>`<span class="w">${w[0]}</span>`).join('');el.dataset.k=cur[0]}
+  const sp=el.children; cur[2].forEach((w,i)=>{sp[i].className='w'+(t>=w[1]?(w[2]?' hl':' on'):'')});
+  el.style.opacity=eo((t-cur[0])/.12);
+}
+window.render=function(t){
+  const c=CFG.cues, W=c.watch;
+  const hk=1-p(t,W-.2,.4); show($('hk'),hk); $('hud').style.top=lerp(1300,205,eo((t-W+.2)/.6))+'px';
+  // defaults
+  let files=40, dv='₹12.4L', ds='✓ correct', bad=false, nNew=0, ghosts=0, note='', eye='';
+  // ---- HOOK: a write is half done, the dashboard reads half
+  if(t<W){
+    nNew = t<.6?0: Math.min(5,Math.floor((t-.6)/.18)+1); ghosts = t>=.6?10-nNew:0;
+    if(t>=1.6){dv='₹12.7L'; ds='✕ half a write'; bad=true}
+    eye = t>=1.4?'👁 reading orders/ …':'';
+  } else {
+    // write 10 files; reader at halfway
+    if(t>=c.writing && t<c.fix){ nNew=Math.min(10,Math.floor((t-c.writing)/.25)+1); if(t>=c.halfway) nNew=Math.min(nNew,5); ghosts=10-nNew }
+    if(t>=c.sees && t<c.fix){dv='₹12.7L'; ds='✕ half the data'; bad=true}
+    if(t>=c.halfway && t<c.deletes) eye='👁 dashboard reads orders/ now';
+    if(t>=c.deletes && t<c.list){ note= t>=c.hope?'⚠ readers may see a half-rewritten file':'DELETE customer 42 → rewrite 3 whole files'; nNew=5; ghosts=5 }
+    if(t>=c.list && t<c.fix){ files=Math.round(lerp(45,48213,eo((t-c.list)/2.5))); note='LIST orders/ … every query, every time'; nNew=5;ghosts=5 }
+    // after the fix: commit flow
+    if(t>=c.fix){ nNew=0; ghosts=0; files=40;
+      if(t>=c.commit){ nNew=Math.min(10,Math.floor((t-c.commit)/.18)+1); ghosts=10-nNew; files=40+nNew }
+      const flipped=t>=c.commit+2.2;
+      dv=flipped?'₹13.1L':'₹12.4L'; ds=flipped?'✓ v43 committed':'✓ reading v42';
+      if(t>=c.readers && t<c.deletes2) eye= flipped?'👁 v43, all at once':'👁 still v42 (new files not committed)';
+    }
+    if(t>=c.stats && t<c.delta){ note='WHERE day = 5 Dec → read 2 files, skip 48'; }
+  }
+  // tiles
+  tiles.forEach((d,i)=>{ let cls='tile', o=1;
+    if(i>=10){ const k=i-10; if(k<nNew){cls='tile'} else if(k<nNew+ghosts){cls='tile ghost'} else o=0 }
+    if(t>=c.deletes && t<c.list && [2,5,7].includes(i)) { cls='tile'; d.style.transform=`rotate(${Math.sin(t*20)*4}deg)` } else d.style.transform='none';
+    if(t>=c.stats && t<c.delta){ const hit=(i===12||i===13); cls+= hit?' hit':''; o=hit?1:0.18 }
+    d.className=cls; d.style.opacity=o; });
+  $('fnote').textContent=note;
+  $('hF').textContent=files.toLocaleString('en-IN');
+  $('dv').textContent=dv; $('ds').textContent=ds; $('ds').style.color=bad?'var(--red)':'var(--green)'; $('dv').style.color=bad?'var(--red)':'var(--text)';
+  $('dash').style.borderColor=bad?'rgba(251,113,133,.8)':'rgba(255,255,255,.16)';
+  $('hD').textContent=dv+(bad?' ✕':' ✓'); $('hD').style.color=bad?'var(--red)':'var(--green)';
+  $('eye').textContent=eye; show($('eye'),eye?1:0);
+  // meta layer
+  const mIn=p(t,c.layer-.3,.45), mOut=p(t,c.delta,.3); show($('meta'),mIn*(1-mOut),30);
+  vers.forEach((v,i)=>{ v.style.opacity= i===0?p(t,c.keeps,.3): p(t,c.commit,.3); v.className='ver'+((i===0&&t<c.commit+2.2)||(i===1&&t>=c.commit+2.2)?' cur':'') });
+  [['fe1',c.deletes2],['fe2',c.deletes2+.6],['fe3',c.deletes2+1.6],['fe4',c.stats]].forEach(([id,a])=>{$(id).style.opacity=p(t,a,.3)});
+  // folder/dash visible until formats
+  const fOut=p(t,c.delta-.1,.3); show($('folder'),1-fOut); show($('dash'),1-fOut);
+  const dn=(t<W)?0:eo((t-c.layer+.4)/.6); const top=t<W?720:lerp(360,720,dn);
+  $('folder').style.top=top+'px'; $('dash').style.top=top+'px'; $('eye').style.top=(top+330)+'px';
+  show($('hud'),1-fOut);
+  // formats
+  const fmIn=p(t,c.delta,.4), fmOut=p(t,c.parquet,.3);
+  [['m1',c.delta],['m2',c.iceberg],['m3',c.hudi]].forEach(([id,a])=>{const v=p(t,a,.35); $(id).style.opacity=v; $(id).style.transform=`translateX(${(1-v)*60}px)`});
+  show($('fmts'),fmIn*(1-fmOut)); show($('same'),p(t,c.same,.35)*(1-fmOut),20);
+  show($('eq'),p(t,c.parquet,.4)*(1-p(t,c.cta,.3)),20);
+  if(t>=W-.05 && t<c.cta) captions(t); else $('cap').style.opacity=0;
+  const ct=p(t,c.cta,.4); show($('cta'),ct,30); $('cta').querySelector('.k').style.transform=`scale(${lerp(.7,1,back((t-c.cta-.1)/.5))})`; $('cta').querySelector('.s').style.opacity=p(t,c.pack,.4);
+};
+</script></body></html>

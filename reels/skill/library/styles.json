@@ -1,0 +1,432 @@
+{
+ "updated": "2026-12-04",
+ "how_to_use": "A reel = one LOOK + one FORMAT. Pick by topic fit, then apply the rotation rules in SKILL.md. Every entry keeps the reels it was seen in (evidence) and the reels we made with it (used_in).",
+ "looks": [
+  {
+   "id": "L01-code-cards",
+   "name": "Dark code cards + consequence visual",
+   "seen_in": [
+    {
+     "handle": "datavidhya (ours)",
+     "code": "partition-two-queries",
+     "views": null
+    }
+   ],
+   "look": "Near-black grid background, rounded panels with syntax-highlighted SQL/Python, badges that update, a big consequence visual underneath (folders lighting up, bars, a counter). Inter + JetBrains Mono.",
+   "captions": "One plain-English step caption at the top, one coloured keyword.",
+   "build": "HTML/CSS + JS render(t). Easy. Template: templates/scene.partition.html",
+   "de_fits": [
+    "query tuning",
+    "partition/cluster/index",
+    "SQL gotchas",
+    "Python vs PySpark code",
+    "cost of a query"
+   ],
+   "used_in": [
+    "2026-12-04/partition-two-queries"
+   ]
+  },
+  {
+   "id": "L02-chalkboard",
+   "name": "Chalkboard sketch",
+   "seen_in": [
+    {
+     "handle": "kodekloud",
+     "code": "DezCgDWFFCG",
+     "views": 7700000,
+     "x_median": 72.0
+    }
+   ],
+   "look": "Pure black, white hand-drawn line icons (folder, zip, arrows) that draw themselves on, handwritten title font, small orange label ('INTERVIEW QUESTION'), one accent colour (green) for the result, dashed underline.",
+   "captions": "Handwritten title stays; the diagram does the talking.",
+   "build": "SVG paths with stroke-dashoffset draw-on driven by render(t); a handwriting font (e.g. Caveat / Patrick Hand, OFL) added to engine/fonts. Built: templates/scene.chalkboard.html (Caveat 'Hand' + Patrick Hand 'Marker' fonts in engine/fonts, SVG feTurbulence chalk roughness, pathLength draw-on).",
+   "de_fits": [
+    "how compression/encoding works",
+    "how a join works",
+    "how a hash partitioner works",
+    "interview 'how does X work' questions"
+   ],
+   "used_in": [
+    "2026-12-04/parquet-shrinks"
+   ]
+  },
+  {
+   "id": "L03-ui-story",
+   "name": "UI-mock story",
+   "seen_in": [
+    {
+     "handle": "_devoops",
+     "code": "DePIBZHsWId",
+     "views": 882000,
+     "x_median": 89.4
+    }
+   ],
+   "look": "A named person ('Lena') with a name tag, a realistic glassy app UI (phone chat), camera pushes into the system behind it, dark grid world. Word-by-word captions at the bottom with one coloured keyword.",
+   "captions": "Karaoke style: words appear as spoken, keyword in teal.",
+   "build": "HTML UI components + CSS 3D camera (perspective, translateZ) driven by render(t); word timings from ElevenLabs drive the karaoke captions.",
+   "de_fits": [
+    "one event through a pipeline",
+    "what happens when you tap Pay",
+    "CDC from an app DB",
+    "a dashboard number's journey"
+   ],
+   "used_in": [
+    "2026-12-04/biryani-pipeline (scripted)",
+    "biryani-pipeline"
+   ],
+   "template": "templates/scene.ui-story.html"
+  },
+  {
+   "id": "L04-isometric-world",
+   "name": "Isometric low-poly world + HUD",
+   "seen_in": [
+    {
+     "handle": "app.engineering",
+     "code": "DfYdn-mSWSg",
+     "views": 4700000,
+     "x_median": 178.0
+    },
+    {
+     "handle": "app.engineering",
+     "code": "DegBX3qB-FP",
+     "views": 4500000,
+     "x_median": 170.5
+    }
+   ],
+   "look": "Dark navy isometric 3D scene (city, track, arena) in low-poly blocks, glowing paths, a HUD panel with live stats (POWER CUT · SPEED ~270 km/h), a timeline ruler, label pills ('ELIMINATED', 'WHAT THEY SAW').",
+   "captions": "Short phrase in a dark pill at the bottom, one coloured word.",
+   "build": "three.js orthographic/isometric camera rendered per frame (deterministic), or CSS 3D boxes for simple scenes.",
+   "de_fits": [
+    "data center / region failover",
+    "Kafka partitions as lanes",
+    "late-arriving data as a timeline",
+    "backpressure",
+    "replication lag"
+   ],
+   "used_in": [
+    "2026-12-05/idempotency"
+   ],
+   "template": "templates/scene.isometric.html"
+  },
+  {
+   "id": "L05-3d-cutaway",
+   "name": "Photoreal 3D mechanism cutaway",
+   "seen_in": [
+    {
+     "handle": "speedy_devv",
+     "code": "DeW3kuNM2v5",
+     "views": 18400000,
+     "x_median": 72.4
+    },
+    {
+     "handle": "speedy_devv",
+     "code": "DeZ-ddqMWFE",
+     "views": 10900000,
+     "x_median": 42.9
+    }
+   ],
+   "look": "Realistic 3D object (finger, pen, screen layers) cut open in layers, 'Magnified illustration' label, glowing signals inside, dark studio background.",
+   "captions": "Minimal; labels on parts.",
+   "build": "three.js with PBR materials and an HDRI-free studio light rig; heaviest style, keep to 1 object.",
+   "de_fits": [
+    "inside an SSD/HDD when a query runs",
+    "inside a Parquet file (row groups, pages)",
+    "how a server rack/data center stores your table"
+   ],
+   "used_in": [
+    "2026-12-05/delta-time-travel"
+   ],
+   "template": "templates/scene.cutaway.html"
+  },
+  {
+   "id": "L06-algo-stage",
+   "name": "Algorithm stage + live code panel",
+   "seen_in": [
+    {
+     "handle": "algomasterio",
+     "code": "Dc0uPlaTDsT",
+     "views": 5300000,
+     "x_median": 18.4
+    }
+   ],
+   "look": "Title + one-line definition + complexity chips (TIME O(n²) · SPACE O(1)), 3D blocks on a platform being moved, a step label ('swap a[6], a[7]'), a code panel below with the current line highlighted red.",
+   "captions": "Step label under the stage; no subtitles.",
+   "build": "CSS 3D blocks or three.js + code panel from L01. Never use licensed characters (theirs uses Spider-Man) — our own mascot or none.",
+   "de_fits": [
+    "sort-merge join",
+    "hash join",
+    "window functions row by row",
+    "dedup with ROW_NUMBER",
+    "binary search on a sorted file",
+    "external sort in Spark"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "L07-illustrated-fable",
+   "name": "Illustrated fable / metaphor story",
+   "seen_in": [
+    {
+     "handle": "unspoken.feels28",
+     "code": "DfYRSYODSwC",
+     "views": 5800000,
+     "x_median": 2208.7
+    }
+   ],
+   "look": "Flat-vector illustrated characters in a lit scene (purple tower, mice, snake), a cream banner label at the top ('NONE OF THEM FELT SAFE'), karaoke captions with a gold keyword.",
+   "captions": "Two-line karaoke, gold keyword.",
+   "build": "SVG characters/props (drawn by us, original) animated with transforms; parallax layers.",
+   "de_fits": [
+    "Kafka as a post office",
+    "an index as a library catalogue",
+    "a data lake turning into a swamp",
+    "the intern and the 3 AM pipeline (career metaphor)"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "L08-split-metaphor",
+   "name": "Split-screen stick-figure metaphor",
+   "seen_in": [
+    {
+     "handle": "visualhustles",
+     "code": "DfmFxd3JZTo",
+     "views": 14600000,
+     "x_median": 144.6
+    }
+   ],
+   "look": "Two side-by-side scenes with labels on top ('QUITTING' vs 'GIVING 120%'), bright yellow stick figures, a moody environment (underwater, chains), one speech bubble. Comment-gated CTA.",
+   "captions": "Labels + one speech bubble; little text.",
+   "build": "SVG stick figures with simple rigs (rotate limbs), environment gradients and particles.",
+   "de_fits": [
+    "junior vs senior data engineer",
+    "learning tools vs learning concepts",
+    "tutorial hell vs building projects",
+    "career/motivation for DE learners"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "L09-big-number",
+   "name": "Big-number typography trick",
+   "seen_in": [
+    {
+     "handle": "spacetranscendental",
+     "code": "Dfq1ppnRuwr",
+     "views": 2300000,
+     "x_median": 81.0
+    },
+    {
+     "handle": "baha.boa",
+     "code": "DgVpCdFAWTa",
+     "views": 15600000,
+     "x_median": 1122.3
+    }
+   ],
+   "look": "Pure black, huge serif numbers/expressions (97² = 9409) with a gold result, a small spaced-caps series label ('MATH TRICKS · SPECIAL'), one bold promise line, karaoke word under it.",
+   "captions": "One word at a time in gold.",
+   "build": "Typography only (serif + sans), morphing digits. Cheapest look; fastest to make.",
+   "de_fits": [
+    "estimate table size in your head (rows × bytes)",
+    "how many partitions/files you need",
+    "SQL one-liner tricks",
+    "Big-O at a glance"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "L10-neon-charts",
+   "name": "Neon chart comparison",
+   "seen_in": [
+    {
+     "handle": "statsmaniaofficial",
+     "code": "DfoxbPZPkqz",
+     "views": 708000,
+     "x_median": 56.6
+    }
+   ],
+   "look": "Navy-to-purple gradient, pill section label ('HYPOTHESIS TESTS'), 'A vs B' title, two neon charts side by side (curves, dot clouds), caption box at the bottom.",
+   "captions": "Sentence in a translucent box.",
+   "build": "SVG/canvas charts with glow; data points animate.",
+   "de_fits": [
+    "OLTP vs OLAP",
+    "batch vs streaming latency",
+    "skewed vs balanced partitions",
+    "p50 vs p99",
+    "row vs columnar scan"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "L11-tiles-avatar",
+   "name": "Glossy 3D tiles + creator avatar",
+   "seen_in": [
+    {
+     "handle": "khalidxah",
+     "code": "Df7YZozvdQw",
+     "views": 715000,
+     "x_median": 207.5
+    }
+   ],
+   "look": "Glossy 3D tiles/blocks on a dark grid floor standing for systems (Slack, an MCP server), the creator's own 3D cartoon avatar narrating at the bottom.",
+   "captions": "Big title word at the top.",
+   "build": "three.js rounded boxes; avatar = a Darshil avatar image he supplies (never generate a real person's likeness without him).",
+   "de_fits": [
+    "why X if we already have Y (dbt vs stored procs, lakehouse vs warehouse)",
+    "N×M integration math",
+    "tool landscape explainers"
+   ],
+   "used_in": [
+    "2026-12-05/table-formats"
+   ],
+   "template": "templates/scene.tiles.html"
+  },
+  {
+   "id": "L12-retro-terminal",
+   "name": "Retro game terminal + mascot quiz",
+   "seen_in": [
+    {
+     "handle": "kendoo.co",
+     "code": "Dee9luQzFbj",
+     "views": 174000,
+     "x_median": 84.7
+    }
+   ],
+   "look": "Space-black, terminal header ('UUID.LAB > 2 ids loaded', HP 128/128), boxed mono values with tab labels, big two-tone headline, a cute mascot (owl) asking 'which one?'.",
+   "captions": "Headline + the mascot's question.",
+   "build": "HTML mono UI + an original SVG mascot (ours: a DataVidhya mascot, not theirs).",
+   "de_fits": [
+    "which ID/key/format is faster",
+    "spot the bug quiz",
+    "which query/file layout wins"
+   ],
+   "used_in": [
+    "2026-12-05/scd"
+   ],
+   "template": "templates/scene.terminal.html"
+  }
+ ],
+ "formats": [
+  {
+   "id": "F01-spot-difference",
+   "name": "Spot the difference: two near-identical things, one is secretly far better",
+   "seen_in": [
+    "kendoo.co Dee9luQzFbj",
+    "kendoo.co DfU8Rf0T07V"
+   ],
+   "used_in": [
+    "2026-12-04/partition-two-queries"
+   ]
+  },
+  {
+   "id": "F02-mechanism-tiny",
+   "name": "Mechanism on a tiny example (BANANA → Huffman)",
+   "seen_in": [
+    "kodekloud DezCgDWFFCG"
+   ],
+   "used_in": [
+    "2026-12-04/parquet-shrinks"
+   ]
+  },
+  {
+   "id": "F03-story-layers",
+   "name": "A tiny human moment walked through every layer of the system",
+   "seen_in": [
+    "_devoops DePIBZHsWId"
+   ],
+   "used_in": [
+    "biryani-pipeline"
+   ]
+  },
+  {
+   "id": "F04-real-world-why",
+   "name": "A dramatic real-world 'how/why' (bullet trains, getting shot behind walls) explained by the system",
+   "seen_in": [
+    "app.engineering DfYdn-mSWSg",
+    "app.engineering DegBX3qB-FP"
+   ],
+   "used_in": [
+    "2026-12-05/idempotency"
+   ]
+  },
+  {
+   "id": "F05-how-really",
+   "name": "How does X REALLY work under the hood",
+   "seen_in": [
+    "speedy_devv DeW3kuNM2v5",
+    "speedy_devv DeZ-ddqMWFE"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "F06-algo-walkthrough",
+   "name": "Algorithm run step by step with code",
+   "seen_in": [
+    "algomasterio Dc0uPlaTDsT"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "F07-fable",
+   "name": "Fable / metaphor story with a lesson",
+   "seen_in": [
+    "unspoken.feels28 DfYRSYODSwC"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "F08-vs-split",
+   "name": "A vs B side by side",
+   "seen_in": [
+    "visualhustles DfmFxd3JZTo",
+    "statsmaniaofficial DfoxbPZPkqz",
+    "firstprinciples.co.in DgPp0D8vN8e"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "F09-trick",
+   "name": "Result first, then the trick in seconds",
+   "seen_in": [
+    "spacetranscendental Dfq1ppnRuwr",
+    "baha.boa DgVpCdFAWTa",
+    "baha.boa Df-rk-yRwFM"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "F10-why-x-if-y",
+   "name": "Why X if we already have Y (with counting math)",
+   "seen_in": [
+    "khalidxah Df7YZozvdQw"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "F11-news",
+   "name": "Breaking/newsy claim + what it means (verify every claim)",
+   "seen_in": [
+    "khalidxah DgXn8WiSMi1",
+    "kendoo.co DehDExqTkoJ"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "F12-listicle",
+   "name": "N things that save you from X",
+   "seen_in": [
+    "_devoops Deb_IzCMJXO"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "F13-security-story",
+   "name": "Surprising bug/security story",
+   "seen_in": [
+    "kendoo.co DfaS2RETjKa",
+    "kendoo.co DfU8Rf0T07V"
+   ],
+   "used_in": []
+  }
+ ]
+}

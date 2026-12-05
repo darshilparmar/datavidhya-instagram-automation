@@ -1,0 +1,11 @@
+Overwrote a Delta table by mistake? Go back in time ⏪
+
+1. Every write adds a JSON commit to _delta_log/ (v0, v1, v2…)
+2. An overwrite doesn't delete the old Parquet files. The log just marks them as removed
+3. SELECT * FROM orders VERSION AS OF 1 → Delta reads the log up to v1
+4. RESTORE TABLE orders TO VERSION AS OF 1 → fixes it for everyone (as a new version)
+5. VACUUM deletes unreferenced files older than the retention period (7 days by default). After that, no going back
+
+Comment “DATABRICKS” and I’ll DM you my Databricks pack 👇
+
+#dataengineering #databricks #deltalake #lakehouse #dataengineer

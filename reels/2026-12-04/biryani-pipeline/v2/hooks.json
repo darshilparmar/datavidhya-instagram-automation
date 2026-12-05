@@ -1,0 +1,27 @@
+{
+ "cut": "follow",
+ "variants": [
+  {
+   "id": "A",
+   "hook": "orig"
+  },
+  {
+   "id": "B",
+   "hook": "vo/hook_B.wav",
+   "tag": "REAL-TIME DATA PIPELINE",
+   "html": "Your order hits a live dashboard in <em>~4 seconds.</em>",
+   "hook_cues": {
+    "hhit": 3.184
+   }
+  },
+  {
+   "id": "C",
+   "hook": "vo/hook_C.wav",
+   "tag": "DATA ENGINEERING · EXPLAINED",
+   "html": "How a <em>real-time data pipeline</em> actually works",
+   "hook_cues": {
+    "hhit": 2.96
+   }
+  }
+ ]
+}

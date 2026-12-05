@@ -1,0 +1,64 @@
+{
+ "note": "One line per reel produced. Rotation rules read this file (see SKILL.md).",
+ "reels": [
+  {
+   "date": "2026-12-04",
+   "slug": "partition-two-queries",
+   "look": "L01-code-cards",
+   "format": "F01-spot-difference",
+   "keyword": "SQL",
+   "status": "built; posted as normal reel 4 Dec 19:30 IST (hook A)"
+  },
+  {
+   "date": "2026-12-04",
+   "slug": "parquet-shrinks",
+   "look": "L02-chalkboard",
+   "format": "F02-mechanism-tiny",
+   "keyword": "SPARK",
+   "status": "built; hook test 1 (trials 5 Dec 10:00 IST, winner 6 Dec 19:30 IST)"
+  },
+  {
+   "date": "2026-12-04",
+   "slug": "biryani-pipeline",
+   "look": "L03-ui-story",
+   "format": "F03-story-layers",
+   "keyword": "PIPELINE",
+   "status": "v2 hook test 3 (A interview Q / B ~4 s claim / C how it works): trials 6 Dec 10:00 IST → winner 7 Dec 19:30",
+   "test": null
+  },
+  {
+   "date": "2026-12-05",
+   "slug": "idempotency",
+   "look": "L04-isometric-world",
+   "format": "F04-real-world-why",
+   "hook": "H18-interview-question-result-first (topic tag IDEMPOTENCY + 'Tapped Pay twice. Charged once. Why?')",
+   "keyword": "DESIGN",
+   "status": "hook test 4 (A tapped twice / B interview Q / C bad vs good apps): trials 7 Dec 10:00 IST → winner 8 Dec 19:30",
+   "note": "Not named UPI: real UPI retries are new transactions (auto-reversed), so the claim is about well-built payment APIs."
+  },
+  {
+   "date": "2026-12-05",
+   "slug": "delta-time-travel",
+   "look": "L05-3d-cutaway",
+   "format": "F05-how-really",
+   "keyword": "DATABRICKS",
+   "status": "hook test, trials 2026-12-08 10:00 IST → winner next day 19:30"
+  },
+  {
+   "date": "2026-12-05",
+   "slug": "scd",
+   "look": "L12-retro-terminal",
+   "format": "F01-spot-difference",
+   "keyword": "SCD",
+   "status": "hook test, trials 2026-12-09 10:00 IST → winner next day 19:30"
+  },
+  {
+   "date": "2026-12-05",
+   "slug": "table-formats",
+   "look": "L11-tiles-avatar (tiles only)",
+   "format": "F10-why-x-if-y",
+   "keyword": "ICEBERG",
+   "status": "hook test, trials 2026-12-10 10:00 IST → winner next day 19:30"
+  }
+ ]
+}

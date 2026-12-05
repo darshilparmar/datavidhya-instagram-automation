@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/* L12 retro terminal quiz: a CRT terminal with a pixel bot host. Tracker: the "2025 report" status bar. */
+:root{--bg:#030503;--g:#39ff88;--gd:rgba(57,255,136,.35);--a:#ffb000;--r:#ff5c5c;--w:#e8ffe9;--muted:#5e8a6b;--brand:#0050ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;color:var(--w);font-family:JB}
+.abs{position:absolute}
+#crt{left:40px;top:190px;width:1000px;height:1200px;border-radius:34px;background:radial-gradient(1200px 900px at 50% 40%,#0a1a0f,#040804 70%);border:4px solid #1d3a26;box-shadow:0 0 80px rgba(57,255,136,.12) inset,0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+#crt:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px);pointer-events:none}
+#bar{left:0;right:0;top:0;height:64px;background:#0c1d12;border-bottom:3px solid #1d3a26;display:flex;align-items:center;gap:12px;padding:0 24px;font:700 24px JB;color:var(--g)}
+#bar i{width:16px;height:16px;border-radius:50%;background:#1d3a26;display:inline-block}
+#bar span{margin-left:auto;color:var(--muted)}
+.glow{text-shadow:0 0 12px rgba(57,255,136,.55)}
+#quiz{left:40px;right:40px;top:96px}
+#quiz .q{font:800 30px JB;color:var(--a)}
+#quiz h1{margin-top:14px;font:800 58px JB;line-height:1.12;letter-spacing:-1.5px;color:var(--w)}
+#quiz h1 em{font-style:normal;color:var(--g)}
+.tbl{position:absolute;border:3px solid var(--gd);border-radius:16px;padding:16px 18px;background:rgba(57,255,136,.04)}
+.tbl .t{font:800 24px JB;color:var(--a);margin-bottom:10px;letter-spacing:1px}
+.tbl table{border-collapse:collapse;font:600 24px JB}
+.tbl td{padding:7px 12px;border-top:2px solid rgba(57,255,136,.15);white-space:nowrap}
+.tbl tr.h td{color:var(--muted);font-size:20px;border-top:none}
+.tbl tr.dim td{color:#6b8f78}
+.tbl tr.new td{color:var(--g)}
+.tbl tr.bad td{color:var(--r)}
+#qa{left:40px;top:560px;width:430px}
+#qb{left:500px;top:560px;width:460px}
+.qmark{position:absolute;font:900 120px JB;color:var(--a);text-shadow:0 0 30px rgba(255,176,0,.6)}
+#cust{left:40px;top:150px;width:920px}
+#ords{left:40px;top:410px;width:430px;height:360px}
+.ord{display:flex;justify-content:space-between;font:600 22px JB;padding:6px 10px;border-radius:8px;margin-bottom:6px;background:rgba(57,255,136,.06)}
+#rep{left:500px;top:410px;width:460px;height:360px}
+.brow{display:flex;align-items:center;gap:14px;margin:16px 0;font:700 26px JB}
+.brow .lab{width:120px}
+.brow .bar{height:40px;border-radius:6px;background:var(--g)}
+.brow .val{font:800 30px JB}
+#stamp{left:560px;top:540px;padding:10px 22px;border:6px solid var(--r);color:var(--r);font:900 64px JB;transform:rotate(-12deg);letter-spacing:2px}
+#sql{left:40px;top:810px;width:920px;padding:18px 22px;border-radius:14px;background:#081208;border:2px solid var(--gd);font:600 27px JB;color:var(--g);white-space:nowrap}
+#sql b{color:var(--a)}
+#rules{left:40px;top:300px;width:920px}
+.rule{padding:26px 28px;border:3px solid var(--gd);border-radius:18px;margin-bottom:24px;font:800 40px JB}
+.rule small{display:block;margin-top:10px;font:600 28px JB;color:#bfe8cb}
+#title{left:40px;right:40px;top:380px;text-align:center;font:900 92px JB;line-height:1.05;color:var(--g)}
+#mode{left:40px;top:86px;font:800 34px JB}
+#status{left:0;right:0;bottom:0;height:78px;background:#0c1d12;border-top:3px solid #1d3a26;display:flex;align-items:center;gap:26px;padding:0 26px;font:800 26px JB;color:var(--g)}
+#status .k{color:var(--muted)}
+#bot{left:850px;top:1000px;width:100px;height:100px}
+#bubble{left:470px;top:1030px;padding:10px 16px;border:3px solid var(--a);border-radius:14px;background:#120d02;color:var(--a);font:800 24px JB;white-space:nowrap}
+#cap{left:60px;right:60px;top:1440px;height:90px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Inter}
+#cap span.w{font:800 54px Inter;letter-spacing:-.8px;color:rgba(255,255,255,.55);margin:0 9px}
+#cap span.w.on{color:#fff}#cap span.w.hl{color:var(--g)}
+#cta{left:0;right:0;top:620px;text-align:center;font-family:Inter}
+#cta .c{font:700 46px Inter;color:#9ca3af}
+#cta .k{display:inline-block;margin-top:24px;padding:30px 80px;border-radius:44px;background:var(--brand);font:800 130px Inter;letter-spacing:-3px;color:#fff;box-shadow:0 30px 90px rgba(0,80,255,.4)}
+#cta .s{margin-top:30px;font:600 36px Inter;color:#9ca3af}
+#brand{left:0;right:0;bottom:90px;display:flex;justify-content:center;align-items:center;gap:12px;font:700 28px Inter;color:#b9bec8}
+#brand i{width:26px;height:26px;border-radius:7px;background:var(--brand);transform:rotate(45deg)}
+</style></head>
+<body>
+<div id="crt" class="abs">
+  <div id="bar" class="abs"><i></i><i></i><i></i>&nbsp;dim_customer.sql<span>SCD.exe</span></div>
+  <div id="quiz" class="abs"><div class="q">&gt; QUIZ_</div><h1>Priya moved <em>Pune → Mumbai</em>.<br>Which table still knows where she lived?</h1></div>
+  <div id="qa" class="abs tbl"><div class="t">TABLE A</div><table><tr class="h"><td>name</td><td>city</td></tr><tr><td>Priya</td><td>Mumbai</td></tr></table></div>
+  <div id="qb" class="abs tbl"><div class="t">TABLE B</div><table><tr class="h"><td>city</td><td>start</td><td>cur</td></tr><tr class="dim"><td>Pune</td><td>2024-01</td><td>N</td></tr><tr class="new"><td>Mumbai</td><td>2026-12</td><td>Y</td></tr></table></div>
+  <div id="qm1" class="qmark abs" style="left:205px;top:770px">?</div><div id="qm2" class="qmark abs" style="left:690px;top:800px">?</div>
+  <div id="mode" class="abs"></div>
+  <div id="cust" class="abs tbl"><div class="t">customers</div><table id="ct"></table></div>
+  <div id="ords" class="abs tbl"><div class="t">orders (2025)</div><div id="ol"></div></div>
+  <div id="rep" class="abs tbl"><div class="t">2025 report · orders by city</div>
+    <div class="brow"><span class="lab">Pune</span><div class="bar" id="bP"></div><span class="val" id="vP">10</span></div>
+    <div class="brow"><span class="lab">Mumbai</span><div class="bar" id="bM"></div><span class="val" id="vM">0</span></div>
+    <div id="repnote" style="font:700 22px JB;color:var(--muted);margin-top:10px"></div></div>
+  <div id="stamp" class="abs">WRONG</div>
+  <div id="sql" class="abs"></div>
+  <div id="rules" class="abs"><div class="rule" id="r1">TYPE 1 · overwrite<small>history doesn't matter: fixing a typo</small></div><div class="rule" id="r2" style="border-color:var(--g)">TYPE 2 · keep history<small>history matters: city, plan, price</small></div></div>
+  <div id="title" class="abs glow">SLOWLY<br>CHANGING<br>DIMENSIONS</div>
+  <svg id="bot" class="abs" viewBox="0 0 12 12" shape-rendering="crispEdges"><g fill="#39ff88"><rect x="5" y="0" width="2" height="1"/><rect x="2" y="2" width="8" height="6"/><rect x="1" y="4" width="1" height="2"/><rect x="10" y="4" width="1" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="7" y="9" width="2" height="2"/><rect x="4" y="8" width="4" height="1"/></g><g fill="#030503" id="eyes"><rect x="4" y="4" width="1" height="2"/><rect x="7" y="4" width="1" height="2"/></g><rect x="5" y="1" width="2" height="1" fill="#ffb000"/></svg>
+  <div id="bubble" class="abs">which one?</div>
+  <div id="status" class="abs"><span class="k">2025 REPORT</span><span>Pune <b id="sP">10</b></span><span>Mumbai <b id="sM">0</b></span><span id="sOk" style="margin-left:auto"></span></div>
+</div>
+<div id="cap" class="abs"></div>
+<div id="cta" class="abs"><div class="c">Comment</div><div class="k">SCD</div><div class="s">for my SCD guide</div></div>
+<div id="brand" class="abs"><i></i>Datavidhya</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const back=x=>{x=clamp(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const p=(t,a,d=.35)=>eo((t-a)/d);
+function show(el,v,dy=0){el.style.opacity=v;el.style.visibility=v<=.001?'hidden':'visible';if(dy)el.style.transform=`translateY(${(1-v)*dy}px)`}
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='ord';d.innerHTML=`<span>#${1041+i}</span><span>2025</span><span class="oc">→ Pune</span>`;$('ol').appendChild(d)}
+const more=document.createElement('div');more.style.cssText='font:700 22px JB;color:#5e8a6b;margin-top:4px';more.textContent='+ 5 more · 10 orders';$('ol').appendChild(more);
+let CFG={cues:{},caps:[]}; window.setup=c=>{CFG=c; if(c.hook){ if(c.hook.tag) document.querySelector('#quiz .q').innerHTML=c.hook.tag; if(c.hook.html) document.querySelector('#quiz h1').innerHTML=c.hook.html; }};
+function captions(t){
+  const el=$('cap'); let cur=null;
+  for(const c of CFG.caps){ if(t>=c[0]-0.02 && t<c[1]) {cur=c;break} }
+  if(!cur){el.style.opacity=0;return}
+  if(el.dataset.k!=cur[0]){el.innerHTML=cur[2].map(w=>`<span class="w">${w[0]}</span>`).join('');el.dataset.k=cur[0]}
+  const sp=el.children; cur[2].forEach((w,i)=>{sp[i].className='w'+(t>=w[1]?(w[2]?' hl':' on'):'')});
+  el.style.opacity=eo((t-cur[0])/.12);
+}
+function custTable(t,c){
+  if(t<c.t2){
+    const over=t>=c.update+.3;
+    return `<tr class="h"><td>id</td><td>name</td><td>city</td></tr><tr class="${over?'bad':''}"><td>7</td><td>Priya</td><td>${t>=c.update&&!over?'<s>Pune</s>':(over?'Mumbai':'Pune')}</td></tr>`;
+  }
+  const closed=t>=c.end, ins=t>=c.newrow-.3;
+  return `<tr class="h"><td>key</td><td>name</td><td>city</td><td>start</td><td>end</td><td>current</td></tr>`+
+    `<tr class="${closed?'dim':''}"><td>7</td><td>Priya</td><td>Pune</td><td>2024-01-10</td><td>${closed?'2026-12-05':'—'}</td><td>${t>=c.end+.6?'false':'true'}</td></tr>`+
+    (ins?`<tr class="new"><td>8</td><td>Priya</td><td>Mumbai</td><td>2026-12-05</td><td>—</td><td>true</td></tr>`:'');
+}
+window.render=function(t){
+  const c=CFG.cues, H=c.setup;
+  const qo=p(t,H-.2,.35);
+  show($('quiz'),1-qo); show($('qa'),1-qo); show($('qb'),1-qo);
+  [['qm1',.9],['qm2',1.2]].forEach(([id,a])=>{const k=back((t-a)/.4); $(id).style.opacity=(t>=a?1:0)*(1-qo); $(id).style.transform=`scale(${clamp(k,0,1.3)}) rotate(${Math.sin(t*4)*6}deg)`});
+  $('eyes').style.opacity=((t*1.3)%4<.15)?0:1;
+  const bubTxt = t<H?'which one?': t<c.t1?'two choices…': t<c.t2?'type 1 = overwrite': t<c.use1?'type 2 = keep history': t<c.thats?'pick by question':'GG ✓';
+  $('bubble').textContent=bubTxt; show($('bubble'),t<c.cta?1:0); show($('bot'),t<c.cta?1:0);
+  $('bot').style.transform=`translateY(${Math.sin(t*3)*4}px)`;
+  const inBody=p(t,H,.35), out=p(t,c.use1,.3);
+  show($('cust'),inBody*(1-out),20); $('ct').innerHTML=custTable(t,c);
+  $('cust').style.borderColor= t>=c.t2&&t<c.use1 ? 'var(--g)' : (t>=c.t1&&t<c.t2?'var(--r)':'var(--gd)');
+  show($('ords'),p(t,c.orders,.35)*(1-out),20); show($('rep'),p(t,c.report-.3,.35)*(1-out),20);
+  document.querySelectorAll('.oc').forEach((e,i)=>{const m=t>=c.join+i*.08&&t<c.t2; e.textContent='→ '+(m?'Mumbai':'Pune'); e.style.color=m?'var(--r)':(t>=c.nowjoin?'var(--g)':'var(--w)')});
+  let P=10,M=0,bad=false,ok=false;
+  if(t>=c.report&&t<c.t2){P=0;M=10;bad=true}
+  if(t>=c.correct){ok=true}
+  $('vP').textContent=P; $('vM').textContent=M; $('bP').style.width=(P*28+4)+'px'; $('bM').style.width=(M*28+4)+'px';
+  $('bM').style.background=bad?'var(--r)':'var(--g)'; $('vM').style.color=bad?'var(--r)':'var(--w)';
+  $('repnote').textContent= bad?'history is gone':(t>=c.newjoin?'2026 order #1102 → Mumbai (key 8)':'');
+  show($('stamp'),(t>=c.didnt&&t<c.t2)?clamp(back((t-c.didnt)/.35),0,1):0);
+  $('sP').textContent=P; $('sM').textContent=M; $('sM').style.color=bad?'var(--r)':'var(--g)';
+  $('sOk').textContent= bad?'✕ wrong': (ok?'✓ correct':''); $('sOk').style.color=bad?'var(--r)':'var(--g)';
+  let sql='';
+  if(t>=c.update-.2&&t<c.t2) sql='<b>UPDATE</b> customers <b>SET</b> city = \'Mumbai\' <b>WHERE</b> id = 7';
+  else if(t>=c.close&&t<c.insert) sql='<b>UPDATE</b> customers <b>SET</b> end = \'2026-12-05\', current = false';
+  else if(t>=c.insert&&t<c.nowjoin) sql='<b>INSERT</b> (8, Priya, Mumbai, \'2026-12-05\', NULL, true)';
+  $('sql').innerHTML=sql; show($('sql'),sql?1:0);
+  const mode = t>=c.t2&&t<c.use1?'<span style="color:#39ff88">TYPE 2 · keep history</span>' : t>=c.t1&&t<c.t2?'<span style="color:#ff5c5c">TYPE 1 · overwrite</span>' : t>=c.moves&&t<c.t1?'<span style="color:#ffb000">Priya: Pune → Mumbai</span>':'';
+  $('mode').innerHTML=mode; show($('mode'),mode?1:0);
+  show($('rules'),p(t,c.use1,.35)*(1-p(t,c.thats,.3)),20); $('r1').style.opacity=p(t,c.use1,.3); $('r2').style.opacity=p(t,c.use2,.3);
+  const tt=p(t,c.thats,.4)*(1-p(t,c.cta,.3)); show($('title'),tt); $('title').style.transform=`scale(${lerp(.85,1,back((t-c.thats)/.5))})`;
+  show($('crt'),1-p(t,c.cta,.3));
+  if(t>=H-.05 && t<c.cta) captions(t); else $('cap').style.opacity=0;
+  const ct=p(t,c.cta,.4); show($('cta'),ct,30); $('cta').querySelector('.k').style.transform=`scale(${lerp(.7,1,back((t-c.cta-.1)/.5))})`; $('cta').querySelector('.s').style.opacity=p(t,c.pack,.4);
+};
+</script></body></html>

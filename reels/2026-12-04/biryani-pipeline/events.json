@@ -1,0 +1,11 @@
+{
+ "hook": [[0.05, "whoosh"], ["hit", "click"]],
+ "body": [
+  ["tap", "click"], ["event", "pop"],
+  ["kafka", "whoosh"], ["holds", "ticks:5:1.0"],
+  ["spark", "whoosh"], ["city", "click"],
+  ["lake", "thud"], ["bronze", "click"], ["silver", "click"], ["gold", "click"],
+  ["dashboard", "whoosh"], ["spike", "ping"],
+  ["pipeline", "chime"]
+ ]
+}

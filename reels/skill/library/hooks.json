@@ -1,0 +1,361 @@
+{
+ "updated": "2026-12-04",
+ "how_to_use": "Each reel gets 5 hooks from at least 4 different patterns. Record the pattern id on every hook in reels.json (hooks[].pattern). After trial reels run, write their 7-day views/follows into 'results' so winning patterns rise.",
+ "patterns": [
+  {
+   "id": "H01-two-look-same",
+   "template": "These two <things> look the same. One <is far better/worse by N>.",
+   "seen_in": [
+    {
+     "handle": "kendoo.co",
+     "code": "Dee9luQzFbj",
+     "views": 174000,
+     "x_median": 84.7
+    }
+   ],
+   "de_examples": [
+    "These two queries look the same. One costs 300× more.",
+    "Same Spark job, two configs. One finishes 10× faster."
+   ],
+   "used_in": [
+    "partition-two-queries:A"
+   ],
+   "results": []
+  },
+  {
+   "id": "H02-how-really",
+   "template": "How does <everyday thing> REALLY work?",
+   "seen_in": [
+    {
+     "handle": "speedy_devv",
+     "code": "DeW3kuNM2v5",
+     "views": 18400000
+    },
+    {
+     "handle": "speedy_devv",
+     "code": "DeZ-ddqMWFE",
+     "views": 10900000
+    }
+   ],
+   "de_examples": [
+    "How does Google search a trillion rows in under a second, really?",
+    "What actually happens inside Kafka when you hit send?"
+   ],
+   "used_in": [],
+   "results": []
+  },
+  {
+   "id": "H03-counterintuitive-why",
+   "template": "Why does <surprising thing> happen?",
+   "seen_in": [
+    {
+     "handle": "app.engineering",
+     "code": "DegBX3qB-FP",
+     "views": 4500000
+    }
+   ],
+   "de_examples": [
+    "Why does adding an index make some queries slower?",
+    "Why does Spark sometimes run slower with more machines?"
+   ],
+   "used_in": [
+    "parquet-shrinks:B"
+   ],
+   "results": []
+  },
+  {
+   "id": "H04-named-person-moment",
+   "template": "<Name> <does a tiny everyday action>. <N seconds later>, <surprising downstream result>.",
+   "seen_in": [
+    {
+     "handle": "_devoops",
+     "code": "DePIBZHsWId",
+     "views": 882000,
+     "x_median": 89.4
+    }
+   ],
+   "de_examples": [
+    "Priya ordered biryani. Within seconds, a dashboard already knew.",
+    "Rahul swiped his card in Pune. 200 ms later, a fraud model said yes."
+   ],
+   "used_in": [],
+   "results": [],
+   "notes": [
+    "2026-12-04: on its own (no topic named) it failed Darshil's review; use only after a topic line."
+   ]
+  },
+  {
+   "id": "H05-real-world-stakes",
+   "template": "How <country/company> <does something dramatic> before/when <event>.",
+   "seen_in": [
+    {
+     "handle": "app.engineering",
+     "code": "DfYdn-mSWSg",
+     "views": 4700000
+    }
+   ],
+   "de_examples": [
+    "How a food app knows there's a biryani rush in your city before the restaurant does.",
+    "How a bank stops a stolen card before the second swipe."
+   ],
+   "used_in": [],
+   "results": []
+  },
+  {
+   "id": "H06-result-first-trick",
+   "template": "<Impressive result> in <N> seconds. <The rule>.",
+   "seen_in": [
+    {
+     "handle": "spacetranscendental",
+     "code": "Dfq1ppnRuwr",
+     "views": 2300000
+    },
+    {
+     "handle": "baha.boa",
+     "code": "DgVpCdFAWTa",
+     "views": 15600000
+    }
+   ],
+   "de_examples": [
+    "1 billion rows × 100 bytes = 100 GB. In your head, in two seconds.",
+    "Find the 2nd highest salary in one line."
+   ],
+   "used_in": [
+    "parquet-shrinks:C"
+   ],
+   "results": []
+  },
+  {
+   "id": "H07-interview-question",
+   "template": "Interview question: <question>? Think before I tell you.",
+   "seen_in": [
+    {
+     "handle": "kodekloud",
+     "code": "DezCgDWFFCG",
+     "views": 7700000
+    }
+   ],
+   "de_examples": [
+    "Interview question: which of these two queries is cheaper?",
+    "Interview question: how does a 10 GB CSV become 1 GB?"
+   ],
+   "used_in": [
+    "partition-two-queries:D"
+   ],
+   "results": []
+  },
+  {
+   "id": "H08-quiz-which",
+   "template": "<Option A>. <Option B>. Which is which? / Can you spot it?",
+   "seen_in": [
+    {
+     "handle": "kendoo.co",
+     "code": "DfU8Rf0T07V",
+     "views": 256000
+    }
+   ],
+   "de_examples": [
+    "One reads 1 TB. One reads 3 GB. Which is which?",
+    "One of these joins will crash your cluster. Spot it."
+   ],
+   "used_in": [
+    "partition-two-queries:B"
+   ],
+   "results": []
+  },
+  {
+   "id": "H09-most-people-wrong",
+   "template": "Most <people/engineers> get this wrong.",
+   "seen_in": [
+    {
+     "handle": "datavidhya",
+     "note": "our own SQL captions"
+    }
+   ],
+   "de_examples": [
+    "Look at these two queries. Most people pick the wrong one."
+   ],
+   "used_in": [
+    "partition-two-queries:E"
+   ],
+   "results": []
+  },
+  {
+   "id": "H10-cost-shock",
+   "template": "Same <input>. Same <output>. One just <cost consequence>.",
+   "seen_in": [
+    {
+     "handle": "kendoo.co",
+     "code": "Dee9luQzFbj",
+     "views": 174000
+    }
+   ],
+   "de_examples": [
+    "Same table. Same answer. One just burned your cloud bill."
+   ],
+   "used_in": [
+    "partition-two-queries:C"
+   ],
+   "results": []
+  },
+  {
+   "id": "H11-why-x-if-y",
+   "template": "Why <X> if we already have <Y>?",
+   "seen_in": [
+    {
+     "handle": "khalidxah",
+     "code": "Df7YZozvdQw",
+     "views": 715000,
+     "x_median": 207.5
+    }
+   ],
+   "de_examples": [
+    "Why Kafka if we already have APIs?",
+    "Why a lakehouse if we already have a warehouse?"
+   ],
+   "used_in": [],
+   "results": []
+  },
+  {
+   "id": "H12-breaking-news",
+   "template": "Breaking: <company> just <did something>. Here's what it means for <you>.",
+   "seen_in": [
+    {
+     "handle": "khalidxah",
+     "code": "DgXn8WiSMi1",
+     "views": 1000000,
+     "x_median": 290.2
+    }
+   ],
+   "de_examples": [
+    "Only with a real, verified announcement — never invent news."
+   ],
+   "used_in": [],
+   "results": []
+  },
+  {
+   "id": "H13-contrarian",
+   "template": "<Popular belief> looks true. That's exactly how <past example> looked before <reversal>.",
+   "seen_in": [
+    {
+     "handle": "khalidxah",
+     "code": "De4coZIFove",
+     "views": 457000,
+     "x_median": 132.6
+    }
+   ],
+   "de_examples": [
+    "Everyone says data engineering is dying to AI. That's what they said about DBAs in 2010."
+   ],
+   "used_in": [],
+   "results": []
+  },
+  {
+   "id": "H14-versus",
+   "template": "<A> or <B>? <The one deciding factor>.",
+   "seen_in": [
+    {
+     "handle": "statsmaniaofficial",
+     "code": "DfoxbPZPkqz",
+     "views": 708000
+    },
+    {
+     "handle": "firstprinciples.co.in",
+     "code": "DgPp0D8vN8e",
+     "views": 1000000,
+     "x_median": 849.6
+    }
+   ],
+   "de_examples": [
+    "Batch or streaming? One question decides it.",
+    "Junior vs senior data engineer: same bug, different first move."
+   ],
+   "used_in": [
+    "parquet-shrinks:A"
+   ],
+   "results": []
+  },
+  {
+   "id": "H15-listicle",
+   "template": "<N> <things> that save you from <pain>.",
+   "seen_in": [
+    {
+     "handle": "_devoops",
+     "code": "Deb_IzCMJXO",
+     "views": 840000
+    }
+   ],
+   "de_examples": [
+    "5 SQL habits that save you from 3 AM pipeline failures."
+   ],
+   "used_in": [],
+   "results": []
+  },
+  {
+   "id": "H16-comment-gate",
+   "template": "Comment “<WORD>” to get <thing> (stated in the first seconds, not only at the end).",
+   "seen_in": [
+    {
+     "handle": "visualhustles",
+     "code": "DfmFxd3JZTo",
+     "views": 14600000
+    },
+    {
+     "handle": "speedy_devv",
+     "code": "DfKFymuMwXM",
+     "views": 893000,
+     "note": "22.4k comments"
+    }
+   ],
+   "de_examples": [
+    "Comment SQL and I'll DM you my complete SQL interview pack — watch till the end to see why."
+   ],
+   "used_in": [],
+   "results": []
+  },
+  {
+   "id": "H17-fable-open",
+   "template": "<Characters> lived <situation>. <None of them felt safe / one of them noticed>.",
+   "seen_in": [
+    {
+     "handle": "unspoken.feels28",
+     "code": "DfYRSYODSwC",
+     "views": 5800000,
+     "x_median": 2208.7
+    }
+   ],
+   "de_examples": [
+    "Every night at 3 AM, one pipeline broke. Only the intern knew why."
+   ],
+   "used_in": [],
+   "results": []
+  },
+  {
+   "id": "H18-interview-question-result-first",
+   "template": "[INTERVIEW QUESTION tag] How does <familiar thing> <surprising result>? + frame 0 already shows the result happening (input → ? → output, with a number).",
+   "seen_in": [
+    {
+     "handle": "kodekloud",
+     "code": "DezCgDWFFCG",
+     "views": 7700000,
+     "x_median": 72.0
+    },
+    {
+     "handle": "_devoops",
+     "code": "DePIBZHsWId",
+     "views": 882000,
+     "x_median": 89.4,
+     "note": "topic title variant: 'OSI MODEL explained' before the story"
+    }
+   ],
+   "de_examples": [
+    "Interview question: how does a food app's dashboard see your order within seconds?",
+    "Interview question: why is the same query 300× cheaper on a partitioned table?"
+   ],
+   "used_in": [
+    "biryani-pipeline (v2)"
+   ],
+   "results": []
+  }
+ ]
+}

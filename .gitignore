@@ -1,0 +1,21 @@
+node_modules/
+.next/
+.vercel/
+.wrangler/
+.env
+.env*
+!.env.example
+__pycache__/
+*.pyc
+.DS_Store
+# rendered media stays out of git (lives on the Mac / Vercel Blob)
+*.mp4
+*.mov
+*.webm
+reels/**/out/
+reels/**/stills/
+reels/**/frames/
+reels/**/tmp*/
+reels/**/vo/*.wav
+reels/**/vo/*.mp3
+reels/inbox/

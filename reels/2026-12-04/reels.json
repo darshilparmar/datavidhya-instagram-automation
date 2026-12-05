@@ -1,0 +1,234 @@
+[
+ {
+  "slug": "partition-two-queries",
+  "title": "Two queries, same answer — one scans 300x more",
+  "source": {
+   "handle": "kendoo.co",
+   "code": "Dee9luQzFbj",
+   "views": 174000,
+   "x_median": 84.7,
+   "format": "Spot-the-difference: two near-identical things on screen, one is secretly far better (UUID v4 vs v7)"
+  },
+  "keyword": "SQL",
+  "fact_check": "Table is Hive-style partitioned by order_date. A filter on a different column (order_ts) cannot prune partitions, so every day folder is read. 1 TB per year ≈ 2.7 GB per day. Athena and BigQuery on-demand bill per byte scanned.",
+  "hooks": [
+   {
+    "id": "A",
+    "on_screen": "These two queries look the same.\nOne costs 300× more.",
+    "vo": "These two queries look the same. One of them costs 300 times more.",
+    "pattern": "H01-two-look-same"
+   },
+   {
+    "id": "B",
+    "on_screen": "One reads 1 TB.\nOne reads 3 GB.\nWhich is which?",
+    "vo": "One of these queries reads one terabyte. The other reads three gigabytes. Can you spot which?",
+    "pattern": "H08-quiz-which"
+   },
+   {
+    "id": "C",
+    "on_screen": "Same table. Same answer.\nOne just burned your cloud bill.",
+    "vo": "Same table. Same answer. But one of these queries just burned your cloud bill.",
+    "pattern": "H10-cost-shock"
+   },
+   {
+    "id": "D",
+    "on_screen": "Interview question:\nwhich query is cheaper?",
+    "vo": "Interview question. Which of these two queries is cheaper? Think before I tell you.",
+    "pattern": "H07-interview-question"
+   },
+   {
+    "id": "E",
+    "on_screen": "Most people pick the wrong one.",
+    "vo": "Look at these two queries. Most people pick the wrong one.",
+    "pattern": "H09-most-people-wrong"
+   }
+  ],
+  "body_vo": "Your orders table is partitioned by order_date. One folder per day. A year of orders — 1 TB. [short pause] Query two filters on order_date. So the engine opens just ONE folder… about 3 GB. Done. [short pause] Query one filters on order_ts. Same day, same answer… but order_ts is not the partition column. So the engine can't skip anything. It reads ALL 365 folders. The full terabyte. [short pause] On Athena or BigQuery, you pay per byte scanned. That's 300 times the bill. [short pause] So — always filter on the partition column. [short pause] Comment SQL, and I'll DM you my complete SQL interview pack.",
+  "beats": [
+   {
+    "t": "hook",
+    "visual": "Two SQL cards stacked. Q1: WHERE order_ts >= '2026-12-01' AND order_ts < '2026-12-02'. Q2: WHERE order_date = '2026-12-01'. Hook text on top."
+   },
+   {
+    "t": "body",
+    "visual": "Cards shrink to top. Below, a wall of 365 folder chips (order_date=…) fades in; size counter 1 TB."
+   },
+   {
+    "t": "body",
+    "visual": "Q2 highlights; a scanner beam sweeps and lights ONE folder green; counter rolls to 2.7 GB; badge 'scanned: 3 GB'."
+   },
+   {
+    "t": "body",
+    "visual": "Q1 highlights; beam sweeps ALL folders red one after another fast; counter rolls up to 1 TB; badge 'scanned: 1 TB'."
+   },
+   {
+    "t": "body",
+    "visual": "Cost chips: '$0.01' vs '$5' style ratio shown as 300×; Athena/BigQuery labels 'billed per byte scanned'."
+   },
+   {
+    "t": "body",
+    "visual": "Rule card: 'Filter on the partition column.' then CTA card: Comment SQL."
+   }
+  ],
+  "caption": "Same table. Same answer. 300× the bill.\n\nIf your table is partitioned by order_date, filter on order_date — not on another timestamp column. Otherwise the engine can't skip a single partition and scans everything.\n\nComment “SQL” and I’ll DM you my complete SQL interview pack 👇\n\n#dataengineering #sql #bigquery #athena #dataengineer",
+  "look": "L01-code-cards",
+  "format": "F01-spot-difference"
+ },
+ {
+  "slug": "parquet-shrinks",
+  "title": "How Parquet makes the same data tiny",
+  "source": {
+   "handle": "kodekloud",
+   "code": "DezCgDWFFCG",
+   "views": 7700000,
+   "x_median": 72.0,
+   "format": "Physical mechanism on a tiny example: how zip files shrink, Huffman coding on the word BANANA"
+  },
+  "keyword": "SPARK",
+  "fact_check": "Parquet is columnar; it uses dictionary encoding and run-length/bit-packing hybrid encoding per column chunk, and column pruning lets readers skip unneeded columns. No specific compression ratio is claimed.",
+  "hooks": [
+   {
+    "id": "A",
+    "on_screen": "Same data.\nCSV: huge. Parquet: tiny.\nHere’s why.",
+    "vo": "Same data. In CSV it's huge. In Parquet it's tiny. Here's exactly why.",
+    "pattern": "H14-versus"
+   },
+   {
+    "id": "B",
+    "on_screen": "Parquet stores your data sideways.",
+    "vo": "Parquet stores your data sideways. And that's the whole secret.",
+    "pattern": "H03-counterintuitive-why"
+   },
+   {
+    "id": "C",
+    "on_screen": "Why every data lake runs on Parquet —\nin 6 rows.",
+    "vo": "Why does every data lake run on Parquet? Let me show you with just six rows.",
+    "pattern": "H15-listicle"
+   },
+   {
+    "id": "D",
+    "on_screen": "Stop saving data as CSV.\nWatch this first.",
+    "vo": "Stop saving your data as CSV. Watch this first.",
+    "pattern": "H09-most-people-wrong"
+   },
+   {
+    "id": "E",
+    "on_screen": "Mumbai, Mumbai, Mumbai…\nParquet writes it once.",
+    "vo": "Mumbai, Mumbai, Mumbai. CSV writes it three times. Parquet writes it once.",
+    "pattern": "H06-result-first-trick",
+    "test_label": "C"
+   }
+  ],
+  "body_vo": "A CSV stores data row by row. Order ID, city, amount… again, and again. [short pause] Parquet flips it. It stores each COLUMN together. [short pause] Now look at the city column. Mumbai, Mumbai, Mumbai, Delhi, Delhi, Pune. [short pause] Step one — dictionary encoding. Mumbai becomes 0. Delhi, 1. Pune, 2. Tiny numbers instead of words. [short pause] Step two — run-length encoding. Three zeros? Just write: 0, three times. Two ones: 1, two times. [short pause] Six values just became three small pairs. [short pause] And when your query needs only city, Parquet reads only that column. The rest of the file is skipped. [short pause] Comment SPARK, and I'll send you my Spark interview pack.",
+  "beats": [
+   {
+    "t": "hook",
+    "visual": "A 6-row table (order_id, city, amount) as a CSV text strip vs a small Parquet block."
+   },
+   {
+    "t": "body",
+    "visual": "Rows stream left to right as text: 101,Mumbai,250\\n102,Mumbai,180…"
+   },
+   {
+    "t": "body",
+    "visual": "Table rotates 90°: columns become horizontal strips; city strip glows."
+   },
+   {
+    "t": "body",
+    "visual": "Dictionary card appears: Mumbai→0 Delhi→1 Pune→2; each city word morphs into its number."
+   },
+   {
+    "t": "body",
+    "visual": "Runs of equal numbers collapse into pairs (0×3)(1×2)(2×1); size bar shrinks."
+   },
+   {
+    "t": "body",
+    "visual": "Query 'SELECT city' — only city strip lights, other strips dim with 'skipped'. CTA card: Comment SPARK."
+   }
+  ],
+  "caption": "CSV writes “Mumbai” every time. Parquet writes it once.\n\n1. Store columns together\n2. Dictionary encoding: words → small numbers\n3. Run-length encoding: repeats → (value, count)\n4. Read only the columns your query needs\n\nComment “SPARK” and I’ll DM you my Spark interview pack 👇\n\n#dataengineering #parquet #spark #datalake #bigdata",
+  "look": "L02-chalkboard",
+  "format": "F02-mechanism-tiny",
+  "test": {
+   "hooks_used": {
+    "A": "A",
+    "B": "B",
+    "C": "E"
+   },
+   "note": "test hook C = original hook E (Mumbai x3 → once)"
+  }
+ },
+ {
+  "slug": "biryani-pipeline",
+  "title": "One biryani order through a real-time data pipeline",
+  "source": {
+   "handle": "_devoops",
+   "code": "DePIBZHsWId",
+   "views": 882000,
+   "x_median": 89.4,
+   "format": "A tiny human story walks through every layer of a system (Lena taps send → OSI 7 layers)"
+  },
+  "keyword": "PIPELINE",
+  "fact_check": "Generic event-streaming architecture: app event → Kafka topic → Spark Structured Streaming → lakehouse bronze/silver/gold → dashboard. Timings are illustrative ('within a minute'), no brand names.",
+  "hooks": [
+   {
+    "id": "A",
+    "on_screen": "Priya ordered biryani.\nA dashboard knew in seconds.",
+    "vo": "Priya ordered biryani. Within seconds, a dashboard already knew. Here's how.",
+    "pattern": "H04-named-person-moment"
+   },
+   {
+    "id": "B",
+    "on_screen": "What happens to your data\nafter you tap Pay?",
+    "vo": "What actually happens to your data after you tap Pay?",
+    "pattern": "H02-how-really"
+   },
+   {
+    "id": "C",
+    "on_screen": "The entire job of a data engineer —\nin one biryani order.",
+    "vo": "This is the entire job of a data engineer. In one biryani order.",
+    "pattern": "H05-real-world-stakes"
+   },
+   {
+    "id": "D",
+    "on_screen": "Kafka. Spark. Bronze. Silver. Gold.\nOne food order.",
+    "vo": "Kafka, Spark, bronze, silver, gold. Explained with one food order.",
+    "pattern": "H11-why-x-if-y"
+   },
+   {
+    "id": "E",
+    "on_screen": "Every DE interview asks you\nto explain this flow.",
+    "vo": "Almost every data engineering interview asks you to explain this flow.",
+    "pattern": "H07-interview-question"
+   }
+  ],
+  "body_vo": "Priya taps Pay. That tap becomes an event — order ID, restaurant, amount, time. [short pause] The app drops it into Kafka, on a topic called orders. Kafka holds every event, in order, for anyone who needs it. [short pause] A Spark streaming job picks it up. Cleans it. Adds the restaurant's city. [short pause] Then it lands in the lakehouse. Bronze — the raw event. Silver — cleaned and joined. Gold — biryani orders per city, per minute. [short pause] The dashboard reads gold. And the ops team sees the spike… before Priya's biryani is even cooked. [short pause] That's a data pipeline. Comment PIPELINE, and I'll send you my data engineering starter pack.",
+  "beats": [
+   {
+    "t": "hook",
+    "visual": "Phone mock with a 'Pay ₹349' button; tap ripple; event JSON pops out."
+   },
+   {
+    "t": "body",
+    "visual": "JSON card flies into a Kafka log (topic: orders) and slots in as offset 1042."
+   },
+   {
+    "t": "body",
+    "visual": "Spark gear pulls the event; a 'city: Mumbai' field snaps on."
+   },
+   {
+    "t": "body",
+    "visual": "Three stacked tables Bronze/Silver/Gold fill in sequence; gold shows 'Mumbai · biryani · 21:00 → 184'."
+   },
+   {
+    "t": "body",
+    "visual": "Dashboard bar for Mumbai jumps; small timer shows the food still 'Preparing'. CTA: Comment PIPELINE."
+   }
+  ],
+  "caption": "One tap on Pay → Kafka → Spark → bronze, silver, gold → dashboard.\n\nThat’s the whole job of a data engineer, in one order.\n\nComment “PIPELINE” and I’ll DM you my data engineering starter pack 👇\n\n#dataengineering #kafka #spark #lakehouse #dataengineer",
+  "look": "L03-ui-story",
+  "format": "F03-story-layers",
+  "status": "built + scheduled as voice test 2 (posts 5-7)",
+  "flow": "rGsTMo5fNNABqikGaNig"
+ }
+]

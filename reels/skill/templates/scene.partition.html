@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--bg:#0a0a0c;--p1:#151518;--p2:#1b1b1f;--line:#26262b;--text:#f4f4f5;--muted:#9a9aa3;--dim:#5d5d66;
+ --blue:#3b78ff;--brand:#0050ff;--green:#4ade80;--red:#f87171;--amber:#fbbf24;--purple:#a78bfa;--sky:#7dd3fc}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;font-family:Inter;color:var(--text)}
+#stage{position:absolute;inset:0}
+/* soft vignette + grid */
+#bgfx{position:absolute;inset:0;background:
+  radial-gradient(900px 700px at 50% 38%, rgba(0,80,255,.10), transparent 70%),
+  linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px) 0 0/54px 54px,
+  linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0/54px 54px}
+.abs{position:absolute}
+/* caption zone */
+#cap{left:60px;right:60px;top:170px;height:300px;display:flex;align-items:center;justify-content:center}
+.capline{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:62px;line-height:1.18;letter-spacing:-1px}
+.hook{font-size:66px;font-weight:800;letter-spacing:-1.4px;line-height:1.14}
+b.g{color:var(--green)} b.r{color:var(--red)} b.a{color:var(--amber)} b.b{color:#8fb0ff} b.w{color:#fff}
+.capline b{font-weight:800}
+/* query cards */
+.card{left:70px;width:940px;height:186px;border-radius:26px;background:var(--p1);border:2px solid var(--line);padding:26px 30px;overflow:hidden}
+.qlabel{font:700 20px Inter;letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:12px}
+.qmark{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.code{font:400 33px JB;margin-top:16px;line-height:1.45;white-space:pre;color:#d4d4d8}
+.kw{color:var(--purple)} .str{color:#fcd34d} .fn{color:var(--sky)}
+.tok{position:relative;display:inline-block}
+.tok i{position:absolute;left:0;right:0;bottom:-9px;height:4px;border-radius:3px;transform-origin:left}
+.badge{position:absolute;right:26px;top:22px;padding:10px 18px;border-radius:14px;font:700 26px JB;border:2px solid var(--line);background:var(--p2);color:var(--muted)}
+/* wall */
+#wall{left:60px;top:1000px;width:960px;height:700px}
+#wallhead{display:flex;justify-content:space-between;align-items:baseline;font:600 26px Inter;color:var(--muted);margin-bottom:18px}
+#wallhead span b{color:var(--text);font-family:JB;font-weight:700}
+#grid{position:relative;width:960px;height:640px}
+.chip{position:absolute;width:44px;height:28px;border-radius:6px;background:#22222a;border:1.5px solid #3a3a44}
+#tag{padding:10px 16px;border-radius:12px;background:#0d2a17;border:2px solid var(--green);font:700 24px JB;color:var(--green);white-space:nowrap}
+/* billing */
+#bill{left:60px;top:1000px;width:960px;height:640px;border-radius:28px;background:var(--p1);border:2px solid var(--line);padding:40px}
+.bt{font:700 34px Inter} .pills{display:flex;gap:12px;margin:18px 0 44px}
+.pill{padding:8px 16px;border-radius:999px;border:2px solid var(--line);font:600 24px Inter;color:var(--muted);background:var(--p2)}
+.brow{margin-bottom:34px}.brow .lab{display:flex;justify-content:space-between;font:600 26px Inter;color:var(--muted);margin-bottom:12px}
+.brow .lab b{font:700 28px JB;color:var(--text)}
+.track{height:46px;border-radius:12px;background:var(--p2);overflow:hidden}
+.bar{height:100%;border-radius:12px}
+#x300{left:0;right:0;top:1420px;text-align:center;font:800 210px Inter;letter-spacing:-6px;color:var(--amber);text-shadow:0 0 60px rgba(251,191,36,.35)}
+/* rule */
+#rule{left:60px;top:1000px;width:960px;border-radius:28px;background:#0c1f14;border:2px solid #1f6b3c;padding:44px}
+#rule .t{font:800 50px Inter;line-height:1.15;letter-spacing:-1px}
+#rule .ex{margin-top:34px;font:400 30px JB;line-height:2}
+/* cta */
+#cta{left:60px;top:960px;width:960px;text-align:center}
+#bubble{display:inline-block;padding:34px 70px;border-radius:44px;background:var(--brand);font:800 120px Inter;letter-spacing:-3px;box-shadow:0 30px 80px rgba(0,80,255,.35)}
+#ctasub{margin-top:30px;font:600 34px Inter;color:var(--muted)}
+#dm{left:120px;width:840px;top:1360px;border-radius:28px;background:var(--p1);border:2px solid var(--line);padding:30px 34px}
+#dm .h{display:flex;gap:14px;align-items:center;font:700 28px Inter}
+#dm .av{width:52px;height:52px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;font:800 26px Inter}
+#dm .msg{margin-top:20px;font:500 28px Inter;color:#d4d4d8;line-height:1.5}
+#dm .ln{margin-top:12px;font:500 26px Inter;color:#8fb0ff}
+/* brand */
+#brand{left:0;right:0;bottom:70px;display:flex;justify-content:center;align-items:center;gap:12px;font:700 30px Inter;color:#cfcfd4}
+#brand i{width:30px;height:30px;border-radius:8px;background:var(--brand);display:inline-block;transform:rotate(45deg)}
+</style></head>
+<body><div id="stage">
+<div id="bgfx" class="abs"></div>
+<div id="cap" class="abs"><div id="c0" class="capline"></div><div id="c1" class="capline"></div></div>
+
+<div id="q1" class="abs card" style="top:540px">
+  <div class="qlabel"><span id="m1" class="qmark"></span>QUERY 1</div>
+  <div class="code"><span class="kw">SELECT</span> <span class="fn">SUM</span>(amount) <span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> <span class="fn">DATE</span>(<span class="tok" id="t1">order_ts<i></i></span>) = <span class="str">'2026-12-01'</span></div>
+  <div id="b1" class="badge">scanned ?</div>
+</div>
+<div id="q2" class="abs card" style="top:748px">
+  <div class="qlabel"><span id="m2" class="qmark"></span>QUERY 2</div>
+  <div class="code"><span class="kw">SELECT</span> <span class="fn">SUM</span>(amount) <span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> <span class="tok" id="t2">order_date<i></i></span> = <span class="str">'2026-12-01'</span></div>
+  <div id="b2" class="badge">scanned ?</div>
+</div>
+
+<div id="wall" class="abs">
+  <div id="wallhead"><span>orders/ &nbsp;·&nbsp; partitioned by <b>order_date</b></span><span id="wallcount"></span></div>
+  <div id="grid"></div>
+  <div id="tag" class="abs">order_date=2026-12-01</div>
+</div>
+
+<div id="bill" class="abs">
+  <div class="bt">Billed per byte scanned</div>
+  <div class="pills"><span class="pill">Athena</span><span class="pill">BigQuery</span></div>
+  <div class="brow"><div class="lab"><span>Query 2 · order_date</span><b id="v2">3 GB</b></div><div class="track"><div id="bar2" class="bar" style="background:var(--green)"></div></div></div>
+  <div class="brow"><div class="lab"><span>Query 1 · DATE(order_ts)</span><b id="v1">1 TB</b></div><div class="track"><div id="bar1" class="bar" style="background:var(--red)"></div></div></div>
+</div>
+<div id="x300" class="abs">300×</div>
+
+<div id="rule" class="abs">
+  <div class="t">Always filter on the<br><span style="color:var(--green)">partition column.</span></div>
+  <div class="ex"><span style="color:var(--green)">✓</span> WHERE order_date = '2026-12-01'<br><span style="color:var(--red)">✗</span> WHERE DATE(order_ts) = '2026-12-01'</div>
+</div>
+
+<div id="cta" class="abs"><div style="font:600 40px Inter;color:var(--muted);margin-bottom:26px">Comment</div><div id="bubble">SQL</div><div id="ctasub">and I’ll DM you the complete SQL interview pack</div></div>
+<div id="dm" class="abs">
+  <div class="h"><div class="av">D</div>datavidhya</div>
+  <div class="msg">Here’s your SQL interview pack 👇</div>
+  <div class="ln">📘 Interview questions guide</div><div class="ln">▶️ SQL video</div><div class="ln">🎓 SQL Mastery track</div><div class="ln">💻 Practice problems</div>
+</div>
+<div id="brand" class="abs"><i></i>Datavidhya</div>
+</div>
+<script>
+// ---------- helpers
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};            // ease out
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,d=.35)=>eo((t-a)/d);
+const lerp=(a,b,x)=>a+(b-a)*x;
+const mix=(c1,c2,x)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=h(c1),B=h(c2);return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],clamp(x)))).join(',')})`};
+
+// ---------- grid of 365 day folders
+const COLS=20, CW=48, RH=32, N=365, TARGET=364;
+const chips=[];
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='chip';d.style.left=(i%COLS)*CW+'px';d.style.top=Math.floor(i/COLS)*RH+'px';$('grid').appendChild(d);chips.push(d)}
+const tag=$('tag'); const tc=chips[TARGET];
+tag.style.left=(parseInt(tc.style.left)+62)+'px'; tag.style.top=(parseInt(tc.style.top)-10)+'px';
+
+let CFG={mode:'body',cues:{},hook:null};
+window.setup=cfg=>{CFG=cfg};
+
+function caption(t,list){
+  // list: [[time, html], ...] sorted; crossfade between last two
+  let cur=-1; for(let i=0;i<list.length;i++) if(t>=list[i][0]) cur=i;
+  const a=$('c0'),b=$('c1');
+  if(cur<0){a.style.opacity=0;b.style.opacity=0;return}
+  const [ts,html]=list[cur]; const x=eo((t-ts)/.22);
+  if(b.dataset.h!==html){b.innerHTML=html;b.dataset.h=html}
+  b.style.opacity=x; b.style.transform=`translateY(${(1-x)*26}px)`;
+  if(cur>0){const ph=list[cur-1][1]; if(a.dataset.h!==ph){a.innerHTML=ph;a.dataset.h=ph}
+    a.style.opacity=1-x; a.style.transform=`translateY(${-x*26}px)`} else a.style.opacity=0;
+}
+
+function cards(t,show){ // show 0..1
+  [['q1',0],['q2',.08]].forEach(([id,dl])=>{const x=eo((show-dl)/(1-dl));const e=$(id);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*40}px)`});
+}
+
+window.render=function(T){
+  const c=CFG.cues;
+  // defaults
+  ['wall','bill','x300','rule','cta','dm'].forEach(id=>{$(id).style.opacity=0});
+  $('t1').querySelector('i').style.transform='scaleX(0)'; $('t2').querySelector('i').style.transform='scaleX(0)';
+  $('m1').textContent='';$('m2').textContent='';$('m1').style.background='none';$('m2').style.background='none';
+
+  if(CFG.mode==='hook'){
+    const h=CFG.hook, t=T, end=h.cues._duration+.12;
+    cards(t,clamp(t/.45));
+    // hook text: in fast, punch on "hit", out in last .22s
+    const inX=eo(t/.2), outX=eo((t-(end-.22))/.22);
+    const a=$('c1'); if(a.dataset.h!==h.html){a.innerHTML=h.html;a.dataset.h=h.html;a.className='capline hook'}
+    const punch=1+.06*Math.max(0,1-Math.abs(t-h.cues.hit)/.18);
+    a.style.opacity=inX*(1-outX); a.style.transform=`translateY(${(1-inX)*30 - outX*30}px) scale(${punch})`;
+    $('c0').style.opacity=0;
+    // both badges pulse "?" on hit
+    const q=Math.max(0,1-Math.abs(t-h.cues.hit)/.35);
+    ['b1','b2'].forEach(id=>{const b=$(id);b.textContent='scanned ?';b.style.borderColor=mix('#26262b','#fbbf24',q);b.style.color=mix('#9a9aa3','#fbbf24',q);b.style.transform=`scale(${1+.08*q})`});
+    $('q1').style.borderColor='#26262b';$('q2').style.borderColor='#26262b';$('q1').style.boxShadow=$('q2').style.boxShadow='none';
+    const w=eo((t-.1)/.5); $('wall').style.opacity=w; $('wall').style.transform=`translateY(${(1-w)*40}px)`; $('wallcount').innerHTML='';
+    chips.forEach(ch=>{ch.style.opacity=1;ch.style.background='#22222a';ch.style.borderColor='#3a3a44';ch.style.boxShadow='none';ch.style.transform='none'});
+    tag.style.opacity=0;
+    return;
+  }
+
+  const t=T;
+  $('c1').className='capline'; $('c0').className='capline';
+  cards(t,1);
+  caption(t,[
+    [c.table,'Table <b class=w>orders</b> · partitioned by <b class=g>order_date</b>'],
+    [c.perday,'One folder <b class=w>per day</b>'],
+    [c.tb,'A year of orders = <b class=a>1 TB</b>'],
+    [c.q2,'Query 2 filters on <b class=g>order_date</b>'],
+    [c.engine,'The engine opens just <b class=g>ONE folder</b>'],
+    [c.gb3,'≈ <b class=g>3 GB</b> scanned. Done.'],
+    [c.q1,'Query 1 filters on <b class=r>order_ts</b>'],
+    [c.sameans,'Same day. Same answer…'],
+    [c.notpart,'…but <b class=r>order_ts</b> is NOT the partition column'],
+    [c.skip,'So the engine can’t skip <b class=r>anything</b>'],
+    [c.all,'It reads <b class=r>all 365 folders</b>'],
+    [c.full,'The full <b class=r>1 TB</b>'],
+    [c.athena,'On Athena or BigQuery…'],
+    [c.pay,'…you pay <b class=a>per byte scanned</b>'],
+    [c.x300,'That’s <b class=a>300×</b> the bill'],
+    [c.rule,'The rule'],
+    [c.cta,'Want more like this?'],
+  ]);
+
+  // ---- wall in (until billing)
+  const wallOut=p(t,c.athena,.35);
+  const wallIn=1;
+  $('wall').style.opacity=wallIn*(1-wallOut);
+  $('wall').style.transform=`scale(${1-.04*wallOut})`;
+  $('wallcount').innerHTML= t>=c.tb ? '<b>365</b> folders · <b style="color:var(--amber)">1 TB</b>' : (t>=c.perday?'<b>365</b> folders':'');
+  const lit2=p(t,c.one,.3), unlit2=p(t,c.q1,.3);
+  const sweepA=c.all, sweepD=1.7;
+  chips.forEach((ch,i)=>{
+    const row=Math.floor(i/COLS), col=i%COLS;
+    const a=c.table+.25+(row*.035+col*.012);
+    const x=1;
+    let op=x, bg='#22222a', bd='#3a3a44', sc=1, sh='none';
+    // query 2: everything dims except the target
+    const focus2=lit2*(1-unlit2);
+    if(i===TARGET){ bg=mix('#22222a','#166534',focus2); bd=mix('#3a3a44','#4ade80',focus2); sc=1+.5*focus2*Math.max(0,1-(t-c.one)/.6)+.2*focus2; sh=`0 0 ${30*focus2}px rgba(74,222,128,${.8*focus2})`; }
+    else op*= 1-.75*focus2;
+    // query 1: red sweep over every folder
+    const li=eo((t-(sweepA+i/N*sweepD))/.12);
+    if(li>0){ bg=mix('#22222a','#991b1b',li); bd=mix('#3a3a44','#f87171',li); }
+    ch.style.opacity=op; ch.style.boxShadow=sh; ch.style.zIndex=i===TARGET?2:0; ch.style.background=bg; ch.style.borderColor=bd;
+    ch.style.transform=`translateY(${(1-x)*40}px) scale(${sc})`;
+  });
+  tag.style.opacity=lit2*(1-unlit2); tag.style.transform=`translateY(${(1-lit2)*10}px)`;
+
+  // ---- query focus
+  const f2=p(t,c.q2,.3)*(1-p(t,c.q1,.3)), f1=p(t,c.q1,.3)*(1-p(t,c.rule,.3));
+  $('q2').style.borderColor=mix('#26262b','#4ade80',f2); $('q2').style.boxShadow=`0 0 ${60*f2}px rgba(74,222,128,${.25*f2})`;
+  $('q1').style.borderColor=mix('#26262b','#f87171',f1); $('q1').style.boxShadow=`0 0 ${60*f1}px rgba(248,113,113,${.25*f1})`;
+  $('q1').style.opacity=1-.55*f2; $('q2').style.opacity=1-.55*f1;
+  $('t2').querySelector('i').style.cssText=`background:var(--green);transform:scaleX(${p(t,c.q2+.25,.35)})`;
+  $('t1').querySelector('i').style.cssText=`background:var(--red);transform:scaleX(${p(t,c.q1+.25,.35)})`;
+  // badges
+  const b2=$('b2'), b1=$('b1');
+  const g=p(t,c.gb3,.3);
+  b2.textContent= t>=c.gb3?'scanned 3 GB':'scanned ?';
+  b2.style.color=mix('#9a9aa3','#4ade80',g); b2.style.borderColor=mix('#26262b','#4ade80',g); b2.style.transform=`scale(${1+.12*Math.max(0,1-(t-c.gb3)/.4)*(t>=c.gb3)})`;
+  // query 1 counter rolls with the sweep
+  const frac=clamp((t-sweepA)/sweepD);
+  let txt='scanned ?';
+  if(t>=sweepA){ const gb=Math.round(frac*1000); txt= frac>=1?'scanned 1 TB':`scanned ${gb} GB`; }
+  b1.textContent=txt; const r=t>=sweepA?1:0;
+  b1.style.color=mix('#9a9aa3','#f87171',r); b1.style.borderColor=mix('#26262b','#f87171',r);
+  b1.style.transform=`scale(${1+.12*Math.max(0,1-(t-c.full)/.4)*(t>=c.full)})`;
+
+  // ---- billing
+  const bIn=p(t,c.athena+.1,.35), bOut=p(t,c.rule,.3);
+  $('bill').style.opacity=bIn*(1-bOut); $('bill').style.transform=`translateY(${(1-bIn)*30}px)`;
+  $('bar2').style.width=(p(t,c.pay,.5)>0?`max(${0.3*p(t,c.pay,.5)}%, ${10*p(t,c.pay,.5)}px)`:'0');
+  $('bar1').style.width=(100*eio((t-c.pay-.2)/1.1))+'%';
+  const xs=p(t,c.x300,.28); $('x300').style.opacity=xs*(1-bOut);
+  $('x300').style.transform=`scale(${lerp(.6,1,back((t-c.x300)/.45))})`;
+
+  // ---- rule + verdict marks
+  const ru=p(t,c.rule,.35), ruOut=p(t,c.cta,.3);
+  $('rule').style.opacity=ru*(1-ruOut); $('rule').style.transform=`translateY(${(1-ru)*30-ruOut*40}px)`;
+  if(t>=c.rule){ const m=back((t-c.rule)/.4);
+    $('m1').textContent='✗';$('m1').style.background='#7f1d1d';$('m1').style.color='#fca5a5';$('m1').style.transform=`scale(${m})`;
+    $('m2').textContent='✓';$('m2').style.background='#14532d';$('m2').style.color='#86efac';$('m2').style.transform=`scale(${m})`; }
+
+  // ---- CTA
+  const ct=p(t,c.cta,.35); $('cta').style.opacity=ct; $('cta').style.transform=`translateY(${(1-ct)*40}px)`;
+  $('bubble').style.transform=`scale(${lerp(.7,1,back((t-c.cta)/.5))})`;
+  const dm=p(t,c.pack,.4); $('dm').style.opacity=dm; $('dm').style.transform=`translateY(${(1-dm)*60}px)`;
+};
+
+</script></body></html>

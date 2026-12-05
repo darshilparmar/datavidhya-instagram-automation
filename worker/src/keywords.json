@@ -1,0 +1,202 @@
+{
+ "SQL": {
+  "title": "SQL interview pack",
+  "guide": "https://datavidhya.com/blog/sql-data-engineering-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=cGtPup-EwrM",
+  "course": "https://datavidhya.com/learn/tracks/sql-mastery/",
+  "practice": "https://datavidhya.com/coding-problems/",
+  "strict": false
+ },
+ "PYTHON": {
+  "title": "Python for DE pack",
+  "guide": "https://datavidhya.com/blog/python-data-engineering-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=saM0zSdd158",
+  "course": "https://datavidhya.com/learn/tracks/python-for-data-engineering/",
+  "practice": "https://datavidhya.com/coding-problems/",
+  "strict": false
+ },
+ "SPARK": {
+  "title": "Spark pack",
+  "guide": "https://datavidhya.com/blog/apache-spark-data-engineering-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=v_uodKAywXA",
+  "course": "https://datavidhya.com/learn/tracks/spark-on-databricks/",
+  "practice": "https://datavidhya.com/coding-problems/",
+  "strict": false
+ },
+ "AIRFLOW": {
+  "title": "Airflow pack",
+  "guide": "https://datavidhya.com/blog/apache-airflow-data-engineering-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=5peQThvQmQk",
+  "course": "https://datavidhya.com/learn/tracks/airflow-mastery/",
+  "practice": "https://datavidhya.com/projects/",
+  "strict": false
+ },
+ "KAFKA": {
+  "title": "Kafka pack",
+  "guide": "https://datavidhya.com/blog/kafka-data-engineering-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=Ydts27Qa8H0",
+  "course": "https://datavidhya.com/learn/tracks/kafka-mastery/",
+  "practice": "https://datavidhya.com/projects/",
+  "strict": false
+ },
+ "DBT": {
+  "title": "dbt pack",
+  "guide": "https://datavidhya.com/blog/dbt-data-engineering-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=7DtBChRqKbc",
+  "course": "https://datavidhya.com/learn/tracks/dbt-on-snowflake/",
+  "practice": "https://datavidhya.com/projects/",
+  "strict": false
+ },
+ "SNOWFLAKE": {
+  "title": "Snowflake pack",
+  "guide": "https://datavidhya.com/blog/snowflake-data-engineering-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=VIJH7TZXkaA",
+  "course": "https://datavidhya.com/learn/tracks/dbt-on-snowflake/",
+  "practice": "https://datavidhya.com/projects/",
+  "strict": false
+ },
+ "DATABRICKS": {
+  "title": "Databricks pack",
+  "guide": "https://datavidhya.com/blog/databricks-data-engineering-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=76nW5QeXFeU",
+  "course": "https://datavidhya.com/learn/databricks/",
+  "practice": "https://datavidhya.com/projects/",
+  "strict": false
+ },
+ "DE": {
+  "title": "data engineering interview pack",
+  "guide": "https://datavidhya.com/blog/data-engineering-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=hf2go3E2m8g",
+  "course": "https://datavidhya.com/learn/tracks/data-engineer/",
+  "practice": "https://datavidhya.com/skill-assessment/",
+  "strict": true
+ },
+ "PIPELINE": {
+  "title": "data engineering starter pack",
+  "guide": "https://datavidhya.com/blog/what-is-data-engineering/",
+  "video": "https://www.youtube.com/watch?v=JUws0cMnL78",
+  "course": "https://datavidhya.com/learn/tracks/associate-data-engineer/",
+  "practice": "https://datavidhya.com/onboarding/?next=/your-plan",
+  "strict": false
+ },
+ "MEDALLION": {
+  "title": "medallion architecture pack",
+  "guide": "https://datavidhya.com/blog/medallion-architecture/",
+  "video": "https://www.youtube.com/watch?v=76nW5QeXFeU",
+  "course": "https://datavidhya.com/learn/databricks/",
+  "practice": "https://datavidhya.com/projects/",
+  "strict": false
+ },
+ "SCD": {
+  "title": "SCD guide",
+  "guide": "https://datavidhya.com/blog/what-is-a-slowly-changing-dimension/",
+  "video": "https://www.youtube.com/watch?v=RmugzY84iL4",
+  "course": "https://datavidhya.com/learn/tracks/analytics-engineer/",
+  "practice": "https://datavidhya.com/data-modeling/",
+  "strict": false
+ },
+ "QUALITY": {
+  "title": "data quality pack",
+  "guide": "https://datavidhya.com/blog/data-quality-checks/",
+  "video": "https://www.youtube.com/watch?v=7DtBChRqKbc",
+  "course": "https://datavidhya.com/learn/tracks/dbt-on-snowflake/",
+  "practice": "https://datavidhya.com/projects/",
+  "strict": true
+ },
+ "MODEL": {
+  "title": "data modelling pack",
+  "guide": "https://datavidhya.com/blog/data-modeling-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=RmugzY84iL4",
+  "course": "https://datavidhya.com/learn/tracks/analytics-engineer/",
+  "practice": "https://datavidhya.com/data-modeling/",
+  "strict": true
+ },
+ "DESIGN": {
+  "title": "system design pack",
+  "guide": "https://datavidhya.com/blog/data-engineering-system-design-interview-questions/",
+  "video": "https://www.youtube.com/watch?v=MN9ldvzTysM",
+  "course": "https://datavidhya.com/learn/tracks/data-engineer/",
+  "practice": "https://datavidhya.com/architecture-design/",
+  "strict": true
+ },
+ "ROADMAP": {
+  "title": "data engineering roadmap",
+  "guide": "https://datavidhya.com/onboarding/?next=/your-plan",
+  "video": "https://www.youtube.com/watch?v=4ifxQ_th07U",
+  "course": "https://datavidhya.com/learn/tracks/",
+  "practice": "https://datavidhya.com/skill-assessment/",
+  "strict": false
+ },
+ "PRACTICE": {
+  "title": "practice problems",
+  "guide": "https://datavidhya.com/coding-problems/",
+  "video": "https://www.youtube.com/watch?v=g8Eejnqm4Tg",
+  "course": "https://datavidhya.com/learn/tracks/sql-mastery/",
+  "practice": "https://datavidhya.com/interview-questions/",
+  "strict": true
+ },
+ "PROJECT": {
+  "title": "project pack",
+  "guide": "https://datavidhya.com/projects/",
+  "video": "https://www.youtube.com/watch?v=kYwaNMQ3XT8",
+  "course": "https://datavidhya.com/learn/tracks/data-engineer/",
+  "practice": null,
+  "strict": true
+ },
+ "RESUME": {
+  "title": "resume review",
+  "guide": "https://datavidhya.com/resume/",
+  "video": "https://www.youtube.com/watch?v=fc-kbzm3kzA",
+  "course": null,
+  "practice": null,
+  "strict": true
+ },
+ "MOCK": {
+  "title": "mock interview",
+  "guide": "https://datavidhya.com/mock-interview/",
+  "video": "https://www.youtube.com/watch?v=4aXp4TNzxC8",
+  "course": null,
+  "practice": "https://datavidhya.com/interview-questions/",
+  "strict": true
+ },
+ "LABS": {
+  "title": "cloud labs",
+  "guide": "https://datavidhya.com/labs/",
+  "video": "https://www.youtube.com/watch?v=yvAWbbQa8eE",
+  "course": "https://datavidhya.com/learn/tracks/cloud-data-engineering/",
+  "practice": null,
+  "strict": true
+ },
+ "AWS": {
+  "title": "AWS pack",
+  "guide": "https://datavidhya.com/learn/tracks/aws-data-engineer/",
+  "video": "https://www.youtube.com/watch?v=yvAWbbQa8eE",
+  "course": "https://datavidhya.com/learn/tracks/aws-data-engineer/",
+  "practice": "https://datavidhya.com/labs/",
+  "strict": false
+ },
+ "GCP": {
+  "title": "GCP pack",
+  "guide": "https://datavidhya.com/learn/tracks/cloud-data-engineering/",
+  "video": "https://www.youtube.com/watch?v=o3OZIQxGvyI",
+  "course": "https://datavidhya.com/learn/tracks/cloud-data-engineering/",
+  "practice": "https://datavidhya.com/projects/",
+  "strict": false
+ },
+ "AI": {
+  "title": "AI data engineering pack",
+  "guide": null,
+  "video": "https://www.youtube.com/watch?v=vfdzZPlHH7k",
+  "course": null,
+  "practice": "https://datavidhya.com/architecture-design/",
+  "strict": true
+ },
+ "ICEBERG": {
+  "title": "Iceberg pack",
+  "guide": "https://datavidhya.com/blog/delta-lake-explained/",
+  "video": "https://www.youtube.com/watch?v=jwpnkbx30iY",
+  "course": "https://datavidhya.com/learn/databricks/",
+  "practice": "https://datavidhya.com/projects/",
+  "strict": false
+ }
+}

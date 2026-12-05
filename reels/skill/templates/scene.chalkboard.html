@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/* Look L02 chalkboard. Fonts (Hand = Caveat, Marker = Patrick Hand, Inter, JB) are injected by engine/render.py */
+:root{--bg:#070707;--chalk:#f3f0e7;--dim:#6f6c66;--orange:#f59e0b;--green:#6ee7a0;--red:#f87171;--brand:#0050ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;color:var(--chalk);font-family:Inter}
+#board{position:absolute;inset:0;background:
+  radial-gradient(1100px 900px at 50% 45%, rgba(255,255,255,.035), transparent 70%),
+  radial-gradient(600px 400px at 20% 85%, rgba(255,255,255,.02), transparent 70%)}
+.abs{position:absolute}
+.chalk{filter:url(#rough)}
+#label{left:0;right:0;top:140px;text-align:center;font:600 24px Inter;letter-spacing:.24em;color:var(--orange)}
+#cap{left:50px;right:50px;top:190px;height:300px}
+.capline{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;font:700 80px Hand;line-height:1.05}
+.capline>span{display:block}
+.capline.hook{font-size:92px}
+.capline b{font-weight:700}
+b.o{color:var(--orange)} b.g{color:var(--green)} b.r{color:var(--red)}
+svg.draw{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;pointer-events:none}
+.cell{position:absolute;font:400 58px Marker;white-space:nowrap;line-height:1}
+.comma{color:var(--dim)}
+.colname{position:absolute;font:700 50px Hand;color:var(--orange);text-align:center}
+#dict{left:720px;top:770px;width:340px}
+#dict .t{font:700 54px Hand;color:var(--orange);margin-bottom:14px}
+#dict .e{font:400 52px Marker;line-height:1.75;white-space:nowrap}
+.chip{position:absolute;font:400 64px Marker;text-align:center;line-height:1}
+#query{left:60px;top:1500px;width:960px;text-align:center;font:400 52px JB;color:var(--chalk)}
+#query span{color:var(--orange)}
+#skip1,#skip2{font:700 64px Hand;color:var(--red);transform:rotate(-12deg)}
+#cta{left:0;right:0;top:880px;text-align:center}
+#cta .c{font:700 70px Hand;color:var(--chalk)}
+#cta .k{display:inline-block;margin-top:18px;padding:22px 64px;border-radius:30px;background:var(--brand);font:800 116px Inter;letter-spacing:-3px;color:#fff}
+#cta .s{margin-top:26px;font:700 52px Hand;color:#cfcac0}
+#lines,#cells,#dict,#chips,#query,#skip1,#skip2{margin-top:110px}
+#brand{left:0;right:0;bottom:70px;display:flex;justify-content:center;align-items:center;gap:12px;font:700 30px Inter;color:#cfcfd4}
+#brand i{width:30px;height:30px;border-radius:8px;background:var(--brand);display:inline-block;transform:rotate(45deg)}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+  </filter>
+</defs></svg>
+<div id="board" class="abs"></div>
+<div id="label" class="abs">DATA ENGINEERING · EXPLAINED</div>
+<div id="cap" class="abs chalk"><div id="c0" class="capline"></div><div id="c1" class="capline"></div></div>
+<svg class="draw chalk" id="lines" viewBox="0 0 1080 1920"></svg>
+<div id="cells" class="abs chalk" style="inset:0"></div>
+<div id="dict" class="abs chalk"><div class="t">dictionary</div><div class="e" id="e0">Mumbai → <span style="color:var(--green)">0</span></div><div class="e" id="e1">Delhi → <span style="color:var(--green)">1</span></div><div class="e" id="e2">Pune → <span style="color:var(--green)">2</span></div></div>
+<div id="chips" class="abs chalk" style="inset:0"></div>
+<div id="query" class="abs chalk"><span>SELECT</span> city <span>FROM</span> orders</div>
+<div id="skip1" class="abs chalk">skipped</div><div id="skip2" class="abs chalk">skipped</div>
+<div id="cta" class="abs chalk"><div class="c">Comment</div><div class="k">SPARK</div><div class="s">and I’ll DM you my Spark interview pack</div></div>
+<div id="brand" class="abs"><i></i>Datavidhya</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,d=.35)=>eo((t-a)/d);
+const lerp=(a,b,x)=>a+(b-a)*x;
+const NS='http://www.w3.org/2000/svg';
+
+// ---------- data
+const ROWS=[["101","Mumbai","250"],["102","Mumbai","180"],["103","Mumbai","320"],["104","Delhi","210"],["105","Delhi","150"],["106","Pune","400"]];
+const CODE={Mumbai:"0",Delhi:"1",Pune:"2"};
+// row layout (CSV) and column layout (Parquet)
+const RX=[120,330,700], RY0=760, RH=104;                 // CSV: x per field, y per row
+const CX=[90,345,750], CW=[230,330,240], CY0=800, CH=100; // Parquet: column boxes
+const cells=[];
+ROWS.forEach((r,i)=>r.forEach((v,j)=>{
+  const d=document.createElement('div');d.className='cell';
+  d.innerHTML=`<span class="v">${v}</span><span class="comma">${j<2?',':''}</span>`;
+  $('cells').appendChild(d);cells.push({d,i,j,v});
+}));
+// header line in CSV view
+const head=document.createElement('div');head.className='cell';head.style.cssText='font-size:42px;color:var(--orange)';
+head.innerHTML='order_id, city, amount';$('cells').appendChild(head);
+// column names in Parquet view
+const cnames=['order_id','city','amount'].map((n,j)=>{const d=document.createElement('div');d.className='colname';d.textContent=n;d.style.left=CX[j]+'px';d.style.width=CW[j]+'px';d.style.top=(CY0-70)+'px';$('cells').appendChild(d);return d});
+
+// ---------- chalk lines (paths with pathLength=1 so dashoffset = 1-progress)
+function path(id,d,w=4,color='var(--chalk)'){const e=document.createElementNS(NS,'path');e.setAttribute('d',d);e.setAttribute('pathLength','1');e.setAttribute('fill','none');e.setAttribute('stroke',color);e.setAttribute('stroke-width',w);e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-linejoin','round');e.style.strokeDasharray='1';e.id=id;$('lines').appendChild(e);return e}
+const rr=(x,y,w,h,r=18)=>`M${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} H${x+r} Q${x},${y+h} ${x},${y+h-r} V${y+r} Q${x},${y} ${x+r},${y} Z`;
+// hook icons: tall CSV page, arrow, small Parquet block
+path('csvpage','M130,760 H420 L500,840 V1330 H130 Z M420,760 V840 H500',6);
+[0,1,2,3,4,5,6].forEach(k=>path('csvl'+k,`M180,${900+k*56} H${450-((k*37)%70)}`,5,'var(--dim)'));
+path('harrow','M545,1060 C610,1035 640,1035 700,1060 M675,1036 L705,1062 L672,1084',6,'var(--orange)');
+path('pqbox',rr(740,975,230,170,18),6,'var(--green)');
+[0,1,2].forEach(k=>path('pqc'+k,`M${790+k*65},1005 V1115`,5,'var(--green)'));
+path('ulabel','M330,250 Q540,262 750,248',4,'var(--orange)'); // under caption (kept subtle)
+// CSV panel + parquet column boxes
+path('panel',rr(70,650,940,760,24),4,'var(--dim)');
+CX.forEach((x,j)=>path('col'+j,rr(x,CY0-24,CW[j],6*CH+28,20),5,j===1?'var(--chalk)':'var(--chalk)'));
+// run brackets + strike lines for skipped columns
+path('br0',`M${CX[1]+CW[1]+14},${CY0} q24,0 24,24 V${CY0+3*CH-34} q0,24 -24,24`,5,'var(--orange)');
+path('br1',`M${CX[1]+CW[1]+14},${CY0+3*CH} q24,0 24,24 V${CY0+5*CH-34} q0,24 -24,24`,5,'var(--orange)');
+path('x0',`M${CX[0]-6},${CY0-10} L${CX[0]+CW[0]+6},${CY0+6*CH}`,6,'var(--red)');
+path('x2',`M${CX[2]-6},${CY0-10} L${CX[2]+CW[2]+6},${CY0+6*CH}`,6,'var(--red)');
+path('qline','M140,1580 Q540,1594 940,1576',4,'var(--orange)');
+const L=id=>$(id);
+function draw(id,x,op=1){const e=L(id);e.style.strokeDashoffset=1-clamp(x);e.style.opacity=op*(x>0?1:0)}
+
+// pair chips (RLE)
+const CHIPS=[["0","3"],["1","2"],["2","1"]];
+const chips=CHIPS.map((c,k)=>{const d=document.createElement('div');d.className='chip';d.innerHTML=`(${c[0]} <span style="color:var(--orange)">×${c[1]}</span>)`;d.style.left=(70+k*320)+'px';d.style.top='1490px';d.style.width='300px';$('chips').appendChild(d);return d});
+
+let CFG={mode:'body',cues:{}};
+window.setup=c=>{CFG=c};
+
+function caption(t,list){
+  let cur=-1; for(let i=0;i<list.length;i++) if(t>=list[i][0]) cur=i;
+  const a=$('c0'),b=$('c1');
+  if(cur<0){a.style.opacity=0;b.style.opacity=0;return}
+  const [ts,html]=list[cur]; const x=eo((t-ts)/.25);
+  if(b.dataset.h!==html){b.innerHTML='<span>'+html+'</span>';b.dataset.h=html}
+  b.style.opacity=x; b.style.transform=`translateY(${(1-x)*22}px) rotate(${(1-x)*-1.5}deg)`;
+  if(cur>0){const ph=list[cur-1][1]; if(a.dataset.h!==ph){a.innerHTML='<span>'+ph+'</span>';a.dataset.h=ph}
+    a.style.opacity=1-x; a.style.transform=`translateY(${-x*22}px)`} else a.style.opacity=0;
+}
+
+function hide(...ids){ids.forEach(id=>{const e=$(id);if(e.tagName==='path'){e.style.opacity=0}else e.style.opacity=0})}
+
+window.render=function(T){
+  const c=CFG.cues;
+  // reset everything that is conditional
+  ['csvpage','harrow','pqbox','pqc0','pqc1','pqc2','csvl0','csvl1','csvl2','csvl3','csvl4','csvl5','csvl6','panel','col0','col1','col2','br0','br1','x0','x2','qline','ulabel'].forEach(id=>{L(id).style.opacity=0});
+  ['dict','query','skip1','skip2','cta'].forEach(id=>$(id).style.opacity=0);
+  chips.forEach(d=>d.style.opacity=0); cnames.forEach(d=>d.style.opacity=0); head.style.opacity=0;
+  cells.forEach(o=>o.d.style.opacity=0);
+  $('label').style.opacity=1;
+
+  if(CFG.mode==='hook'){
+    const h=CFG.hook,t=T,end=h.cues._duration+.12;
+    // icons draw on fast
+    draw('csvpage',p(t,0,.7)); [0,1,2,3,4,5,6].forEach(k=>draw('csvl'+k,p(t,.25+k*.08,.3)));
+    draw('harrow',p(t,h.cues.k||.8,.5)); draw('pqbox',p(t,(h.cues.k||.8)+.3,.5)); [0,1,2].forEach(k=>draw('pqc'+k,p(t,(h.cues.k||.8)+.55+k*.1,.3)));
+    // hook text
+    const a=$('c1'); if(a.dataset.h!==h.html){a.innerHTML='<span>'+h.html+'</span>';a.dataset.h=h.html} a.className='capline hook';
+    const inX=eo(t/.22), outX=eo((t-(end-.22))/.22), punch=1+.06*Math.max(0,1-Math.abs(t-h.cues.hit)/.2);
+    a.style.opacity=inX*(1-outX); a.style.transform=`translateY(${(1-inX)*26-outX*26}px) scale(${punch})`; $('c0').style.opacity=0;
+    // the parquet block nods on the hit
+    const nod=Math.max(0,1-Math.abs(t-h.cues.hit)/.3);
+    L('pqbox').style.transform=`translate(855px,1060px) scale(${1+.08*nod}) translate(-855px,-1060px)`;
+    // fade the icons out in the last .22s so the body opens clean
+    const fo=1-outX; ['csvpage','harrow','pqbox','pqc0','pqc1','pqc2','csvl0','csvl1','csvl2','csvl3','csvl4','csvl5','csvl6'].forEach(id=>{L(id).style.opacity=parseFloat(L(id).style.opacity||0)*fo});
+    return;
+  }
+
+  const t=T;
+  $('c1').className='capline';
+  caption(t,[
+    [0,'A CSV stores data <b class=o>row by row</b>'],
+    [c.flips,'Parquet <b class=g>flips it</b>'],
+    [c.column,'Each <b class=g>column</b> is stored together'],
+    [c.lookcity,'Look at the <b class=o>city</b> column'],
+    [c.step1,'Step 1: <b class=o>dictionary encoding</b>'],
+    [c.tiny,'Tiny numbers instead of words'],
+    [c.step2,'Step 2: <b class=o>run-length encoding</b>'],
+    [c.pairs,'6 values → <b class=g>3 small pairs</b>'],
+    [c.query,'Your query needs only <b class=o>city</b>?'],
+    [c.readsonly,'Parquet reads <b class=g>only that column</b>'],
+    [c.skipped,'The rest is <b class=r>skipped</b>'],
+    [c.cta,'Want more like this?'],
+  ]);
+
+  // ---- CSV panel + rows typing (0 → flips)
+  const flip=eio((t-c.flips)/1.1);          // 0 = rows, 1 = columns
+  const toCta=p(t,c.cta,.4);
+  draw('panel',p(t,0,.6),1-flip);
+  head.style.left=RX[0]+'px'; head.style.top=(RY0-70)+'px'; head.style.opacity=p(t,.2,.3)*(1-flip);
+  // field circles in the header as each field is spoken
+  const rowsAt=[c.rowbyrow,c.rowbyrow+.45,c.f_id,c.f_city,c.f_amount,c.again];
+  // ---- after the flip: column boxes
+  CX.forEach((x,j)=>draw('col'+j,p(t,c.column-.2+j*.12,.6), (j===1?1:1-(j===2?1:.8)*p(t,c.lookcity,.4)*(1-p(t,c.query,.4)))*(1-toCta)));
+  cnames.forEach((d,j)=>{d.style.opacity=p(t,c.column+j*.1,.4)*(j===1?1:1-(j===2?1:.8)*p(t,c.lookcity,.4)*(1-p(t,c.query,.4)))*(1-toCta)});
+
+  // dictionary encoding progress per value
+  const enc={Mumbai:p(t,c.mum0,.35),Delhi:p(t,c.del1,.35),Pune:p(t,c.pune2,.35)};
+  // RLE collapse per run
+  const run=[p(t,c.write0,.5),p(t,c.write1,.5),p(t,c.six,.5)];
+  const restore=p(t,c.query,.45); // query: columns come back with original values, chips/dict go away
+  cells.forEach(o=>{
+    const {d,i,j,v}=o;
+    const appear=p(t,rowsAt[i],.3);
+    const rx=RX[j], ry=RY0+i*RH;
+    const cx=CX[j]+(CW[j]-(j===1?260:130))/2, cy=CY0+i*CH;
+    // a little arc while flying: cells of later columns lift more
+    const arc=Math.sin(Math.PI*flip)*(-40-j*25);
+    let x=lerp(rx,cx,flip), y=lerp(ry,cy,flip)+arc;
+    let op=appear*(1-toCta), sc=1;
+    // comma fades as rows become columns
+    d.querySelector('.comma').style.opacity=1-flip;
+    if(j===1){
+      // city: word → code
+      const e=enc[v]*(1-restore);
+      const vs=d.querySelector('.v');
+      const label=e>.5?CODE[v]:v;
+      if(vs.textContent!==label) vs.textContent=label;
+      vs.style.color=e>.5?'var(--green)':'var(--chalk)';
+      sc=1+.25*Math.max(0,1-Math.abs(e-.5)*4);
+      // speak-along pulse
+      const say=[c.m1,c.m2,c.m3,c.d1,c.d2,c.p1][i]; sc*=1+.12*Math.max(0,1-Math.abs(t-say-.1)/.25);
+      // RLE: cells fly into their pair chip
+      const k=v==='Mumbai'?0:v==='Delhi'?1:2; const r=run[k]*(1-restore);
+      x=lerp(x,70+k*320+110,r); y=lerp(y,1490,r); op*=1-r*.999;
+    }else{
+      op*= j===2 ? 1-p(t,c.lookcity,.4)*(1-restore) : 1-.85*p(t,c.lookcity,.4)*(1-restore);
+    }
+    // query: other columns dim again once Parquet reads only city
+    if(j!==1) op*=1-.75*p(t,c.readsonly+.3,.4);
+    d.style.opacity=op; d.style.transform=`translate(${x}px,${y}px) scale(${sc})`; d.style.left='0px'; d.style.top='0px';
+  });
+  // highlight city column box when reading only that column
+  L('col1').setAttribute('stroke', p(t,c.readsonly,.3)>0? 'var(--green)':'var(--chalk)');
+  L('col1').style.filter=`drop-shadow(0 0 ${16*p(t,c.readsonly,.3)*(1-toCta)}px rgba(110,231,160,.6))`;
+
+  // ---- dictionary card
+  const dOut=Math.max(restore,0);
+  $('dict').style.opacity=p(t,c.dict,.4)*(1-dOut);
+  ['e0','e1','e2'].forEach((id,k)=>{$(id).style.opacity=p(t,[c.mum0-.4,c.del1-.3,c.pune2-.3][k],.35)});
+  // ---- RLE brackets + chips
+  draw('br0',p(t,c.three0,.5),1-run[0]); draw('br1',p(t,c.twoones,.5),1-run[1]);
+  chips.forEach((d,k)=>{const a=run[k]; d.style.opacity=a*(1-restore); d.style.transform=`scale(${lerp(.6,1,back((t-[c.write0,c.write1,c.six][k])/.5))})`});
+  // ---- query
+  $('query').style.opacity=p(t,c.query+.2,.4)*(1-toCta); draw('qline',p(t,c.query+.4,.5),1-toCta);
+  draw('x0',p(t,c.readsonly+.4,.35),1-toCta); draw('x2',p(t,c.readsonly+.6,.35),1-toCta);
+  $('skip1').style.left=(CX[0]+10)+'px'; $('skip1').style.top=(CY0+2.4*CH)+'px'; $('skip2').style.left=(CX[2]+6)+'px'; $('skip2').style.top=(CY0+2.4*CH)+'px';
+  $('skip1').style.opacity=p(t,c.skipped,.3)*(1-toCta); $('skip2').style.opacity=p(t,c.skipped+.15,.3)*(1-toCta);
+  // ---- CTA
+  $('cta').style.opacity=toCta; $('cta').style.transform=`translateY(${(1-toCta)*30}px)`;
+  $('cta').querySelector('.k').style.transform=`scale(${lerp(.7,1,back((t-c.cta-.1)/.5))})`;
+  $('cta').querySelector('.s').style.opacity=p(t,c.pack,.4);
+};
+</script></body></html>

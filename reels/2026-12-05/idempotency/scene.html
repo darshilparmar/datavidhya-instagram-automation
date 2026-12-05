@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+/* L04 isometric world + HUD · F04 real-world why. Frame 0: topic tag + "Tapped Pay twice. Charged once. Why?" + the world already playing it. */
+:root{--bg:#070a12;--line:rgba(255,255,255,.12);--text:#f3f4f6;--muted:#8b93a1;--teal:#2dd4bf;--orange:#fb923c;--red:#f87171;--green:#4ade80;--amber:#fbbf24;--violet:#a78bfa;--blue:#60a5fa;--brand:#0050ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;color:var(--text);font-family:Inter}
+.abs{position:absolute}
+#bg{position:absolute;inset:0;background:radial-gradient(1000px 800px at 50% 55%,rgba(96,165,250,.08),transparent 70%)}
+/* hook text */
+#hk{left:70px;right:70px;top:210px}
+#hk .tag{display:inline-flex;gap:12px;align-items:center;padding:10px 18px;border-radius:12px;background:rgba(96,165,250,.12);border:2px solid rgba(96,165,250,.45);color:var(--blue);font:800 26px Inter;letter-spacing:2px}
+#hk .tag b{color:#fff}
+#hk h1{margin-top:22px;font:800 88px Inter;letter-spacing:-2.4px;line-height:1.04}
+#hk h1 em{font-style:normal;color:var(--green)}
+#hk h1 s{text-decoration:none;color:var(--muted)}
+/* HUD */
+#hud{left:60px;right:60px;top:560px;height:96px;display:flex;gap:16px}
+.chip{flex:1;border-radius:20px;background:#0d1320;border:2px solid var(--line);padding:12px 20px;display:flex;flex-direction:column;justify-content:center}
+.chip small{font:700 20px Inter;letter-spacing:1.5px;color:var(--muted)}
+.chip b{font:800 44px JB;letter-spacing:-1px}
+/* panels above the world */
+.pan{left:60px;right:60px;top:350px;padding:22px 28px;border-radius:24px;border:2px solid}
+.pan h3{font:800 34px Inter;letter-spacing:-.5px}
+.pan p{margin-top:6px;font:600 26px Inter;color:#cbd5e1}
+#keys{left:60px;right:60px;top:350px;padding:20px 26px;border-radius:24px;background:#0d1320;border:2px solid rgba(167,139,250,.5)}
+#keys h3{font:800 24px Inter;letter-spacing:2px;color:var(--violet);margin-bottom:8px}
+#keys table{width:100%;border-collapse:collapse;font:500 28px JB}
+#keys td{padding:8px 10px;border-top:1px solid var(--line)}
+#keys tr.new td{color:var(--orange)}
+#keys tr.hit td{color:var(--green);background:rgba(74,222,128,.08)}
+#keys .look{position:absolute;right:26px;top:16px;font:800 24px Inter}
+/* world */
+#world{left:0;top:0;width:1080px;height:1920px}
+.lbl{position:absolute;padding:8px 16px;border-radius:12px;background:#0d1320;border:2px solid var(--line);font:800 22px Inter;letter-spacing:1.5px;transform:translate(-50%,-100%);white-space:nowrap}
+#bubble{position:absolute;padding:14px 20px;border-radius:18px;background:#111827;border:2px solid var(--teal);font:700 28px Inter;transform:translate(-50%,-100%);white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#bubble .sp{display:inline-block;width:24px;height:24px;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;vertical-align:-3px;margin-right:10px}
+#finger{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.18);border:4px solid #fff;transform:translate(-50%,-50%)}
+#reqs{position:absolute;padding:10px 16px;border-radius:12px;background:#2a1708;border:2px solid var(--orange);font:800 24px Inter;color:var(--orange);transform:translate(-50%,-100%);white-space:nowrap}
+#xmark{position:absolute;font:900 90px Inter;color:var(--red);transform:translate(-50%,-50%);text-shadow:0 0 30px rgba(248,113,113,.6)}
+.ptag{position:absolute;padding:4px 10px;border-radius:8px;background:#1e1640;border:2px solid var(--violet);font:700 20px JB;color:#ddd6fe;transform:translate(-50%,-100%);white-space:nowrap}
+#slow{position:absolute;padding:8px 14px;border-radius:12px;background:#1f1a0a;border:2px solid var(--amber);color:var(--amber);font:800 22px Inter;transform:translate(-50%,-100%)}
+/* pipeline scene */
+#pipe{left:0;right:0;top:0;bottom:0}
+.tcard{position:absolute;left:60px;right:60px;padding:24px 28px;border-radius:26px;background:#0d1320;border:2px solid}
+.tcard .h{display:flex;justify-content:space-between;align-items:center;font:800 36px Inter}
+.tcard .h small{font:700 22px JB;color:var(--muted)}
+.tcard table{width:100%;border-collapse:collapse;margin-top:12px;font:500 27px JB}
+.tcard td{padding:7px 10px;border-top:1px solid var(--line)}
+.tcard tr.dup td{color:var(--red)}
+.tcard .tot{margin-top:12px;display:flex;justify-content:space-between;font:800 32px Inter}
+.run{display:inline-block;padding:6px 14px;border-radius:10px;background:#111827;border:2px solid var(--line);font:800 24px JB}
+#rule{left:60px;right:60px;top:1210px;text-align:center;font:800 40px Inter;line-height:1.25}
+#rule b{color:var(--green)}
+/* captions */
+#cap{left:60px;right:60px;top:1440px;height:90px;display:flex;align-items:center;justify-content:center;text-align:center}
+#cap span.w{font:800 54px Inter;letter-spacing:-.8px;color:rgba(255,255,255,.55);margin:0 9px}
+#cap span.w.on{color:#fff}#cap span.w.hl{color:var(--blue)}
+#cta{left:0;right:0;top:700px;text-align:center}
+#cta .c{font:700 46px Inter;color:var(--muted)}
+#cta .k{display:inline-block;margin-top:24px;padding:30px 70px;border-radius:44px;background:var(--brand);font:800 120px Inter;letter-spacing:-3px;box-shadow:0 30px 90px rgba(0,80,255,.4)}
+#cta .s{margin-top:30px;font:600 36px Inter;color:var(--muted)}
+#brand{left:0;right:0;bottom:90px;display:flex;justify-content:center;align-items:center;gap:12px;font:700 28px Inter;color:#b9bec8}
+#brand i{width:26px;height:26px;border-radius:7px;background:var(--brand);transform:rotate(45deg)}
+</style></head>
+<body>
+<div id="bg"></div>
+<svg id="world" class="abs" viewBox="0 0 1080 1920"><g id="ground"></g><g id="paths"></g><g id="blocks"></g><g id="pk"></g></svg>
+<div id="ov" class="abs" style="inset:0">
+  <div id="lApp" class="lbl">APP</div><div id="lSrv" class="lbl">SERVER</div><div id="lBank" class="lbl">BANK</div>
+  <div id="bubble">Pay ₹349</div><div id="finger"></div><div id="reqs">2 requests · same payment</div><div id="xmark">✕</div><div id="slow">slow network</div>
+  <div id="t1" class="ptag">key 7f3a</div><div id="t2" class="ptag">key 7f3a</div>
+</div>
+
+<div id="hk" class="abs"><span class="tag">INTERVIEW QUESTION · <b>IDEMPOTENCY</b></span><h1>Tapped Pay twice.<br><em>Charged once.</em> <s>Why?</s></h1></div>
+<div id="hud" class="abs">
+  <div class="chip"><small>TAPS</small><b id="hTaps">0</b></div>
+  <div class="chip" id="cCh"><small>CHARGES</small><b id="hCh">0</b></div>
+  <div class="chip" style="flex:1.4"><small>YOUR BALANCE</small><b id="hBal">₹1,000</b></div>
+</div>
+
+<div id="pNaive" class="abs pan" style="background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.55)"><h3 style="color:var(--red)">Naive server</h3><p id="pNaiveP">processes every request it gets</p></div>
+<div id="pGood" class="abs pan" style="background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.55)"><h3 style="color:var(--green)">Good server</h3><p>checks the idempotency key first</p></div>
+<div id="keys" class="abs"><h3>KEYS ALREADY SEEN</h3><div class="look" id="look"></div>
+  <table><tr><td>a91e-22d0</td><td>paid ₹120</td></tr><tr><td>c04b-7e11</td><td>paid ₹560</td></tr><tr id="krow"><td>7f3a-91c2</td><td>paid ₹349</td></tr></table></div>
+
+<div id="pipe" class="abs">
+  <div id="cIns" class="tcard" style="top:300px;border-color:rgba(248,113,113,.55)"><div class="h"><span style="color:var(--red)">INSERT the rows again</span><span class="run" id="insRun">run 1</span></div>
+    <table id="insT"></table><div class="tot"><span>revenue</span><span id="insTot">₹1,047</span></div></div>
+  <div id="cMer" class="tcard" style="top:760px;border-color:rgba(74,222,128,.55)"><div class="h"><span style="color:var(--green)">MERGE on order_id</span><span class="run" id="merRun">run 1</span></div>
+    <table id="merT"></table><div class="tot"><span>revenue</span><span id="merTot" style="color:var(--green)">₹1,047 ✓</span></div></div>
+  <div id="rule" class="abs">Same request, any number of times →<br><b>same result.</b> That’s idempotency.</div>
+</div>
+
+<div id="cap" class="abs"></div>
+<div id="cta" class="abs"><div class="c">Comment</div><div class="k">DESIGN</div><div class="s">for my system design pack</div></div>
+<div id="brand" class="abs"><i></i>Datavidhya</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const p=(t,a,d=.35)=>eo((t-a)/d);
+const NS='http://www.w3.org/2000/svg';
+const S=72, OX=540, OY=1120;
+const P=(x,y,z=0)=>[OX+(x-y)*.866*S, OY+(x+y-8)*.5*S - z*S];
+const pts=a=>a.map(q=>q.join(',')).join(' ');
+function poly(parent,fill,stroke){const e=document.createElementNS(NS,'polygon');e.setAttribute('fill',fill);if(stroke){e.setAttribute('stroke',stroke);e.setAttribute('stroke-width','2')}parent.appendChild(e);return e}
+function block(parent,c){ // c: {x,y,z,w,d,h, top,left,right, stroke}
+  const g=document.createElementNS(NS,'g');parent.appendChild(g);
+  const f={l:poly(g,c.left,c.stroke),r:poly(g,c.right,c.stroke),t:poly(g,c.top,c.stroke)};
+  const set=(x,y,z)=>{const {w,d,h}=c;
+    f.t.setAttribute('points',pts([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)]));
+    f.r.setAttribute('points',pts([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)]));
+    f.l.setAttribute('points',pts([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)]));};
+  set(c.x,c.y,c.z||0); return {g,set,f};
+}
+// ground grid
+const G=$('ground');
+const plate=poly(G,'#0b1220','rgba(96,165,250,.25)'); plate.setAttribute('points',pts([P(0,0),P(8.5,0),P(8.5,8.5),P(0,8.5)]));
+for(let i=0;i<=8.5;i+=1){const l1=document.createElementNS(NS,'line');const a=P(i,0),b=P(i,8.5);l1.setAttribute('x1',a[0]);l1.setAttribute('y1',a[1]);l1.setAttribute('x2',b[0]);l1.setAttribute('y2',b[1]);l1.setAttribute('stroke','rgba(255,255,255,.05)');G.appendChild(l1);
+ const l2=document.createElementNS(NS,'line');const c=P(0,i),d=P(8.5,i);l2.setAttribute('x1',c[0]);l2.setAttribute('y1',c[1]);l2.setAttribute('x2',d[0]);l2.setAttribute('y2',d[1]);l2.setAttribute('stroke','rgba(255,255,255,.05)');G.appendChild(l2)}
+// paths (ground lanes)
+const A=[1.9,6.3], SV=[4.9,3.1], SV2=[6.0,4.0], BK=[6.3,5.6];
+function lane(a,b,col){const e=document.createElementNS(NS,'line');const p1=P(a[0],a[1],.02),p2=P(b[0],b[1],.02);e.setAttribute('x1',p1[0]);e.setAttribute('y1',p1[1]);e.setAttribute('x2',p2[0]);e.setAttribute('y2',p2[1]);e.setAttribute('stroke',col);e.setAttribute('stroke-width','10');e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-dasharray','2 18');$('paths').appendChild(e);return e}
+const laneA=lane(A,SV,'rgba(96,165,250,.55)'), laneB=lane(SV2,BK,'rgba(74,222,128,.45)');
+// blocks
+const B=$('blocks');
+const phone=block(B,{x:.9,y:6.2,w:1.0,d:.35,h:2.3,top:'#1f2937',left:'#111827',right:'#0b1220',stroke:'rgba(45,212,191,.6)'});
+const screen=poly(B,'#0f3b37','rgba(45,212,191,.8)'); screen.setAttribute('points',pts([P(1.0,6.55,.25),P(1.8,6.55,.25),P(1.8,6.55,2.1),P(1.0,6.55,2.1)]));
+const payb=poly(B,'#2dd4bf'); payb.setAttribute('points',pts([P(1.08,6.55,.4),P(1.72,6.55,.4),P(1.72,6.55,.75),P(1.08,6.55,.75)]));
+const server=block(B,{x:4.9,y:1.8,w:1.3,d:1.3,h:3.1,top:'#1e293b',left:'#0f172a',right:'#0b1220',stroke:'rgba(96,165,250,.6)'});
+const rackL=[];for(let i=0;i<6;i++){const e=poly(B,'#60a5fa');const z=.45+i*.42;e.setAttribute('points',pts([P(5.0,3.1,z),P(5.5,3.1,z),P(5.5,3.1,z+.08),P(5.0,3.1,z+.08)]));rackL.push(e)}
+const bank=block(B,{x:6.2,y:5.4,w:1.7,d:1.5,h:1.2,top:'#16241b',left:'#0e1a12',right:'#0a130d',stroke:'rgba(74,222,128,.55)'});
+const coinT=document.createElementNS(NS,'text');const cp=P(7.05,6.15,1.2);coinT.setAttribute('x',cp[0]);coinT.setAttribute('y',cp[1]+14);coinT.setAttribute('text-anchor','middle');coinT.setAttribute('font-size','46');coinT.setAttribute('font-weight','800');coinT.setAttribute('fill','#4ade80');coinT.textContent='₹';B.appendChild(coinT);
+// packets
+const PK=$('pk');
+const pk=[0,1,2].map(i=>block(PK,{x:0,y:0,w:.42,d:.42,h:.42,top:'#fdba74',left:'#f97316',right:'#c2410c',stroke:'rgba(255,255,255,.5)'}));
+const coins=[0,1].map(()=>block(PK,{x:0,y:0,w:.5,d:.5,h:.14,top:'#fde68a',left:'#f59e0b',right:'#b45309'}));
+function place(el,x,y,z){const q=P(x,y,z);el.style.left=q[0]+'px';el.style.top=q[1]+'px'}
+place($('lApp'),1.4,6.4,2.9); place($('lSrv'),5.55,2.45,3.75); place($('lBank'),7.05,6.15,1.95);
+// pipeline tables
+const ROWS=[['88229','₹219'],['88230','₹479'],['88231','₹349']];
+function fillT(id,dups){$(id).innerHTML=ROWS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+ (dups?ROWS.map(r=>`<tr class="dup"><td>${r[0]} ×2</td><td>${r[1]}</td></tr>`).join(''):'')}
+fillT('insT',false); fillT('merT',false);
+
+let CFG={cues:{},caps:[]}; window.setup=c=>{CFG=c; if(c.hook){ if(c.hook.tag) document.querySelector('#hk .tag').innerHTML=c.hook.tag; if(c.hook.html) document.querySelector('#hk h1').innerHTML=c.hook.html; }};
+function captions(t){
+  const el=$('cap'); let cur=null;
+  for(const c of CFG.caps){ if(t>=c[0]-0.02 && t<c[1]) {cur=c;break} }
+  if(!cur){el.style.opacity=0;return}
+  if(el.dataset.k!=cur[0]){el.innerHTML=cur[2].map(w=>`<span class="w">${w[0]}</span>`).join('');el.dataset.k=cur[0]}
+  const sp=el.children; cur[2].forEach((w,i)=>{sp[i].className='w'+(t>=w[1]?(w[2]?' hl':' on'):'')});
+  el.style.opacity=eo((t-cur[0])/.12);
+}
+const lp=(a,b,k)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
+function setPk(i,pos,vis,col){const b=pk[i]; if(!vis){b.g.style.opacity=0;return} b.g.style.opacity=vis; b.set(pos[0]-.21,pos[1]-.21,.15);
+  const c=col||'o'; const C={o:['#fdba74','#f97316','#c2410c'],g:['#bbf7d0','#22c55e','#15803d'],r:['#fecaca','#ef4444','#b91c1c']}[c];
+  b.f.t.setAttribute('fill',C[0]);b.f.l.setAttribute('fill',C[1]);b.f.r.setAttribute('fill',C[2])}
+function show(el,v,dy=0){el.style.opacity=v;el.style.visibility=v<=.001?'hidden':'visible';if(dy)el.style.transform=`translateY(${(1-v)*dy}px)`}
+const fmt=n=>'₹'+n.toLocaleString('en-IN');
+
+window.render=function(t){
+  const c=CFG.cues;
+  const F=c.first, END_W=c.de;
+  // ---------- hook text + HUD position
+  const hkOut=p(t,F-.3,.4); show($('hk'),1-hkOut); $('hk').style.transform=`translateY(${-hkOut*40}px)`;
+  const why=$('hk').querySelector('s'); if(why) why.style.color=t>=.2?'#fff':'var(--muted)';
+  const hudY=lerp(560,210,eio((t-F+.3)/.6)); $('hud').style.top=hudY+'px';
+  const worldOut=p(t,END_W,.4);
+  show($('world'),1-worldOut); show($('ov'),1-worldOut);
+  // ---------- state machine
+  let taps=0,ch=0,bal=1000,chRed=false;
+  let P1=null,P2=null,P3=null,c1=0,c2=0,v1=0,v2=0,v3=0,col1='o',col2='o',col3='g';
+  let bub='Pay ₹349',bubCol='var(--teal)',spin=false,finger=null,tags=0,reqs=0,xm=0,slow=0;
+  if(t<F-.3){ // HOOK: tap, tap → charge once, 2nd returns ✓
+    taps=(t>=.25)+(t>=.85); if(t>=.25&&t<.45||t>=.85&&t<1.05) finger=1;
+    v1=t>=.3?1:0; P1=t<1.2?lp(A,SV,eio((t-.3)/.9)):lp(SV2,BK,eio((t-1.2)/.5));
+    if(t>=1.7){v1=1-p(t,1.7,.2); ch=1; bal=651}
+    v2=t>=.9?1:0; P2=t<1.8?lp(A,SV,eio((t-.9)/.9)):lp(SV,A,eio((t-1.8)/.7)); col2=t>=1.8?'g':'o';
+    if(t>=2.5) v2=1-p(t,2.5,.2);
+    if(t>=2.4){bub='Paid ₹349 ✓';bubCol='var(--green)'}
+    tags=t>=.3?1:0;
+  } else if(t<c.naive){ // replay slowly: tap, stuck, tap again, two requests
+    taps=(t>=F+.2)+(t>=c.again); if(t>=F+.2&&t<F+.4||t>=c.again&&t<c.again+.2) finger=1;
+    v1=t>=F+.25?1:0; const k1=t<c.stuck?.55*eio((t-F-.25)/1.2):(t<c.again+.4?.55:lerp(.55,1,eio((t-c.again-.4)/(c.two-c.again-.4))));
+    P1=lp(A,SV,k1); slow=(t>=c.stuck-.4&&t<c.two)?1:0;
+    if(t>=c.stuck-.2){spin=true;bub='Processing…'}
+    v2=t>=c.again+.05?1:0; P2=lp(A,SV,eio((t-c.again-.05)/(c.two-c.again-.05))*.92);
+    reqs=p(t,c.two,.3);
+  } else if(t<c.good){ // naive: both go to the bank
+    taps=2; spin=true; bub='Processing…';
+    const a1=c.naive+.2,a2=c.naive+.75;
+    v1=t<a1+.6?1:1-p(t,a1+.6,.2); P1=t<a1?SV:lp(SV2,BK,eio((t-a1)/.6));
+    v2=t<a2+.6?1:1-p(t,a2+.6,.2); P2=t<a2?lp(A,SV,.92):lp(SV2,BK,eio((t-a2)/.6));
+    ch=(t>=a1+.6)+(t>=a2+.6); bal=1000-349*ch; chRed=ch>=2; col1=col2='r'; reqs=1-p(t,c.naive,.3);
+    c1=t>=a1+.5?1:0; c2=t>=a2+.5?1:0;
+  } else if(t<c.de){ // good server
+    taps=2;
+    if(t<c.key){ bub='Pay ₹349'; }
+    else if(t<c.returns+.3){ bub='key: 7f3a-91c2'; bubCol='var(--violet)'; }
+    else { bub='Paid ₹349 ✓'; bubCol='var(--green)'; }
+    if(t>=c.same){
+      tags=1;
+      v1=1; v2=1;
+      const q1=lp(A,SV,.62), q2=lp(A,SV,.36);
+      P1=t<c.r1?lp(A,q1,eo((t-c.same)/.5)):lp(q1,SV,eio((t-c.r1)/.5));
+      P2=t<c.r2?lp(A,q2,eo((t-c.same-.2)/.5)):lp(q2,SV,eio((t-c.r2)/.5));
+      if(t>=c.charge1-.6){ P1=lp(SV2,BK,eio((t-c.charge1+.6)/.6)); if(t>=c.charge1){ v1=1-p(t,c.charge1,.2); ch=1; bal=651; c1=1 } }
+      if(t>=c.returns-.1){ col2='g'; P2=lp(SV,A,eio((t-c.returns+.1)/.8)); if(t>=c.returns+.8) v2=1-p(t,c.returns+.8,.2) }
+      if(t>=c.done) col2= t>=c.returns-.1?'g':'g';
+    }
+    xm=(t>=c.nosecond&&t<c.twoone)?back((t-c.nosecond)/.4):0;
+  }
+  // coins drop into the bank
+  [c1,c2].forEach((on,i)=>{const b=coins[i]; b.g.style.opacity=on?1:0; if(on) b.set(6.75+i*.25,5.9,1.2+.2*Math.max(0,1-on))});
+  if(t>=c.good&&t<c.charge1) coins.forEach(b=>b.g.style.opacity=0);
+  setPk(0,P1||A,v1,col1); setPk(1,P2||A,v2,col2); setPk(2,A,0,col3);
+  // HUD
+  $('hTaps').textContent=taps; $('hCh').textContent=ch; $('hBal').textContent=fmt(bal);
+  $('hCh').style.color=chRed?'var(--red)':(ch===1&&taps===2?'var(--green)':'var(--text)');
+  $('cCh').style.borderColor=chRed?'var(--red)':(ch===1&&taps===2?'rgba(74,222,128,.6)':'var(--line)');
+  const pulse=Math.max(0,1-Math.abs(t-c.twoone-.2)/.5); $('hud').style.transform=`scale(${1+.05*pulse})`;
+  // overlays in the world
+  const bp=P(1.4,6.4,3.9); const b=$('bubble'); b.style.left=bp[0]+'px'; b.style.top=bp[1]+'px'; b.innerHTML=(spin?'<span class="sp" style="transform:rotate('+(t*360)+'deg)"></span>':'')+bub; b.style.borderColor=bubCol;
+  const fp=P(1.4,6.55,.6); $('finger').style.left=fp[0]+'px'; $('finger').style.top=fp[1]+'px'; $('finger').style.opacity=finger?1:0;
+  payb.setAttribute('fill',finger?'#99f6e4':'#2dd4bf');
+  const rp=P(5.55,2.45,4.55); $('reqs').style.left=rp[0]+'px'; $('reqs').style.top=rp[1]+'px'; $('reqs').style.opacity=reqs;
+  const xp=lp(SV2,BK,.5); place($('xmark'),xp[0],xp[1],.6); $('xmark').style.opacity=clamp(xm); $('xmark').style.transform=`translate(-50%,-50%) scale(${xm})`;
+  const sp=lp(A,SV,.55); place($('slow'),sp[0],sp[1],1.1); $('slow').style.opacity=slow;
+  [['t1',P1,v1],['t2',P2,v2]].forEach(([id,pos,v])=>{const e=$(id); if(pos){place(e,pos[0],pos[1],.85)} e.style.opacity=tags&&t>=c.same||t<F-.3&&tags?v:0});
+  laneB.setAttribute('stroke', xm>0?'rgba(248,113,113,.6)':'rgba(74,222,128,.45)');
+  rackL.forEach((r,i)=>r.setAttribute('fill', (Math.floor(t*6+i)%3===0)?'#93c5fd':'#3b82f6'));
+  // panels
+  show($('pNaive'),p(t,c.naive,.35)*(1-p(t,c.good,.3)),20);
+  $('pNaiveP').innerHTML=t>=c.charges?'<b style="color:var(--red)">₹349 charged twice</b>':'processes every request it gets';
+  show($('pGood'),p(t,c.good,.35)*(1-p(t,c.table,.3)),20);
+  show($('keys'),p(t,c.table,.35)*(1-p(t,c.twoone,.3)),20);
+  const kr=$('krow'); kr.style.opacity=p(t,c.saves,.3); kr.className=t>=c.done?'hit':(t>=c.saves?'new':'');
+  const lk=$('look'); lk.innerHTML= t>=c.done?'<span style="color:var(--green)">7f3a… found ✓ already done</span>': t>=c.r1+.4?'<span style="color:var(--orange)">7f3a… not found → charge</span>':'';
+  // ---------- pipeline scene
+  const pin=p(t,c.de+.1,.45), pout=p(t,c.cta,.3); show($('pipe'),pin*(1-pout));
+  show($('cIns'),p(t,c.de+.3,.4),30); show($('cMer'),p(t,c.merge-.2,.4),30);
+  const dup=t>=c.insert+.8; if($('insT').dataset.d!=String(dup)){fillT('insT',dup);$('insT').dataset.d=String(dup)}
+  $('insRun').textContent=dup?'run 2 (re-run)':'run 1'; $('insTot').textContent=dup?'₹2,094 ✕':'₹1,047'; $('insTot').style.color=dup?'var(--red)':'var(--text)';
+  const runs=t<c.five-.6?1:Math.min(5,1+Math.floor((t-c.five+.6)/.3)); $('merRun').textContent='run '+runs;
+  $('merRun').style.borderColor=runs>1?'rgba(74,222,128,.6)':'var(--line)';
+  show($('rule'),p(t,c.thats,.4),20);
+  // captions + CTA
+  if(t>=c.idem-.05 && t<c.cta) captions(t); else $('cap').style.opacity=0;
+  const ct=p(t,c.cta,.4); show($('cta'),ct,30); $('cta').querySelector('.k').style.transform=`scale(${lerp(.7,1,back((t-c.cta-.1)/.5))})`; $('cta').querySelector('.s').style.opacity=p(t,c.pack,.4);
+  $('hud').style.opacity=1-p(t,c.de,.3);
+};
+</script></body></html>

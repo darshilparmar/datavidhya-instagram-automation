@@ -1,0 +1,21 @@
+{
+ "cut": "first",
+ "variants": [
+  {
+   "id": "A",
+   "hook": "orig"
+  },
+  {
+   "id": "B",
+   "hook": "vo/hook_B.wav",
+   "tag": "INTERVIEW QUESTION · <b>SYSTEM DESIGN</b>",
+   "html": "Tap Pay twice.<br>How are you <em>charged once?</em>"
+  },
+  {
+   "id": "C",
+   "hook": "vo/hook_C.wav",
+   "tag": "<b>IDEMPOTENCY</b>",
+   "html": "Bad apps charge you twice.<br><em>Good apps don’t.</em>"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+Why Iceberg or Delta if we already have Parquet? 🧊
+
+A folder of Parquet files isn't a table:
+✕ readers can see half a write
+✕ deletes mean rewriting whole files
+✕ every query lists every file
+
+A table format adds a metadata layer: the exact list of files in each version.
+✓ commits are all-or-nothing
+✓ deletes, schema changes, time travel
+✓ file stats let queries skip files
+
+Delta = transaction log · Iceberg = metadata + manifest files · Hudi = timeline
+
+Comment “ICEBERG” and I’ll DM you my Iceberg pack 👇
+
+#dataengineering #apacheiceberg #deltalake #lakehouse #dataengineer

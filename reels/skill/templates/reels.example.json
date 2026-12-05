@@ -1,0 +1,70 @@
+[
+ {
+  "slug": "partition-two-queries",
+  "title": "Two queries, same answer — one scans 300x more",
+  "source": {
+   "handle": "kendoo.co",
+   "code": "Dee9luQzFbj",
+   "views": 174000,
+   "x_median": 84.7,
+   "format": "Spot-the-difference: two near-identical things on screen, one is secretly far better (UUID v4 vs v7)"
+  },
+  "keyword": "SQL",
+  "fact_check": "Table is Hive-style partitioned by order_date. A filter on a different column (order_ts) cannot prune partitions, so every day folder is read. 1 TB per year ≈ 2.7 GB per day. Athena and BigQuery on-demand bill per byte scanned.",
+  "hooks": [
+   {
+    "id": "A",
+    "on_screen": "These two queries look the same.\nOne costs 300× more.",
+    "vo": "These two queries look the same. One of them costs 300 times more."
+   },
+   {
+    "id": "B",
+    "on_screen": "One reads 1 TB.\nOne reads 3 GB.\nWhich is which?",
+    "vo": "One of these queries reads one terabyte. The other reads three gigabytes. Can you spot which?"
+   },
+   {
+    "id": "C",
+    "on_screen": "Same table. Same answer.\nOne just burned your cloud bill.",
+    "vo": "Same table. Same answer. But one of these queries just burned your cloud bill."
+   },
+   {
+    "id": "D",
+    "on_screen": "Interview question:\nwhich query is cheaper?",
+    "vo": "Interview question. Which of these two queries is cheaper? Think before I tell you."
+   },
+   {
+    "id": "E",
+    "on_screen": "Most people pick the wrong one.",
+    "vo": "Look at these two queries. Most people pick the wrong one."
+   }
+  ],
+  "body_vo": "Your orders table is partitioned by order_date. One folder per day. A year of orders — 1 TB. [short pause] Query two filters on order_date. So the engine opens just ONE folder… about 3 GB. Done. [short pause] Query one filters on order_ts. Same day, same answer… but order_ts is not the partition column. So the engine can't skip anything. It reads ALL 365 folders. The full terabyte. [short pause] On Athena or BigQuery, you pay per byte scanned. That's 300 times the bill. [short pause] So — always filter on the partition column. [short pause] Comment SQL, and I'll DM you my complete SQL interview pack.",
+  "beats": [
+   {
+    "t": "hook",
+    "visual": "Two SQL cards stacked. Q1: WHERE order_ts >= '2026-12-01' AND order_ts < '2026-12-02'. Q2: WHERE order_date = '2026-12-01'. Hook text on top."
+   },
+   {
+    "t": "body",
+    "visual": "Cards shrink to top. Below, a wall of 365 folder chips (order_date=…) fades in; size counter 1 TB."
+   },
+   {
+    "t": "body",
+    "visual": "Q2 highlights; a scanner beam sweeps and lights ONE folder green; counter rolls to 2.7 GB; badge 'scanned: 3 GB'."
+   },
+   {
+    "t": "body",
+    "visual": "Q1 highlights; beam sweeps ALL folders red one after another fast; counter rolls up to 1 TB; badge 'scanned: 1 TB'."
+   },
+   {
+    "t": "body",
+    "visual": "Cost chips: '$0.01' vs '$5' style ratio shown as 300×; Athena/BigQuery labels 'billed per byte scanned'."
+   },
+   {
+    "t": "body",
+    "visual": "Rule card: 'Filter on the partition column.' then CTA card: Comment SQL."
+   }
+  ],
+  "caption": "Same table. Same answer. 300× the bill.\n\nIf your table is partitioned by order_date, filter on order_date — not on another timestamp column. Otherwise the engine can't skip a single partition and scans everything.\n\nComment “SQL” and I’ll DM you my complete SQL interview pack 👇\n\n#dataengineering #sql #bigquery #athena #dataengineer"
+ }
+]

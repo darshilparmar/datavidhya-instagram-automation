@@ -1,0 +1,7 @@
+{
+  "name": "datavidhya-carousel-scheduler",
+  "private": true,
+  "type": "module",
+  "scripts": { "schedule": "node schedule_carousel.mjs" },
+  "dependencies": { "@vercel/blob": "^2.9.0", "sharp": "^0.34.0" }
+}

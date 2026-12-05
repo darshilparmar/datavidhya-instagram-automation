@@ -1,0 +1,29 @@
+name = "datavidhya-autodm"
+account_id = "a087e6d1b270ba54924cbe5dfc375483"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+keep_vars = true
+
+[triggers]
+crons = ["*/2 * * * *"]   # comment polling every 2 min; account/insights snapshots on the hour
+
+[[d1_databases]]
+binding = "DB"
+database_name = "datavidhya-autodm"
+database_id = "ee8e899f-2552-4fae-80b9-603bfb4e93e6"
+
+[vars]
+GRAPH_HOST = "graph.facebook.com"
+GRAPH_VERSION = "v25.0"
+IG_USERNAME = "datavidhya"
+IG_USER_ID = "17841461553145579"
+MEDIA_TO_WATCH = "25"
+MAX_DMS_PER_RUN = "25"
+START_AFTER = "2026-12-04T09:00:00Z"
+
+[observability]
+enabled = true
+
+# Secrets (Cloudflare dashboard → Settings → Variables and secrets, never committed):
+#   IG_TOKEN, APP_SECRET, VERIFY_TOKEN, STATS_KEY

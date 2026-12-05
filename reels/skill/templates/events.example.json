@@ -1,0 +1,10 @@
+{
+ "hook": [[0.05, "whoosh"], ["hit", "click"]],
+ "body": [
+  ["q2", "thud"], ["one", "ping"], ["gb3", "click"],
+  ["q1", "thud"], ["notpart", "click"],
+  ["all", "ticks:46:1.7"], ["full", "thud"],
+  ["athena", "whoosh"], ["x300", "pop"],
+  ["rule", "thud"], ["cta", "chime"], ["pack", "click"]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "whoosh": {
+  "title": "Whoosh #1",
+  "creator": "Kinoton",
+  "license": "CC0 1.0",
+  "source": "https://freesound.org/people/Kinoton/sounds/427823/",
+  "via": "Openverse"
+ },
+ "thud": {
+  "title": "LowThump_01.wav",
+  "creator": "Faulkin",
+  "license": "CC0 1.0",
+  "source": "https://freesound.org/people/Faulkin/sounds/336494/",
+  "via": "Openverse"
+ },
+ "ping": {
+  "title": "Ding Effect.wav",
+  "creator": "JulesV4",
+  "license": "CC0 1.0",
+  "source": "https://freesound.org/s/615949/",
+  "via": "Openverse"
+ },
+ "click": {
+  "title": "Click Tick.wav",
+  "creator": "malle99",
+  "license": "CC0 1.0",
+  "source": "https://freesound.org/s/384187/",
+  "via": "Openverse"
+ },
+ "tick": {
+  "title": "Tic Toc Click",
+  "creator": "Breviceps",
+  "license": "CC0 1.0",
+  "source": "https://freesound.org/s/448081/",
+  "via": "Openverse"
+ },
+ "pop": {
+  "title": "Cinematic Impact",
+  "creator": "Rizzard",
+  "license": "CC0 1.0",
+  "source": "https://freesound.org/people/Rizzard/sounds/559387/",
+  "via": "Openverse",
+  "edit": "trimmed 0.17-2.16 s, fade out"
+ },
+ "chime": {
+  "title": "Ding Effect.wav",
+  "creator": "JulesV4",
+  "license": "CC0 1.0",
+  "source": "https://freesound.org/s/615949/",
+  "via": "Openverse",
+  "edit": "resampled down a fifth (x0.667), fade out"
+ }
+}
