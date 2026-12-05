@@ -1,0 +1,10 @@
+{
+  "name": "datavidhya-autodm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "wrangler deploy --dry-run --outdir /tmp/wbundle && node scripts/test-feed.mjs /tmp/wbundle/index.js"
+  },
+  "devDependencies": { "wrangler": "4.171.0" }
+}
