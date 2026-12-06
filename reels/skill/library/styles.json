@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "how_to_use": "A reel = one LOOK + one FORMAT. Pick by topic fit, then apply the rotation rules in SKILL.md. Every entry keeps the reels it was seen in (evidence) and the reels we made with it (used_in).",
  "looks": [
   {
@@ -306,6 +306,123 @@
     "2026-12-05/scd"
    ],
    "template": "templates/scene.terminal.html"
+  },
+  {
+   "id": "L13-math-chain",
+   "name": "Math explainer chain (formula header + live plot + chapter rail)",
+   "seen_in": [
+    {
+     "handle": "datasciencebrain",
+     "code": "Df1-fY6vH09",
+     "length_s": 75,
+     "likes": 156000,
+     "comments": 504,
+     "reposts": 4650,
+     "shares": 46800,
+     "note": "9 ML algorithms, each one a small change to the one before"
+    }
+   ],
+   "look": "Near-black navy (#06080f), no chrome. One LaTeX formula centred at the top that CHANGES every beat (ŷ=wx+b → p=σ(wx+b) → Gini → mode(h1..h100) → boosting sum → kNN → k-means → σ(Wx+b) → softmax). Thin grey axes, white dots, ONE gold accent (#f5a623) for the model, red for errors/residuals, green/teal for the 'yes' class. Serif (Computer Modern) for maths and axis labels. Real datasets named on screen (house sales, Titanic 623 passengers, iris, GPT-2 124,439,808 numbers).",
+   "motion": "Each beat MORPHS the previous visual instead of cutting: the straight line bends into an S, the S becomes a tree's split, one tree multiplies into a 10×10 grid of trees that vote, trees become a stack, dots get coloured by neighbours, centroids (×) slide, the network lights up, the whole thing zooms into a giant net, then a magnifying circle shows 'the same line, bent' inside the LLM. Residual lines grow from points to the line. Counters tick (239 wrong → 135 wrong).",
+   "tracker": "Bottom row of 9 round icon buttons (one glyph per algorithm). The current one is ringed and slightly bigger; finished ones fill. Doubles as a table of contents, so viewers see how far there is to go.",
+   "hook": "Frame 0: title '9 ML algorithms, from linear regression to an LLM' over a scatter plot already on screen; the line fits within 1.5 s.",
+   "ending": "Callback to the first visual ('the same line, bent') + 'Save this · send it to someone learning ML'.",
+   "captions": "None burned in; the formula header carries the beat. Narration not readable here.",
+   "build": "Remotion (React + KaTeX + SVG) — template templates/remotion/MathExplainer.tsx, tested 6 Dec; or HTML render(t) with KaTeX.",
+   "de_fits": [
+    "8 data formats, each a small change to the one before: CSV → JSON → Parquet → Delta → Iceberg",
+    "SQL from SELECT to window functions in one chain",
+    "storage → warehouse → lakehouse evolution",
+    "join algorithms: nested loop → hash → sort-merge → broadcast"
+   ],
+   "used_in": [],
+   "template": "templates/remotion/MathExplainer.tsx"
+  },
+  {
+   "id": "L14-marker-network",
+   "name": "Dark network diagram + marker-pen labels (kodekloud)",
+   "seen_in": [
+    {
+     "handle": "kodekloud",
+     "code": "DengedCymAE",
+     "length_s": 158,
+     "note": "Interview: How TCP, TLS and HTTP actually work together"
+    }
+   ],
+   "look": "Pure black, flat dark-slate rounded cards (browser window 'New Tab / google.com', server rack with Google logo). Protocol names as hand-written marker font (Permanent Marker style) in coloured pill tags: TCP cyan, HTTP amber, TLS pink, IP purple. Thin glowing cables with circular end-nodes between cards. Section titles hand-lettered and underlined ('Reliable connection', 'Secure this connection', 'HTTP GET request', 'In reverse', 'New connection').",
+   "motion": "Cards stay put; the story happens on the wire: packets (SYN, ACK, numbered segments 1-2-3) travel along cables, sequence diagrams draw vertical dashed lifelines with arrows, a padlock closes, keys combine (🔑+🔑=🔑, 'Keys never sent'). The layers stack up as horizontal bands (HTTP / TLS / TCP / IP) and the request is wrapped layer by layer, then unwrapped 'in reverse'.",
+   "tracker": "The layer stack itself (HTTP/TLS/TCP/IP bands, coloured as they're used) + the section title at the top.",
+   "hook": "0–2 s: browser + server already on screen, TCP cable appears; at ~7 s the scene blurs and the title 'How do TCP and HTTP work together?' is hand-written over it (colour-coded words).",
+   "ending": "Blurred freeze + Subscribe / Follow card; recap row of 4 coloured protocol icons.",
+   "captions": "No burned captions; only the hand-lettered section titles and labels.",
+   "build": "HTML/SVG or Remotion: slate cards, SVG cables with dashoffset travel, a marker web font (e.g. Permanent Marker, OFL) for labels only.",
+   "de_fits": [
+    "what happens when you run a Spark job (driver → executors → shuffle)",
+    "Kafka producer → broker → consumer with offsets",
+    "how a query reaches Snowflake (client → cloud services → warehouse → storage)",
+    "CDC: database log → Debezium → Kafka → lakehouse"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "L15-avatar-figma-captions",
+   "name": "3D renders + avatar presenter + Figma-selection captions (speedy_devv)",
+   "seen_in": [
+    {
+     "handle": "speedy_devv",
+     "code": "DfR1QFwMZhD",
+     "length_s": 149,
+     "likes": 17200,
+     "comments": 118,
+     "reposts": 448,
+     "shares": 5179,
+     "note": "How does Stripe really work under the hood?"
+    }
+   ],
+   "look": "Alternates light (soft white-grey gradient) and dark (charcoal grid) scenes. Big centred caption at the top, 2–6 words, with ONE keyword wrapped in a Figma-style selection box (blue outline + 4 corner handles). A 3D cartoon avatar (sunglasses, red tee) at the bottom reacting with gestures (points, 3 fingers for 'three days', peace sign, waves). Middle: realistic product UI/3D objects — exploded layer stack of the system (AWS card vault, idempotency keys, ledger, Radar, Redis, DocDB), globe with merchant logos, card terminal 'APPROVED', DevTools showing the iframe, server racks, a terminal typing 'stripe pay…', a phone DM.",
+   "motion": "Camera pushes into the exploded stack, then each layer gets its own scene. Numbers count up ($1.9 million, 5,000,000,000 events a day, 780 TB, 152,000 transactions/sec, 2,000+ shards). Timelines draw (webhook retries over 3 days ending in a green 200).",
+   "tracker": "Horizontal progress rail under the caption with named stops (CARD · CLICK · STAGE · VAULT · RISK · BUSINESS · BLACK FRIDAY · AGENTS) + a live metric at the right end that changes per section. The current stop fills.",
+   "hook": "Frame 0 'Let's design Stripe.' over a 3D card on a platform; by 1.5 s the whole architecture explodes into labelled layers, then '$1.9 million' over a globe.",
+   "ending": "Future/agents angle ('pay another business', agent DMs) — leaves you thinking.",
+   "captions": "The captions ARE the script: phrase by phrase, top of frame, keyword boxed.",
+   "build": "Remotion with @remotion/three (or pre-rendered 3D stills) + HTML UI mockups. Avatar: our own DataVidhya mascot, never a copy of theirs. Figma-box caption is easy to add to our caption renderer.",
+   "de_fits": [
+    "Let's design Swiggy's/Zomato's data platform",
+    "how UPI-scale payments land in a warehouse (careful with real-company claims: only public facts)",
+    "design YouTube view counting",
+    "what happens on Black Friday to a data pipeline"
+   ],
+   "used_in": []
+  },
+  {
+   "id": "L16-seamless-loop",
+   "name": "Seamless-loop visual proof (graduate_ml)",
+   "seen_in": [
+    {
+     "handle": "graduate_ml",
+     "code": "De12iBYTUNB",
+     "length_s": 31,
+     "likes": 122000,
+     "comments": 354,
+     "reposts": 3087,
+     "shares": 27200,
+     "note": "I wish someone had made gradient descent this visual for me earlier"
+    }
+   ],
+   "look": "Same navy + LaTeX header family as L13, but one subject only: an MNIST '3' as a pixel grid feeding a neural net (blue nodes, orange/purple edges). Each step changes the header: ŷ=f(x;W) → e=ŷ−y → L=Σ(ŷ−y)² → ∇L → δ backprop → w←w−η∇L → ŷ=f(x;W′). Bar chart of class scores (wrong '8' in red, true '3' outlined green), loss as a red square, 3D loss surface (red-to-blue mesh) with the network riding down as a ball.",
+   "motion": "Continuous camera: starts zoomed into the net, pulls out, every concept grows out of the previous one, and the last frame zooms back to the exact first frame so the reel loops with no seam (rewatches count as views).",
+   "tracker": "The formula header (a 7-step derivation) — the viewer reads progress from the maths.",
+   "hook": "Frame 0 is mid-motion (camera already moving through the net); no title card.",
+   "ending": "Loops into frame 0.",
+   "captions": "None; caption text is the whole hook ('I wish someone had made X this visual for me earlier').",
+   "build": "Remotion/HTML; design the last 1 s to land exactly on frame 0's composition.",
+   "de_fits": [
+    "how a hash join works (loop)",
+    "one row's journey through bronze → silver → gold (loop back to the source)",
+    "Kafka offset commit cycle (loop)",
+    "the life of a Spark task"
+   ],
+   "used_in": []
   }
  ],
  "formats": [
@@ -429,6 +546,33 @@
     "kendoo.co DfaS2RETjKa",
     "kendoo.co DfU8Rf0T07V"
    ],
+   "used_in": []
+  },
+  {
+   "id": "F14-evolution-chain",
+   "name": "Evolution chain: N things, each a small change to the one before",
+   "seen_in": [
+    "datasciencebrain Df1-fY6vH09 (156K likes, 46.8K shares)"
+   ],
+   "beats": "Promise the end point in the title (from A to Z) → each item = one visible change to the previous visual + its formula/name → icon rail tracks progress → callback ending shows Z still contains A",
+   "used_in": []
+  },
+  {
+   "id": "F15-seamless-loop",
+   "name": "Seamless loop (no narration needed)",
+   "seen_in": [
+    "graduate_ml De12iBYTUNB (122K likes, 27.2K shares)"
+   ],
+   "beats": "Start mid-motion → 5–7 steps, each a new formula header on the same subject → end on frame 0 so it loops; 25–35 s",
+   "used_in": []
+  },
+  {
+   "id": "F16-lets-design-X",
+   "name": "Let's design <famous product>",
+   "seen_in": [
+    "speedy_devv DfR1QFwMZhD"
+   ],
+   "beats": "'Let's design X' + exploded architecture at 0–1.5 s → big real number → one stop per layer on a named progress rail, each with a live metric → future angle",
    "used_in": []
   }
  ]

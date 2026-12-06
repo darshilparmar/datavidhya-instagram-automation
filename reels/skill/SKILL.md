@@ -98,3 +98,8 @@ inbox/                (in the DataVidhya folder) Darshil drops styles, hooks, sc
 reels/style_log.json  (in the DataVidhya folder) every reel made: look, format, keyword
 ```
 Needs: Python 3.10+, numpy, playwright + Chrome, ffmpeg, pyloudnorm, scipy; earshot (`pip install "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"` + CPU torch) for the listening checks.
+
+
+## Remotion (from 6 Dec 2026)
+New looks L13–L16 (see `research/2026-12-06-animated-styles.md`) are built in Remotion: `templates/remotion/` (React + KaTeX + SVG, `npm i` then `node render.mjs`; pass `browserExecutable` = the local Playwright Chromium, `concurrency` ≤ cores). Audio stays in our engine (prep_vo, whisper words, SFX, master); pass VO path, word timings and cues to the composition as inputProps. Licence: free for teams of ≤ 3 people, otherwise a Remotion Company License is needed — check before production use.
+Study rules from the 4 reels: morph each beat from the previous visual (don't cut), show the whole map in the first 1.5 s, keep one colour per meaning for the whole video, one real example throughout, end with a callback + 'send it to someone learning X'.
