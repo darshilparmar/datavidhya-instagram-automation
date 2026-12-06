@@ -22,4 +22,4 @@ Setup: `npm i`, put `vo.m4a` + `props.json` (cues, words) in `public/`, `npm run
 
 Remotion also publishes agent skills (`npx remotion skills add` in a Remotion project, docs: https://www.remotion.dev/docs/ai/skills). They weren't installed in Claude's workspace; Darshil can add them to his own Claude Code / Codex setup if he wants.
 
-Licence: free for individuals and teams of up to 3 people; a company of 4+ needs a Remotion Company License.
+Licence: DataVidhya is a 1-person team (Darshil, 6 Dec 2026), so Remotion's Free License covers production use. Re-check only if the team grows past 3 people.

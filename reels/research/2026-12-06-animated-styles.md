@@ -114,7 +114,7 @@ The progress rail stops are CARD · CLICK · STAGE · VAULT · RISK · BUSINESS 
 ## Remotion (Darshil, 6 Dec: "for animation you can check remotion also")
 - **Same idea as our engine, with better tools.** Remotion is frame-based React: `useCurrentFrame`, `interpolate`, `spring`, `<Sequence>`. It adds React components, springs and easing, KaTeX, `@remotion/three` for 3D (L15), the Studio for live preview and scrubbing, and parallel rendering.
 - **Tested here on 6 Dec.** `templates/remotion/` holds the MathExplainer test (L13): KaTeX header, scatter, gold fit line, red residuals and an icon rail. It rendered 240 frames at 1080×1920 in 21 s on 2 cores, using the local Playwright Chromium (`browserExecutable`). Rendering needs `concurrency ≤ cores`.
-- **License.** Free for individuals and organisations of up to 3 people. A company of 4+ needs a Company License, which is pay-as-you-go; "Remotion for Creators" is $25 per seat per month. Check DataVidhya's headcount before using it for production reels.
+- **License.** Free for individuals and organisations of up to 3 people. A company of 4+ needs a Company License, which is pay-as-you-go; "Remotion for Creators" is $25 per seat per month. DataVidhya is a 1-person team (confirmed 6 Dec), so the Free License covers production use.
 - **Plan.**
   - Build L13–L16 in Remotion.
   - Keep `engine/` (audio prep, whisper, SFX, master) for audio. It hands the VO, word timings and cue times to the Remotion composition as `inputProps`.
